@@ -1,0 +1,12 @@
+Contact: mailto:security@parnote.org
+Expires: 2027-11-29T00:00:00.000Z
+Encryption: https://parnote.org/pgp-security.asc
+Preferred-Languages: en
+Canonical: https://parnote.org/.well-known/security.txt
+
+# OpenPGP key fingerprint for security@parnote.org:
+# E520 9CEC 5D6E CBA8 34F0  2593 BB94 BDDB D3D6 D43A
+#
+# Please report vulnerabilities privately and encrypt reports to the key above
+# where possible. Do not open public issues for security problems.
+# General contact: info@parnote.org
