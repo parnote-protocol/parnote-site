@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parnote</title>
-<meta name="description" content="Parnote is minimal, immutable shielded pool infrastructure for native L1 assets, with open atomic settlement. No fee, no token, no DAO, no admin or upgrade keys.">
+<meta name="description" content="Parnote is minimal, immutable shielded pool infrastructure for native L1 assets, with open atomic settlement. Zero pool fee, no token, no DAO, no admin or upgrade keys.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
@@ -66,7 +66,7 @@
       <h1 id="hero-title">Minimal, immutable shielded pools with open atomic settlement.</h1>
       <p class="lede">Parnote is neutral privacy infrastructure for native L1 assets: a shielded pool that holds exactly what it receives and charges nothing for it. There is no token, no DAO, and no admin or upgrade key, so once deployed the rules cannot be changed by anyone.</p>
       <dl class="spec-strip">
-        <div><dt>Protocol Fee</dt><dd>0%</dd></div>
+        <div><dt>Pool Fee</dt><dd>0%</dd></div>
         <div><dt>No Admin Keys</dt><dd>Immutable</dd></div>
         <div><dt>Modular Settlement</dt><dd>Open CPI</dd></div>
         <div><dt>Governance</dt><dd>No Token / No DAO</dd></div>
@@ -83,9 +83,9 @@
       <div class="section-body prose">
         <p class="intro">Financial privacy works best as public infrastructure: a fixed set of rules that anyone can verify and no one can steer. Parnote is built to be exactly that, and nothing more.</p>
         <p>Most privacy systems eventually depend on someone. A company that can change the contract, a governance token whose holders vote on parameters, or a custodian that holds funds on the user's behalf. Each of these is a point where incentives, pressure, or mistakes can alter the system after people have trusted it.</p>
-        <p>Parnote removes those points. Its programs are deployed without upgrade authority and without any administrative or pause key. It charges no protocol fee and issues no token, so there is no treasury to fund and no vote to win. What is deployed is what runs.</p>
+        <p>Parnote removes those points. Its programs are deployed without upgrade authority and without any administrative or pause key. The core pool charges no fee and there is no token, so there is no treasury to fund and no vote to win. What is deployed is what runs.</p>
         <h3>Native assets only</h3>
-        <p>The pool holds the chain's own native asset at strict par. One unit shielded is one unit that can later be unshielded, with no wrapped asset, synthetic claim, or exchange rate in between. Network fees are paid to the network, never to Parnote.</p>
+        <p>The pool holds the chain's own native asset at strict par. One unit shielded is one unit that can later be unshielded, with no wrapped asset, synthetic claim, or exchange rate in between. Using the pool only pays base network fees.</p>
         <h3>Sync without asking</h3>
         <p>A shielded wallet has to find its own notes. Asking a remote node about specific transactions would reveal exactly what the wallet is looking for. Instead, Parnote wallets download the complete public record from any static mirror and check it locally against a single value kept on chain. A mirror can be slow or offline, but it cannot hide or alter data without being detected, and it never learns which notes belong to whom.</p>
       </div>
@@ -117,7 +117,7 @@
           <article class="layer">
             <p class="layer-label">Layer 2</p>
             <h3>Open Atomic Settlement</h3>
-            <p>A generic cross-program interface lets independent adapters move value in and out of the pool. Each adapter is its own immutable program with its own scope. New settlement paths can be added by anyone, without changing or trusting the core.</p>
+            <p>A generic cross-program interface lets independent adapters move value in and out of the pool. Each adapter is its own immutable program with its own scope and optional fixed deployer fee. New settlement paths can be added by anyone, without changing or trusting the core.</p>
             <p>The design is multi-chain. The first implementation targets native SOL on Solana, with a cross-chain atomic swap adapter for Ed25519 chains such as Monero and Zephyr. The same BN254 circuit architecture is reusable on other chains.</p>
             <dl class="facts">
               <div><dt>Interface</dt><dd>Generic CPI seam</dd></div>
@@ -196,7 +196,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>Parnote. Open specifications, immutable programs, no fees.</p>
+    <p>Parnote. Open specifications, immutable programs, zero pool fees.</p>
     <p><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="/.well-known/security.txt">security.txt</a></p>
   </div>
 </footer>
