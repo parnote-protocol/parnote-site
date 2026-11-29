@@ -99,7 +99,7 @@
         <h2 id="architecture-title">Architecture</h2>
       </header>
       <div class="section-body">
-        <p class="intro prose">Two layers with one narrow seam between them. The core pool knows nothing about swaps, and swap adapters never touch the pool's internals.</p>
+        <p class="intro prose">Two layers with one narrow seam between them. The core pool knows nothing about swaps, and swap adapters never touch the pool's internals. The design is multi-chain; the first deployment targets native SOL on Solana, with the same BN254 circuit architecture reusable on other chains.</p>
         <div class="layers">
           <article class="layer">
             <p class="layer-label">Layer 1</p>
@@ -107,6 +107,7 @@
             <p>A one-to-one shielded pool for the native asset. Deposits become private notes; a Groth16 zero-knowledge proof shows that each spend is valid and balanced without revealing which notes were spent. Every note is stored as a fixed-size ciphertext, so shielded notes and spends have a uniform shape on chain.</p>
             <p>Each new note also updates a rolling <code>sync_accumulator</code>. A wallet recomputes this hash over the data it received from a mirror and compares it with one on-chain read. If they match, the mirror served the complete and correct history.</p>
             <dl class="facts">
+              <div><dt>First deployment</dt><dd>Native SOL, Solana</dd></div>
               <div><dt>Proof system</dt><dd>Groth16 over BN254</dd></div>
               <div><dt>Transaction shape</dt><dd>2 inputs, 2 outputs</dd></div>
               <div><dt>Note tree</dt><dd>Merkle, depth 32</dd></div>
@@ -118,11 +119,12 @@
             <p class="layer-label">Layer 2</p>
             <h3>Open Atomic Settlement</h3>
             <p>A generic cross-program interface lets independent adapters move value in and out of the pool. Each adapter is its own immutable program with its own scope and optional fixed deployer fee. New settlement paths can be added by anyone, without changing or trusting the core.</p>
-            <p>The design is multi-chain. The first implementation targets native SOL on Solana, with a cross-chain atomic swap adapter for Ed25519 chains such as Monero and Zephyr. The same BN254 circuit architecture is reusable on other chains.</p>
+            <p>The first adapter enables cross-chain atomic swaps between the Solana pool and Ed25519 chains such as Monero and Zephyr, without requiring smart contracts on the counterparty chain. Independent adapters can target other curves, tokens, or settlement rails.</p>
             <dl class="facts">
               <div><dt>Interface</dt><dd>Generic CPI seam</dd></div>
-              <div><dt>First target</dt><dd>Native SOL, Solana</dd></div>
               <div><dt>First adapter</dt><dd>Ed25519 atomic swaps</dd></div>
+              <div><dt>Deployer fee</dt><dd>Optional, fixed</dd></div>
+              <div><dt>Adapter scope</dt><dd>Per-program, isolated</dd></div>
               <div><dt>Swap logic in pool</dt><dd>None</dd></div>
               <div><dt>Adapter upgrades</dt><dd>None</dd></div>
             </dl>
