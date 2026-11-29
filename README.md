@@ -6,8 +6,9 @@ Static website for [parnote.org](https://parnote.org). Plain HTML, one styleshee
 
 | Path | Purpose |
 | :--- | :--- |
+| `wrangler.jsonc` | Cloudflare Workers Static Assets configuration (`public/` root, `404-page` handling) |
 | `public/index.html` | Single-page site |
-| `public/404.html` | Not found page (served automatically by Cloudflare Pages) |
+| `public/404.html` | Not found page (served with HTTP 404 via `not_found_handling`) |
 | `public/assets/styles.css` | All styles, light and dark themes |
 | `public/assets/theme.js` | Theme toggle (respects `prefers-color-scheme`, remembers an explicit choice in `localStorage`) |
 | `public/assets/fonts/` | Self-hosted Latin subsets of IBM Plex Sans and IBM Plex Mono, with `OFL-1.1.txt` |
@@ -21,17 +22,22 @@ Static website for [parnote.org](https://parnote.org). Plain HTML, one styleshee
 python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Then open `http://127.0.0.1:8000/`. The local server does not apply `public/_headers`; those take effect on Cloudflare Pages.
+Then open `http://127.0.0.1:8000/`. The local server does not apply `public/_headers`; those take effect on Cloudflare.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare
 
-1. Create a Pages project connected to this repository.
-2. Framework preset: `None`.
-3. Build command: leave empty.
-4. Build output directory: `public`.
-5. Add the custom domain `parnote.org`.
+### Workers Static Assets (recommended)
 
-Every push to the production branch publishes `public/` as is.
+1. In Cloudflare Dashboard, open **Workers & Pages** -> **Create application** -> connect this repository.
+2. Build command: leave empty.
+3. Deploy command: `npx wrangler deploy`.
+4. After deployment, open **Settings** -> **Domains & Routes** -> **Add** -> **Custom domain** and attach `parnote.org`.
+
+Every push to `main` publishes `public/` as is using `wrangler.jsonc`.
+
+### Cloudflare Pages (legacy)
+
+If deploying via Cloudflare Pages instead, set framework preset to `None`, leave the build command empty, and set the build output directory to `public`.
 
 ## Maintenance
 
