@@ -118,11 +118,11 @@
             <p class="layer-label">Layer 2</p>
             <h3>Open Atomic Settlement</h3>
             <p>A generic cross-program interface lets independent adapters move value in and out of the pool. Each adapter is its own immutable program with its own scope. New settlement paths can be added by anyone, without changing or trusting the core.</p>
-            <p>The design is multi-chain. The first implementation targets native SOL on Solana, with a generic Ed25519 adapter for cross-chain atomic swaps against chains that use that curve. The same BN254 circuit architecture is reusable on other chains.</p>
+            <p>The design is multi-chain. The first implementation targets native SOL on Solana, with a cross-chain atomic swap adapter for Ed25519 chains such as Monero and Zephyr. The same BN254 circuit architecture is reusable on other chains.</p>
             <dl class="facts">
               <div><dt>Interface</dt><dd>Generic CPI seam</dd></div>
               <div><dt>First target</dt><dd>Native SOL, Solana</dd></div>
-              <div><dt>First adapter</dt><dd>Ed25519 atomic swaps</dd></div>
+              <div><dt>First adapter</dt><dd>Cross-chain atomic swaps</dd></div>
               <div><dt>Swap logic in pool</dt><dd>None</dd></div>
               <div><dt>Adapter upgrades</dt><dd>None</dd></div>
             </dl>
