@@ -104,7 +104,7 @@
           <article class="layer">
             <p class="layer-label">Layer 1</p>
             <h3>Core Shielded Pool</h3>
-            <p>A one-to-one shielded pool for the native asset. Deposits become private notes; a Groth16 zero-knowledge proof shows that each spend is valid and balanced without revealing which notes were spent. Every note is stored as a fixed-size ciphertext, so all transactions look the same on chain.</p>
+            <p>A one-to-one shielded pool for the native asset. Deposits become private notes; a Groth16 zero-knowledge proof shows that each spend is valid and balanced without revealing which notes were spent. Every note is stored as a fixed-size ciphertext, so shielded notes and spends have a uniform shape on chain.</p>
             <p>Each new note also updates a rolling <code>sync_accumulator</code>. A wallet recomputes this hash over the data it received from a mirror and compares it with one on-chain read. If they match, the mirror served the complete and correct history.</p>
             <dl class="facts">
               <div><dt>Proof system</dt><dd>Groth16 over BN254</dd></div>

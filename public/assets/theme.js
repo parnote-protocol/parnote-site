@@ -10,6 +10,8 @@
     catch (e) { return null; }
   }
   function effective() {
+    var attr = root.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
     return stored() || (media && media.matches ? "dark" : "light");
   }
 
@@ -21,10 +23,12 @@
     var dark = effective() === "dark";
     button.setAttribute("aria-pressed", dark ? "true" : "false");
     button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+    /* Collapse the two media-scoped theme-color tags into one explicit tag. */
     var meta = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < meta.length; i++) {
-      meta[i].setAttribute("content", dark ? "#121513" : "#F6F3EC");
-      meta[i].removeAttribute("media");
+    for (var i = 1; i < meta.length; i++) meta[i].parentNode.removeChild(meta[i]);
+    if (meta.length) {
+      meta[0].removeAttribute("media");
+      meta[0].setAttribute("content", dark ? "#121513" : "#F6F3EC");
     }
   }
 
@@ -40,7 +44,7 @@
       sync(button);
     });
     if (media && media.addEventListener) {
-      media.addEventListener("change", function () { if (!stored()) sync(button); });
+      media.addEventListener("change", function () { if (!root.hasAttribute("data-theme")) sync(button); });
     }
   });
 })();
