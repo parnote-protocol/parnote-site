@@ -291,6 +291,8 @@ h1, h2, h3 { margin: 0; color: var(--ink); }
   background: var(--accent);
 }
 .plain li:first-child::before { top: 0.75rem; }
+.principle .note { margin-top: 1rem; font-size: 0.875rem; color: var(--ink-muted); }
+.principle p + .facts { margin-top: 1.25rem; }
 .table-wrap { overflow-x: auto; }
 .licenses {
   width: 100%;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parnote</title>
-<meta name="description" content="Parnote is minimal, immutable shielded pool infrastructure for native L1 assets, with open atomic settlement. Zero pool fee, no token, no DAO, no admin or upgrade keys.">
+<meta name="description" content="Parnote is open-source, non-custodial atomic swap software between native SOL on Solana and Ed25519 chains such as Zephyr, with an optional, immutable shielded pool. No token, no custody, no admin or upgrade keys.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
@@ -63,14 +63,14 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="overline">Shielded pools · Atomic settlement</p>
-      <h1 id="hero-title">Minimal, immutable shielded pools with open atomic settlement.</h1>
-      <p class="lede">Parnote is neutral privacy infrastructure for native L1 assets: a shielded pool that holds exactly what it receives and charges nothing for it. There is no token, no DAO, and no admin or upgrade key, so once deployed the rules cannot be changed by anyone.</p>
+      <p class="overline">Atomic swaps · Shielded pool</p>
+      <h1 id="hero-title">Non-custodial atomic swaps, with an optional shielded pool.</h1>
+      <p class="lede">Parnote is open-source software for trustless cross-chain swaps between native SOL on Solana and Ed25519 chains such as Zephyr and Monero. Swaps settle directly on Solana. A minimal, immutable shielded pool of native SOL is there when a swap should be private, and is never required.</p>
       <dl class="spec-strip">
+        <div><dt>Custody</dt><dd>None</dd></div>
         <div><dt>Pool Fee</dt><dd>0%</dd></div>
-        <div><dt>No Admin Keys</dt><dd>Immutable</dd></div>
-        <div><dt>Modular Settlement</dt><dd>Open CPI</dd></div>
-        <div><dt>Governance</dt><dd>No Token / No DAO</dd></div>
+        <div><dt>Admin Keys</dt><dd>None</dd></div>
+        <div><dt>Token</dt><dd>None</dd></div>
       </dl>
     </div>
   </section>
@@ -82,13 +82,15 @@
         <h2 id="concept-title">The Idea</h2>
       </header>
       <div class="section-body prose">
-        <p class="intro">Financial privacy works best as public infrastructure: a fixed set of rules that anyone can verify and no one can steer. Parnote is built to be exactly that, and nothing more.</p>
-        <p>Most privacy systems eventually depend on someone. A company that can change the contract, a governance token whose holders vote on parameters, or a custodian that holds funds on the user's behalf. Each of these is a point where incentives, pressure, or mistakes can alter the system after people have trusted it.</p>
-        <p>Parnote removes those points. Its programs are deployed without upgrade authority and without any administrative or pause key. The core pool charges no fee and there is no token, so there is no treasury to fund and no vote to win. What is deployed is what runs.</p>
-        <h3>Native assets only</h3>
-        <p>The pool holds the chain's own native asset at strict par. One unit shielded is one unit that can later be unshielded, with no wrapped asset, synthetic claim, or exchange rate in between. Using the pool only pays base network fees.</p>
+        <p class="intro">Moving value between chains should not mean trusting a bridge, an exchange, or a custodian. Parnote is a fixed set of rules that anyone can verify and no one can steer.</p>
+        <p>Most cross-chain settlement eventually depends on someone: a bridge with its own custody or validator set, an exchange that holds funds on the user's behalf, or a team that can change the contract. Each of these is a point where incentives, pressure, or mistakes can alter the system after people have trusted it.</p>
+        <p>Parnote removes those points. Two parties lock funds on their own chains under a shared spend key, and a single secret revealed on Solana decides who can spend what. The canonical programs are deployed without upgrade authority and without any administrative or pause key. There is no token, no DAO, and no treasury, so there is no vote to win. What is deployed is what runs.</p>
+        <h3>Direct by default</h3>
+        <p>A public swap opens and settles on Solana like any other transaction, through a program-controlled vault, and never touches the shielded pool. The other chain needs no smart contracts: its side is an ordinary address whose spend key is split between the two parties. Each party can recover its own funds from its seed phrase alone, provided it acts within the swap's on-chain time windows and the stated assumptions hold.</p>
+        <h3>Private when wanted</h3>
+        <p>The same swap can instead be funded from, and settled into, an optional shielded pool. The pool holds native SOL at strict par: one unit shielded is one unit that can later be unshielded, with no wrapped asset or exchange rate in between. It charges no fee; using it costs only Solana transaction fees and the rent of each spent note's nullifier account. The pool hides the funding source and the final recipient, while swap terms, amounts, and timing stay visible on chain.</p>
         <h3>Sync without asking</h3>
-        <p>A shielded wallet has to find its own notes. Asking a remote node about specific transactions would reveal exactly what the wallet is looking for. Instead, Parnote wallets download the complete public record from any static mirror and check it locally against a single value kept on chain. A mirror can be slow or offline, but it cannot hide or alter data without being detected, and it never learns which notes belong to whom.</p>
+        <p>A shielded wallet has to find its own notes. Asking a remote node about specific transactions would reveal exactly what the wallet is looking for. Instead, Parnote wallets download the complete public history from any mirror, or replay it over Solana RPC, and check it locally against a single value kept on chain, read from at least two independent operators. A mirror can be slow or offline, but it cannot hide or alter data without being detected, and it never learns which notes belong to whom.</p>
       </div>
     </div>
   </section>
@@ -100,34 +102,36 @@
         <h2 id="architecture-title">Architecture</h2>
       </header>
       <div class="section-body">
-        <p class="intro prose">Two layers with one narrow seam between them. The core pool knows nothing about swaps, and swap adapters never touch the pool's internals. The design is multi-chain; the first deployment targets native SOL on Solana, with the same BN254 circuit architecture reusable on other chains.</p>
+        <p class="intro prose">Two independent programs with one narrow seam between them. The swap adapter settles directly on Solana. The shielded pool is an optional privacy layer that the adapter reaches only through a generic cross-program interface. The pool contains no swap logic and re-checks every account, nullifier, and proof itself, so a faulty adapter can endanger only the funds entrusted to that adapter, never the pool.</p>
         <div class="layers">
           <article class="layer">
-            <p class="layer-label">Layer 1</p>
-            <h3>Core Shielded Pool</h3>
-            <p>A one-to-one shielded pool for the native asset. Deposits become private notes; a Groth16 zero-knowledge proof shows that each spend is valid and balanced without revealing which notes were spent. Every note is stored as a fixed-size ciphertext, so shielded notes and spends have a uniform shape on chain.</p>
-            <p>Each new note also updates a rolling <code>sync_accumulator</code>. A wallet recomputes this hash over the data it received from a mirror and compares it with one on-chain read. If they match, the mirror served the complete and correct history.</p>
+            <p class="layer-label">Settlement</p>
+            <h3>Atomic Swap Adapter</h3>
+            <p>The escrow adapter swaps native SOL against assets of CryptoNote-style chains with prime-order Ed25519 spend keys. Zephyr ZPH is enabled; ZSD, ZRS, and Monero XMR are reserved until each passes its own verification. One side locks SOL in a program-controlled vault, the other locks the target asset at an address whose spend key is split between both parties. The secret revealed on Solana decides the outcome, and disjoint on-chain time windows ensure that a claim and a refund can never both land.</p>
+            <p>Anyone can deploy an adapter, with its own fee of 0 to 200 bps, fixed at build time and paid only when a swap completes. The canonical adapters are deployed immutable. Because deployment is permissionless, a third-party adapter may still be upgradeable: the oracle pins each registered adapter's program hash, upgrade authority, and last deploy slot and quarantines it on any change, and stock clients keep external adapters disabled unless the signed registry enables them and the user opts in.</p>
             <dl class="facts">
-              <div><dt>First deployment</dt><dd>Native SOL, Solana</dd></div>
+              <div><dt>Default path</dt><dd>Direct, on Solana</dd></div>
+              <div><dt>Other chain</dt><dd>No smart contracts</dd></div>
+              <div><dt>Key checks</dt><dd>Subgroup, on chain</dd></div>
+              <div><dt>Target assets</dt><dd>ZPH enabled</dd></div>
+              <div><dt>Adapter fee</dt><dd>0 to 200 bps</dd></div>
+              <div><dt>Canonical deploy</dt><dd>No upgrade authority</dd></div>
+              <div><dt>Other adapters</dt><dd>Quarantined on change</dd></div>
+            </dl>
+          </article>
+          <article class="layer">
+            <p class="layer-label">Optional privacy</p>
+            <h3>Shielded Pool</h3>
+            <p>A one-to-one pool of native SOL. Deposits become private notes; a Groth16 zero-knowledge proof, generated on the user's device, shows that each spend is valid and balanced without revealing which notes were spent. Every transaction carries two fixed-size note ciphertexts, so shielded transactions have a uniform shape on chain.</p>
+            <p>Each successful transaction updates a rolling <code>sync_accumulator</code> in the pool state. A wallet recomputes this hash over the history a mirror served and compares it with the on-chain value. If they match, the mirror served the complete and correct history.</p>
+            <dl class="facts">
+              <div><dt>Interface</dt><dd>Generic CPI</dd></div>
+              <div><dt>Swap logic in pool</dt><dd>None</dd></div>
               <div><dt>Proof system</dt><dd>Groth16 over BN254</dd></div>
               <div><dt>Transaction shape</dt><dd>2 inputs, 2 outputs</dd></div>
               <div><dt>Note tree</dt><dd>Merkle, depth 32</dd></div>
               <div><dt>Encrypted note</dt><dd>Fixed 89 B</dd></div>
-              <div><dt>Proof size</dt><dd>128 B</dd></div>
-            </dl>
-          </article>
-          <article class="layer">
-            <p class="layer-label">Layer 2</p>
-            <h3>Open Atomic Settlement</h3>
-            <p>A generic cross-program interface lets independent adapters move value in and out of the pool. Each adapter is its own immutable program with its own scope and optional fixed deployer fee. New settlement paths can be added by anyone, without changing or trusting the core.</p>
-            <p>The first adapter enables cross-chain atomic swaps between the Solana pool and Ed25519 chains such as Monero and Zephyr, without requiring smart contracts on the counterparty chain. Independent adapters can target other curves, tokens, or settlement rails.</p>
-            <dl class="facts">
-              <div><dt>Interface</dt><dd>Generic CPI seam</dd></div>
-              <div><dt>First adapter</dt><dd>Ed25519 atomic swaps</dd></div>
-              <div><dt>Deployer fee</dt><dd>Optional, fixed</dd></div>
-              <div><dt>Adapter scope</dt><dd>Per-program, isolated</dd></div>
-              <div><dt>Swap logic in pool</dt><dd>None</dd></div>
-              <div><dt>Adapter upgrades</dt><dd>None</dd></div>
+              <div><dt>Proof size</dt><dd>128 B compressed</dd></div>
             </dl>
           </article>
         </div>
@@ -147,15 +151,16 @@
           <div class="principle">
             <h3>Verification discipline</h3>
             <ul class="plain">
-              <li><strong>TLA+ model checking</strong> of the cross-chain protocol, including deliberate mutations that must fail.</li>
-              <li><strong>Picus</strong> checks that the circuit is not under-constrained, so every public input determines a unique result.</li>
-              <li><strong>AWS Kani</strong> symbolic verification of on-chain arithmetic and state transitions.</li>
-              <li><strong>Differential fuzzing</strong> across independent implementations and test vectors.</li>
+              <li><strong>TLA+ model checking</strong> of the two-chain escrow protocol: no double theft and no ransom deadlock, also under crashes and dropped broadcasts, with deliberate mutations that must fail.</li>
+              <li><strong>Picus and Circomspect</strong> check the circuit for under-constrained signals. All 27 gating Picus runs report safe on two solvers, and Circomspect reports zero errors.</li>
+              <li><strong>AWS Kani</strong> runs ten bounded model-checking harnesses on the production Rust, from pool solvency and the deposit cap to escrow window disjointness and Ed25519 point checks, with a mutation gate that confirms they catch injected bugs.</li>
+              <li><strong>LiteSVM and differential fuzzing</strong> exercise the real program binaries, and fuzz them against an independent reference state machine for exact parity.</li>
             </ul>
+            <p class="note">These are the project's own checks. They are not a substitute for an independent external audit, which has not yet taken place.</p>
           </div>
           <div class="principle">
             <h3>A clean SDK boundary</h3>
-            <p>The wallet SDK is pure Rust with zero GPL dependencies, so it can be embedded in mobile and desktop apps under permissive terms. Proving, note encryption, and mirror verification all live behind that boundary.</p>
+            <p>The wallet SDK is pure Rust under <code>MIT OR Apache-2.0</code> with zero GPL dependencies. It builds natively for desktop and mobile, with Kotlin, Swift, and Dart bindings, and for the browser as WebAssembly through <code>parnote-sdk-wasm</code>. Key derivation, proving, note encryption, swap sessions, recovery, and mirror verification all live behind that boundary. The core and the browser build have fully permissive dependency trees; only the Kotlin and Swift bindings add Mozilla's <code>MPL-2.0</code> UniFFI runtime.</p>
           </div>
           <div class="principle">
             <h3>Open licensing</h3>
@@ -163,9 +168,9 @@
               <table class="licenses">
                 <thead><tr><th scope="col">Component</th><th scope="col">License</th></tr></thead>
                 <tbody>
-                  <tr><td>Specifications</td><td><code>CC0-1.0</code></td></tr>
-                  <tr><td>Circuits, programs, SDK</td><td><code>MIT OR Apache-2.0</code></td></tr>
-                  <tr><td>Maker and CLI</td><td><code>AGPL-3.0-or-later</code></td></tr>
+                  <tr><td>Specifications, reference models, test vectors</td><td><code>CC0-1.0</code></td></tr>
+                  <tr><td>Circuits, Solana programs, SDK, oracle verifier, tests</td><td><code>MIT OR Apache-2.0</code></td></tr>
+                  <tr><td>Maker, CLI and recovery tool, directory, oracle services and dashboard, web wallet</td><td><code>AGPL-3.0-or-later</code></td></tr>
                 </tbody>
               </table>
             </div>
@@ -175,10 +180,45 @@
     </div>
   </section>
 
-  <section id="security" class="section" aria-labelledby="security-title">
+  <section id="devnet" class="section" aria-labelledby="devnet-title">
     <div class="wrap grid">
       <header class="section-head">
         <p class="index">04</p>
+        <h2 id="devnet-title">Docs &amp; Devnet</h2>
+      </header>
+      <div class="section-body">
+        <p class="intro prose">Parnote runs only on Solana Devnet and a dedicated Zephyr Devnet. There is no mainnet deployment, and no mainnet decision has been made.</p>
+        <div class="principles">
+          <div class="principle">
+            <h3>Documentation</h3>
+            <p>The technical paper, the guides for testers and operators, and answers to common questions. Where a document and the frozen specifications differ, the specifications win.</p>
+            <dl class="facts">
+              <div><dt>Overview</dt><dd><a href="/docs/">Documentation hub</a></dd></div>
+              <div><dt>Integrators</dt><dd><a href="/docs/paper/">Technical Paper</a></dd></div>
+              <div><dt>Testers</dt><dd><a href="/docs/devnet/">Devnet Tester Guide</a></dd></div>
+              <div><dt>Operators</dt><dd><a href="/docs/maker/">Maker and Node Operator Guide</a></dd></div>
+              <div><dt>Everyone</dt><dd><a href="/docs/faq/">FAQ</a></dd></div>
+            </dl>
+          </div>
+          <div class="principle">
+            <h3>Live Devnet tools</h3>
+            <p>Devnet only: test assets with no real value. Do not send real funds to any Devnet address. The Devnet pool uses a test-only verifying key that provides no soundness guarantee.</p>
+            <dl class="facts">
+              <div><dt>Wallet</dt><dd><a href="https://wallet-dev.parnote.org/" rel="noopener">wallet-dev.parnote.org</a></dd></div>
+              <div><dt>Faucet</dt><dd><a href="https://faucet.parnote.org/" rel="noopener">faucet.parnote.org</a></dd></div>
+              <div><dt>Oracle</dt><dd><a href="https://oracle-dev.parnote.org/" rel="noopener">oracle-dev.parnote.org</a></dd></div>
+              <div><dt>Explorer</dt><dd><a href="https://explorer-dev.parnote.org/" rel="noopener">explorer-dev.parnote.org</a></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="section" aria-labelledby="security-title">
+    <div class="wrap grid">
+      <header class="section-head">
+        <p class="index">05</p>
         <h2 id="security-title">Security &amp; Contact</h2>
       </header>
       <div class="section-body">

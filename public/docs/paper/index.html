@@ -124,7 +124,7 @@
       </div>
     </nav>
     <article class="doc-body">
-<p>Status: draft for review. Describes the frozen v3 specifications and the Solana Devnet deployment of 2026-12-04. Parnote is not deployed on Solana mainnet, and the Devnet pool uses a test-only verifying key.</p>
+<p>Status: Devnet release. Describes the frozen v3 specifications and the Solana Devnet deployment of 2026-12-04. Parnote is not deployed on Solana mainnet, and the Devnet pool uses a test-only verifying key.</p>
 <h2 id="abstract">Abstract <a class="anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
 <p>Parnote is an open-source, non-custodial cross-chain atomic swap protocol with an optional shielded pool. It settles native <code>SOL</code> on Solana against assets of CryptoNote-style chains, with <code>ZPH</code> on Zephyr as the first and, so far, only live-verified target asset. There is no bridge, no wrapped asset, no custodian and no administrator. Two parties lock funds on their own chains under a shared spend key, and a single revealed scalar decides who can spend what.</p>
 <p>Swaps are direct by default: the amounts and parties are visible on Solana like any other transaction. When a user wants privacy, the same swap can be funded from, and settled into, an immutable shielded pool of native <code>SOL</code>. The pool is a separate program and is never required.</p>
