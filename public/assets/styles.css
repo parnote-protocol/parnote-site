@@ -357,6 +357,8 @@ h1, h2, h3 { margin: 0; color: var(--ink); }
   .intro { font-size: 1.125rem; }
 }
 @media (max-width: 30rem) {
+  html { scroll-padding-top: 9rem; }
+  .nav ul { flex-wrap: wrap; justify-content: flex-start; gap: 0 1.125rem; }
   .spec-strip dd { font-size: 0.875rem; white-space: nowrap; }
   .spec-strip dt { letter-spacing: 0.06em; }
   .spec-strip > div { padding-right: 0.75rem; }

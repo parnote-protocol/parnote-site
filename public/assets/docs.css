@@ -1,0 +1,133 @@
+/* Parnote documentation pages. Builds on the tokens in styles.css. */
+
+.nav a[aria-current] { color: var(--accent); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Hub */
+.hub { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.hub .overline { color: var(--accent); margin-bottom: 1.75rem; }
+.hub h1, .doc-head h1 {
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  padding-top: 1.75rem;
+  border-top: 3px solid var(--ink);
+}
+.hub h1 { font-size: clamp(2.125rem, 4.8vw, 3.5rem); }
+.doc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem);
+  margin: clamp(3rem, 6vw, 4.5rem) 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-list li { border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+.doc-list h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.25; margin-bottom: 0.75rem; }
+.doc-list p { max-width: var(--measure); margin: 0; }
+.doc-list .doc-audience {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.625rem;
+}
+.hub h2:not(.visually-hidden) { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 1.25rem; }
+
+/* Document layout */
+.doc {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 72ch);
+  grid-template-areas: "head head" "toc body";
+  justify-content: space-between;
+  column-gap: clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6rem);
+}
+.doc-head { grid-area: head; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.doc-head h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); }
+.crumb { font-size: 0.875rem; font-weight: 500; margin-bottom: 1.25rem; }
+
+.toc {
+  grid-area: toc;
+  align-self: start;
+  position: sticky;
+  top: 5.75rem;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 7rem);
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.toc-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.75rem; }
+.toc-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 0.125rem 0.5rem 0.125rem 0.125rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { margin: 0.5rem 0 0; }
+.toc li:first-child { margin-top: 0; }
+.toc ol ol { margin-top: 0.5rem; padding-left: 0.75rem; border-left: 1px solid var(--border); }
+.toc a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+.toc ol ol a { color: var(--ink-muted); }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.toc code { background: none; border: 0; padding: 0; font-size: 0.95em; }
+
+/* Prose */
+.doc-body { grid-area: body; min-width: 0; max-width: 72ch; line-height: 1.65; }
+.doc-body > :first-child { margin-top: 0; }
+.doc-body h2, .doc-body h3 { line-height: 1.25; scroll-margin-top: 0; }
+.doc-body h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.02em; margin: 3.25rem 0 1.25rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+.doc-body h3 { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; margin: 2.25rem 0 0.75rem; }
+.anchor { font-family: var(--font-mono); font-weight: 400; font-size: 0.8em; text-decoration: none; color: var(--ink-muted); opacity: 0; padding-inline: 0.2em; }
+h2:hover > .anchor, h3:hover > .anchor, .anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .anchor { opacity: 0.6; } }
+.doc-body ul, .doc-body ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+.doc-body li { margin-bottom: 0.4rem; }
+.doc-body li::marker { color: var(--accent); }
+.doc-body blockquote { margin: 1.5rem 0; padding: 0.875rem 1.25rem; background: var(--accent-tint); border-left: 3px solid var(--accent); }
+.doc-body blockquote p:last-child { margin-bottom: 0; }
+.doc-body pre {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0.875rem 1rem;
+  overflow-x: auto;
+  background: var(--paper-subtle);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  line-height: 1.5;
+}
+.doc-body pre code { background: none; border: 0; padding: 0; overflow-wrap: normal; white-space: pre; }
+
+/* Tables */
+.doc-body .table-wrap { margin: 1.25rem 0 1.75rem; }
+.doc-body table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 0.875rem; line-height: 1.5; }
+.doc-body th, .doc-body td { text-align: left; vertical-align: top; padding: 0.625rem 1rem 0.625rem 0; }
+.doc-body th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--border-strong); }
+.doc-body td { border-bottom: 1px solid var(--border); }
+.doc-body tbody tr:last-child td { border-bottom: 0; }
+.doc-body th code { font-size: 1em; background: none; border: 0; padding: 0; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.doc-body .num { text-align: right; font-variant-numeric: tabular-nums; }
+.doc-body td code { overflow-wrap: normal; white-space: nowrap; }
+
+/* Previous and next */
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin: 4rem 0 2rem; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+.pager a { display: block; font-weight: 600; text-decoration: none; }
+.pager a:hover { text-decoration: underline; }
+.pager span { display: block; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
+.pager .next { grid-column: 2; text-align: right; }
+
+@media (max-width: 60rem) {
+  .doc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "toc" "body"; }
+  .toc { position: static; max-height: 20rem; margin-bottom: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-strong); }
+  .doc-body { max-width: min(72ch, 100%); }
+  .doc-list { grid-template-columns: minmax(0, 1fr); }
+  .doc-body table { min-width: 32rem; }
+}

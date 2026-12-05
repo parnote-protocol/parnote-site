@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parnote Maker and Node Operator Guide · Docs</title>
+<meta name="description" content="Requirements and operating guidance for running parnote-maker.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://parnote.org/docs/maker/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Parnote, home">
+      <svg class="lockup" viewBox="13 11 235 42" width="157" height="28" aria-hidden="true" focusable="false">
+        <path d="M13 11 H41 A14 14 0 0 1 55 25 H47 A6 6 0 0 0 41 19 H21 V53 H13 Z"/>
+        <rect class="bar" x="27" y="31" width="28" height="8"/>
+        <rect class="bar" x="27" y="45" width="28" height="8"/>
+        <g transform="translate(0 3.5)">
+          <path fill-rule="evenodd" d="M76 14 H89.5 A8.5 8.5 0 0 1 89.5 31 H80 V43 H76 Z M80 18 H89.5 A4.5 4.5 0 0 1 89.5 27 H80 Z"/>
+          <path fill-rule="evenodd" d="M115 21 A11 11 0 1 0 115 43 A11 11 0 1 0 115 21 Z M115 25 A7 7 0 1 1 115 39 A7 7 0 1 1 115 25 Z"/>
+          <rect x="122" y="21" width="4" height="22"/>
+          <rect x="133" y="21" width="4" height="22"/>
+          <path d="M133 33 A12 12 0 0 1 145 21 H147 V25 H145 A8 8 0 0 0 137 33 Z"/>
+          <rect x="152" y="21" width="4" height="22"/>
+          <path d="M152 31 A10 10 0 0 1 172 31 V43 H168 V31 A6 6 0 0 0 156 31 Z"/>
+          <path fill-rule="evenodd" d="M189 21 A11 11 0 1 0 189 43 A11 11 0 1 0 189 21 Z M189 25 A7 7 0 1 1 189 39 A7 7 0 1 1 189 25 Z"/>
+          <rect x="205" y="21" width="14" height="4"/>
+          <path d="M209 14 H213 V35 A4 4 0 0 0 217 39 H220 V43 H217 A8 8 0 0 1 209 35 Z"/>
+          <path fill-rule="evenodd" d="M246.82 34 A11 11 0 1 0 244.43 39.07 L241.36 36.5 A7 7 0 0 1 229.29 34 H246.82 Z M229.29 30 A7 7 0 0 1 242.71 30 Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#concept">Concept</a></li>
+        <li><a href="/#architecture">Architecture</a></li>
+        <li><a href="/#principles">Principles</a></li>
+        <li><a href="/#security">Security</a></li>
+        <li><a href="/docs/" aria-current="true">Docs</a></li>
+        <li><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="7.25" class="ring"/>
+        <path d="M10 2.75 A7.25 7.25 0 0 1 10 17.25 Z" class="half"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap doc">
+    <div class="doc-head">
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+      <h1>Parnote Maker and Node Operator Guide</h1>
+    </div>
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <div class="toc-scroll" tabindex="0">
+<ol>
+<li><a href="#1-what-a-maker-is">1. What a maker is</a>
+</li>
+<li><a href="#2-hard-production-requirements">2. Hard production requirements</a>
+<ol>
+<li><a href="#2-1-solana-rpc-providers">2.1 Solana RPC providers</a></li>
+<li><a href="#2-2-zephyr-daemons">2.2 Zephyr daemons</a></li>
+<li><a href="#2-3-secrets-and-process-hardening">2.3 Secrets and process hardening</a></li>
+</ol>
+</li>
+<li><a href="#3-wallets-and-funding">3. Wallets and funding</a>
+<ol>
+<li><a href="#3-1-multi-output-zephyr-funding">3.1 Multi-output Zephyr funding</a></li>
+</ol>
+</li>
+<li><a href="#4-pricing-spread-and-fee-economics">4. Pricing, spread and fee economics</a>
+</li>
+<li><a href="#5-inventory-caps-and-circuit-breakers">5. Inventory, caps and circuit breakers</a>
+<ol>
+<li><a href="#5-1-inventory-and-the-hot-wallet-floor">5.1 Inventory and the hot-wallet floor</a></li>
+<li><a href="#5-2-circuit-breakers">5.2 Circuit breakers</a></li>
+<li><a href="#5-3-deadline-risk">5.3 Deadline risk</a></li>
+<li><a href="#5-4-timing-parameters-worth-knowing">5.4 Timing parameters worth knowing</a></li>
+</ol>
+</li>
+<li><a href="#6-monitoring-and-operations">6. Monitoring and operations</a>
+</li>
+<li><a href="#7-devnet-first">7. Devnet first</a>
+</li>
+</ol>
+      </div>
+    </nav>
+    <article class="doc-body">
+<p>Audience: independent operators preparing to run <code>parnote-maker</code> on Devnet or mainnet.</p>
+<p>Parnote has no mainnet deployment today. The requirements below are the ones the software enforces or that the project recommends for any production maker. A rule the daemon enforces is marked <strong>enforced</strong>; everything else is a recommendation. The maker wire API (<code>MAKER_API.md</code>) is still a draft specification.</p>
+<p>Operating a maker means quoting prices and trading against members of the public. Depending on where you live and operate, that may be a regulated activity. Make your own legal assessment before you run a maker with real value.</p>
+<h2 id="1-what-a-maker-is">1. What a maker is <a class="anchor" href="#1-what-a-maker-is" aria-label="Link to this section">#</a></h2>
+<p>A maker is a headless API daemon that acts as the counterparty to swaps. It publishes a signed announcement, quotes prices, and executes swaps through an immutable escrow adapter. It is not a custodian:</p>
+<ul>
+<li>It never holds user funds. A taker's <code>SOL</code> sits in an escrow vault controlled by the adapter program, and moves only under the state machine.</li>
+<li>It is free to set its own spread and pricing. No one approves prices.</li>
+<li>Its own funds are at risk only through its own inventory and the residual risks the protocol states openly, such as a target-chain reorg deeper than the agreed confirmations (see section 5).</li>
+</ul>
+<p>A maker needs wallets on both chains, a price feed, and reliable infrastructure. It must be reachable over HTTPS, and it can be listed in the signed directory so clients can find it.</p>
+<p>A maker can take either side of a swap. In a <code>SOL</code> to <code>ZPH</code> swap the taker is Alice and the maker is Bob (it locks <code>ZPH</code> and claims <code>SOL</code>). In a <code>ZPH</code> to <code>SOL</code> swap the maker is Alice: it locks the <code>SOL</code>, and it therefore funds <code>payout_amount + deployer_fee + claim_stipend</code>, so the adapter fee and the stipend come out of the maker's side in that direction.</p>
+<p>Browser takers cannot swap yet. The Devnet browser wallet keeps swaps disabled until a Zephyr wallet layer for the browser exists (tracked as <code>W-1</code>), so for now a maker's counterparties use command-line or developer tooling.</p>
+<p>HTTP endpoints, in brief: <code>GET /announcement</code>, <code>GET /quote</code>, <code>GET /quote/indicative</code>, <code>POST /swap/init</code> (with a <code>?probe=1</code> variant), <code>POST /swap/confirm</code>, <code>POST /swap/cosign</code> and <code>POST /swap/sponsor</code>. Errors use a JSON envelope with a code and a correlation ID. <code>503 PAUSED</code> means intake is paused: the kill switch is engaged, the target chain is paused or its tip is stale, or the open-swap fee reserve ran low. A separate admin socket (mode <code>0600</code>, never exposed over HTTP) serves <code>GET /admin/status</code>, <code>POST /admin/kill-switch</code>, <code>POST /admin/resume</code> and <code>POST /admin/confirm-user</code>.</p>
+<h2 id="2-hard-production-requirements">2. Hard production requirements <a class="anchor" href="#2-hard-production-requirements" aria-label="Link to this section">#</a></h2>
+<p>These apply to any maker or oracle operator outside Devnet.</p>
+<h3 id="2-1-solana-rpc-providers">2.1 Solana RPC providers <a class="anchor" href="#2-1-solana-rpc-providers" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Run <strong>at least two independent Solana RPC providers</strong> on <strong>distinct registrable domains</strong>, ideally with your own API keys. The daemon refuses to start with fewer than two RPC URLs (<strong>enforced</strong>), and in <code>env: &quot;prod&quot;</code> every RPC URL must be public <code>https</code> (<strong>enforced</strong>: loopback, private-network and plain <code>http</code> URLs are rejected). A local validator therefore counts only if it is served over public HTTPS.</li>
+<li>The maker, mirrors and recovery tools count quorum legs by host key, not by URL: the registrable domain (the last two labels, or three under shared hosting suffixes), an IPv4 <code>/24</code> or an IPv6 <code>/48</code>. Two endpoints on one domain are one leg. They still pass the startup check, but safety reads with a single leg fail closed (<strong>enforced</strong>).</li>
+<li><strong>Never use the public rate-limited Solana endpoints (<code>api.mainnet-beta.solana.com</code>, or <code>api.devnet.solana.com</code> for a Devnet maker or oracle) as a production leg.</strong> Under load they answer <code>429</code>, which opens the client's circuit breaker on that leg at once and can delay time-critical transactions. On Devnet, the public endpoint answered <code>429</code> to the oracle's transaction scans and stopped snapshot publication for about 46 minutes, until it was replaced with a keyed provider.</li>
+<li>Choose providers that serve the calls you need. In testing, one provider rejected <code>getProgramAccounts</code>, and two others did not serve the heavy scan that seed-only recovery performs. Verify each provider before you rely on it.</li>
+</ul>
+<h3 id="2-2-zephyr-daemons">2.2 Zephyr daemons <a class="anchor" href="#2-2-zephyr-daemons" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Run <strong>at least two independent Zephyr daemons.</strong> With <code>env: &quot;prod&quot;</code>, the maker refuses to start with fewer than two distinct daemon URLs, and in every environment it rejects duplicates after URL normalization (<strong>enforced</strong>). Only the first two daemon URLs are used. The software cannot tell whether two hostnames are really independent nodes; that is your responsibility.</li>
+<li>Recommended Docker layout: one local <code>zephyrd</code>, plus one independent external Zephyr node that you do not control.</li>
+<li>The maker cross-checks both daemons on every chain view. If their tips differ by more than 5 blocks, their transaction facts disagree, either reports a paused chain, or the second daemon is unreachable, reads fail closed. A paused chain or a target tip that has been stale for 120 s answers new swaps with <code>503 PAUSED</code>. The pause clears by itself once both daemons agree again, and in-flight swaps keep their safety actions.</li>
+<li>The single-daemon setup is accepted only with <code>env: &quot;dev&quot;</code>.</li>
+</ul>
+<h3 id="2-3-secrets-and-process-hardening">2.3 Secrets and process hardening <a class="anchor" href="#2-3-secrets-and-process-hardening" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Use mode <code>0400</code> for every key file and every file that contains an RPC URL with a <code>#bearer=</code> token.</strong> The tools differ in what they enforce: the directory and oracle signers accept exactly <code>0400</code> or <code>0600</code>; the maker refuses a wallet secret with any group or world bit, a symbolic link, or a file owned by another user; the <code>--rpc-file</code> lists are not mode-checked by any tool, so their <code>0400</code> mode is your responsibility.</li>
+<li>Read secrets from files or file descriptors, never from environment variables or command-line arguments. The maker takes its wallet secret from exactly one of <code>--secret-file</code>, <code>--secret-fd</code> or <code>--secret-stdin</code>, and rejects a secret passed as an argument (<strong>enforced</strong>). The Zephyr wallet password is read by <code>zephyr-wallet-rpc</code> from its own <code>0400</code> password file.</li>
+<li>Run containers as a dedicated <strong>non-root</strong> user, with a <strong>read-only root filesystem</strong>, all capabilities dropped and <code>no-new-privileges</code>. The maker also disables core dumps and process dumping at start.</li>
+<li>Publish ports on <strong>loopback only</strong>, and put a reverse proxy or tunnel in front. Example: publish the maker as <code>127.0.0.1:8095</code> on the host and let the tunnel terminate TLS. The daemon does not check this for you.</li>
+<li>Do not publish the Zephyr admin RPC or any wallet RPC. Keep them on internal networks only.</li>
+<li>Serve HTTPS with a valid certificate. The specification also allows a Tor <code>.onion</code> endpoint in addition; the Devnet maker deliberately does not publish one.</li>
+<li>The maker's ephemeral wallet RPC must be on loopback in every environment (<strong>enforced</strong>), so on Docker the maker and that RPC share one network namespace.</li>
+<li>Keep keyed RPC URLs out of any public configuration file. Pass them through <code>--rpc-file</code>.</li>
+</ul>
+<p>A keyed URL uses a fragment form, for example <code>https://provider.example/a#bearer=TOKEN</code>. When the maker reads such a URL, it first splits off the <code>#bearer=</code> fragment, and only then applies the URL policy of the specification (public <code>https</code> in <code>env: &quot;prod&quot;</code>, no private or loopback hosts) to the remaining wire URL. The token is never part of the request URL: it is sent only as an <code>Authorization: Bearer</code> header, and it is redacted from errors and debug output.</p>
+<p>Quorum counting is separate from URL validation. A safety read accepts only a set of at least two legs that have both a distinct <code>operator_id</code> and a distinct host key. Two URLs from one provider, or two providers behind one registrable domain, count as one leg.</p>
+<h2 id="3-wallets-and-funding">3. Wallets and funding <a class="anchor" href="#3-wallets-and-funding" aria-label="Link to this section">#</a></h2>
+<p>A maker needs:</p>
+<ol>
+<li>A wallet root held as a <code>0400</code> secret: 64 bytes as hex, or a BIP-39 mnemonic. Its Solana swap keys and its announcement key (<code>m/44'/501'/20558'/4'/0'</code>) are separate derived keys.</li>
+<li>A Zephyr hot wallet, opened at start from a password stored in a <code>0400</code> secret, so a wallet RPC restart never leaves the maker without an open wallet.</li>
+<li>A strictly separate ephemeral wallet RPC for lock verification and sweeps, paired one to one with the hot wallet RPC (<strong>enforced</strong>). The maker creates its ephemeral wallets in memory, never on disk. Older builds leaked ephemeral wallet files until the volume filled, which stopped the maker from locking. That is fixed, but a small tmpfs with monitoring is still wise.</li>
+</ol>
+<p>Keep encrypted offline backups of <strong>both</strong> wallets. They are separate secrets, and neither restores the other:</p>
+<ul>
+<li>the Parnote and Solana wallet root (the 24-word BIP-39 mnemonic or the 64-byte hex root), which holds your swap authority keys and your announcement key, and</li>
+<li>the 25-word seed of the Zephyr hot wallet (or the wallet secret it is restored from).</li>
+</ul>
+<p>Encrypt each with an offline key, store them with other offline secrets, and test a restore. Do not put either in routine data backups.</p>
+<h3 id="3-1-multi-output-zephyr-funding">3.1 Multi-output Zephyr funding <a class="anchor" href="#3-1-multi-output-zephyr-funding" aria-label="Link to this section">#</a></h3>
+<p>A maker acting as Bob locks <code>ZPH</code> once per swap. Under the standard CryptoNote rule, change from a spent output cannot be spent again for 10 blocks. If all your <code>ZPH</code> sits in one large output, concurrent swaps wait for each other.</p>
+<p>Fund the Zephyr hot wallet with <strong>several separate outputs</strong> instead. For example, split the float into a number of outputs sized to your typical swap, using same-asset transfers to yourself. This lets several swaps lock at once. Keep the number of outputs in line with your open-swap cap. Swaps in the <code>SOL</code> to <code>ZPH</code> direction stay refused until the maker has observed an unlocked <code>ZPH</code> balance (<strong>enforced</strong>).</p>
+<h2 id="4-pricing-spread-and-fee-economics">4. Pricing, spread and fee economics <a class="anchor" href="#4-pricing-spread-and-fee-economics" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>The maker reads a reference mid price from a feed, in <code>ZPH</code> per <code>SOL</code> scaled by <code>1e8</code> (<code>mid_price_e8</code>). The feed must answer with fresh data: older than <code>max_feed_age_s</code> (at most 60 s) or unreachable means <code>503 PRICE_STALE</code> and no quotes, instead of a wrong price (<strong>enforced</strong>). The maker refreshes the feed on its own thread, so a slow swap step cannot starve it.</li>
+<li>The maker applies a <strong>half-spread</strong> around the mid price: <code>half_spread_bps</code>, from <code>0</code> to <code>250</code> (<strong>enforced</strong>). The quote you publish has a bid and an ask, and the distance between them is your gross margin on a round trip.</li>
+<li><code>quote_tolerance_bps</code> limits adverse drift on a signed quote and must not exceed the half-spread (<strong>enforced</strong>).</li>
+<li><strong>The adapter fee is not maker revenue.</strong> Each completed swap pays <code>deployer_fee</code> (<code>DEPLOYER_FEE_BPS</code>, compile-time, <code>0..=200</code> bps) to the adapter's <code>DEPLOYER_FEE_RECIPIENT</code>. Takers see it before confirming. If you deploy your own adapter you also earn that fee, but it is a separate decision from running a maker.</li>
+<li>The maker pays its own Solana and Zephyr transaction fees and keeps a reserve for every open swap, so size your spread to cover them, the target-chain reorg risk and your inventory cost.</li>
+<li>The oracle weights adapters with <code>DEPLOYER_FEE_BPS &gt;= 10</code>. Adapters below that appear in the oracle as informational, with zero weight.</li>
+</ul>
+<h2 id="5-inventory-caps-and-circuit-breakers">5. Inventory, caps and circuit breakers <a class="anchor" href="#5-inventory-caps-and-circuit-breakers" aria-label="Link to this section">#</a></h2>
+<h3 id="5-1-inventory-and-the-hot-wallet-floor">5.1 Inventory and the hot-wallet floor <a class="anchor" href="#5-1-inventory-and-the-hot-wallet-floor" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>sol_hot_floor_lamports</code> and <code>zph_hot_floor_atomic</code> set a floor under each hot balance. They are required settings; the Devnet template uses 0.5 <code>SOL</code> for the <code>SOL</code> floor.</li>
+<li>Before it accepts a new swap at <code>/swap/init</code> or <code>/swap/confirm</code>, the maker checks that its <code>SOL</code> balance after the swap still covers the floor plus a fee reserve for every open swap including the new one (<code>urgent_fee_max_lamports + settle_cost_reserve_lamports</code>, 0.05 plus 0.005 <code>SOL</code> in the template). Under the template values the first swap needs at least 0.555 <code>SOL</code>. Otherwise the maker answers <code>503 CAPACITY_EXHAUSTED</code>. If the reserve for already open swaps runs low, intake pauses itself until it is restored.</li>
+<li>Hard caps limit exposure: <code>max_payout_lamports</code>, <code>max_locked_sol_lamports</code>, <code>exposure_cap_lamports</code>, <code>max_open_swaps</code>, <code>daily_notional_cap_lamports</code> (counted separately per direction) and <code>max_pending_negotiations</code> (below the recovery gap limit of 20). The Devnet template uses a 1 <code>SOL</code> payout cap, 3 <code>SOL</code> locked and exposure caps, 6 open swaps and 20 <code>SOL</code> of daily notional.</li>
+<li>Keep your target-chain float to what these caps require. The config has no <code>ZPH</code> balance cap, so that discipline is yours.</li>
+</ul>
+<h3 id="5-2-circuit-breakers">5.2 Circuit breakers <a class="anchor" href="#5-2-circuit-breakers" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Breaker</th>
+<th scope="col">Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price jump guard</td>
+<td>A reference sample that moves more than <code>max_feed_jump_bps</code> (default <code>1000</code> bps, valid <code>1..=5000</code>) from a sample at most 600 s old is rejected. Hard minimum and maximum price bounds also apply (<strong>enforced</strong>)</td>
+</tr>
+<tr>
+<td>Stale feed</td>
+<td>No fresh price means no quote (<code>503 PRICE_STALE</code>)</td>
+</tr>
+<tr>
+<td>Dual-daemon cross-check</td>
+<td>Disagreeing, paused or unreachable Zephyr daemons fail reads closed; a paused chain or stale tip pauses intake until cleared</td>
+</tr>
+<tr>
+<td>Kill switch</td>
+<td>Send <code>SIGUSR1</code> to the maker process, or call <code>POST /admin/kill-switch</code> on the admin socket. The latch engages immediately and new intake answers <code>503 PAUSED</code>, while open swaps keep stepping so their refunds, claims and settlements still happen. Clear it with <code>POST /admin/resume</code>. The latch is not persisted: a restart also clears it</td>
+</tr>
+<tr>
+<td>Storage failure</td>
+<td>A fatal write-ahead-log or <code>fsync</code> error engages the kill switch and exits non-zero</td>
+</tr>
+<tr>
+<td>Reorg exposure cap</td>
+<td>Aggregate <code>ZPH</code> to <code>SOL</code> volume below 60 confirmations is capped by <code>exposure_cap_lamports</code>, which may not exceed 15 <code>SOL</code> (<strong>enforced</strong>)</td>
+</tr>
+<tr>
+<td>Lock-griefing guard</td>
+<td>In the <code>SOL</code> to <code>ZPH</code> direction, a cap per taker identity (twice <code>max_payout_lamports</code>) and escalating cooldowns limit how much <code>ZPH</code> one taker can keep the maker locking (<strong>enforced</strong>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Always have a runbook for <code>SIGUSR1</code> and <code>/admin/resume</code>, and practice both.</p>
+<p>Because a restart clears the kill switch, configure your supervisor so that it does not blindly auto-restart the maker after a fatal write-ahead-log or <code>fsync</code> exit. A restart on a failing disk would reopen intake. Alert a human, check the storage, and restart only once the disk is healthy. A watchdog that restarts within a few seconds can still make sense for ordinary crashes, because open swaps need the daemon running to meet their deadlines.</p>
+<h3 id="5-3-deadline-risk">5.3 Deadline risk <a class="anchor" href="#5-3-deadline-risk" aria-label="Link to this section">#</a></h3>
+<p>A maker is a swap party, and the swap deadlines apply to it like to anyone else. Downtime can cost real funds:</p>
+<ul>
+<li><strong>As Alice</strong> (<code>ZPH</code> to <code>SOL</code>, the maker locks <code>SOL</code>): if the maker is down past the SDK refund cutoff <code>t2 - 900</code> and cannot refund before <code>t2</code>, the counterparty can call <code>punish</code> from <code>t2</code> and take the maker's <code>SOL</code>.</li>
+<li><strong>As Bob</strong> (<code>SOL</code> to <code>ZPH</code>, the maker locks <code>ZPH</code>): the maker must claim before the SDK claim cutoff <code>t_claim_deadline - 600</code>. If it misses the claim window, the taker refunds, and the maker can only sweep its <code>ZPH</code> back after that refund reveals the taker's secret.</li>
+</ul>
+<p>Plan monitoring, alerting and failover around these deadlines, not around intake alone.</p>
+<h3 id="5-4-timing-parameters-worth-knowing">5.4 Timing parameters worth knowing <a class="anchor" href="#5-4-timing-parameters-worth-knowing" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>When your maker acts as Bob for a <code>SOL</code> to <code>ZPH</code> taker, the SDK requires <code>t0 &gt;= now_hi + 3,600</code> s, and this check runs again at the moment Bob locks, not only when the terms are agreed. The maker therefore sets <code>t0</code> to <code>now + 3,600 + negotiation_ttl_s + 120 + maker_bob_lock_margin_s</code>. Without a margin, the lock window closes <code>negotiation_ttl_s + 120</code> s after negotiation (165 s on Devnet), which is usually too short for a real lock, so <code>SOL</code> to <code>ZPH</code> swaps fail. The margin never relaxes the separate lock cutoff <code>SDK_LOCK_CUTOFF</code> (<code>now_hi &lt;= t0 - 300</code>); it only adds time before <code>t0</code>.</li>
+<li>Keep <code>maker_bob_lock_margin_s</code> at several minutes or more (default <code>600</code> s, range <code>0..=1800</code>). Do not set it to <code>0</code>. Each second of margin also delays the taker's earliest refund by one second, which is why it is capped at 1,800 s.</li>
+<li>Ephemeral wallet checks can take tens of seconds on a remote daemon. The maker allows up to 180 s by default (<code>ephemeral_call_timeout_s</code>, range <code>15..=900</code>). Run your wallet RPC close to your daemons.</li>
+</ul>
+<h2 id="6-monitoring-and-operations">6. Monitoring and operations <a class="anchor" href="#6-monitoring-and-operations" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Probe every public endpoint from a host other than the one that runs the maker. Check the announcement, a live indicative quote, registry validity and the mirror's parity.</li>
+<li>Keep the registry time-to-live short and the signing cadence frequent. The maker re-signs its one-hour announcement when 900 s remain; Devnet signs the registry every 120 s with a 360 s time-to-live.</li>
+<li>Watch the maker's <code>swap_step</code> decision log. It writes one line per swap whenever the decision changes, and repeats it once a minute while unchanged, with the decision, the reason and any failing wallet calls. Control characters are stripped and long hex strings are redacted.</li>
+<li>Back up data directories (state, heads) regularly, and test a restore. Never include secrets or wallet files in data backups.</li>
+<li>Separate production and Devnet keys completely. A Devnet-only key must never exist on a production host.</li>
+</ul>
+<h2 id="7-devnet-first">7. Devnet first <a class="anchor" href="#7-devnet-first" aria-label="Link to this section">#</a></h2>
+<p>Run on Devnet before mainnet. Devnet is where you will meet the failure modes: slow wallet calls, provider rate limits, stale feeds and kill-switch drills. With <code>env: &quot;dev&quot;</code> the maker accepts a single Zephyr daemon, and live Devnet mode requires the Devnet program pins.</p>
+<p>The Devnet build feature is on by default. For production, rebuild with <code>--no-default-features</code>: a binary built with the Devnet feature refuses <code>env: &quot;prod&quot;</code> (<strong>enforced</strong>). Production mode also requires proof-of-work on sessions and refuses Devnet pins and private URLs (<strong>enforced</strong>).</p>
+<p>A maker does not need approval to run. To be discovered by clients it needs to be included in the signed directory, and the adapter it uses must be registered with the oracle if its swaps should count in the index.</p>
+
+      <nav class="pager" aria-label="Documents">
+        <a class="prev" href="/docs/devnet/" rel="prev"><span>Previous</span>Devnet Tester Guide</a><a class="next" href="/docs/faq/" rel="next"><span>Next</span>FAQ</a>
+      </nav>
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Parnote. Open specifications, immutable programs, zero pool fees.</p>
+    <p><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="/.well-known/security.txt">security.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

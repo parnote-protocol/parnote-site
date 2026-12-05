@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parnote Technical Paper · Docs</title>
+<meta name="description" content="Technical paper for Parnote: non-custodial cross-chain atomic swaps with an optional shielded pool.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://parnote.org/docs/paper/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Parnote, home">
+      <svg class="lockup" viewBox="13 11 235 42" width="157" height="28" aria-hidden="true" focusable="false">
+        <path d="M13 11 H41 A14 14 0 0 1 55 25 H47 A6 6 0 0 0 41 19 H21 V53 H13 Z"/>
+        <rect class="bar" x="27" y="31" width="28" height="8"/>
+        <rect class="bar" x="27" y="45" width="28" height="8"/>
+        <g transform="translate(0 3.5)">
+          <path fill-rule="evenodd" d="M76 14 H89.5 A8.5 8.5 0 0 1 89.5 31 H80 V43 H76 Z M80 18 H89.5 A4.5 4.5 0 0 1 89.5 27 H80 Z"/>
+          <path fill-rule="evenodd" d="M115 21 A11 11 0 1 0 115 43 A11 11 0 1 0 115 21 Z M115 25 A7 7 0 1 1 115 39 A7 7 0 1 1 115 25 Z"/>
+          <rect x="122" y="21" width="4" height="22"/>
+          <rect x="133" y="21" width="4" height="22"/>
+          <path d="M133 33 A12 12 0 0 1 145 21 H147 V25 H145 A8 8 0 0 0 137 33 Z"/>
+          <rect x="152" y="21" width="4" height="22"/>
+          <path d="M152 31 A10 10 0 0 1 172 31 V43 H168 V31 A6 6 0 0 0 156 31 Z"/>
+          <path fill-rule="evenodd" d="M189 21 A11 11 0 1 0 189 43 A11 11 0 1 0 189 21 Z M189 25 A7 7 0 1 1 189 39 A7 7 0 1 1 189 25 Z"/>
+          <rect x="205" y="21" width="14" height="4"/>
+          <path d="M209 14 H213 V35 A4 4 0 0 0 217 39 H220 V43 H217 A8 8 0 0 1 209 35 Z"/>
+          <path fill-rule="evenodd" d="M246.82 34 A11 11 0 1 0 244.43 39.07 L241.36 36.5 A7 7 0 0 1 229.29 34 H246.82 Z M229.29 30 A7 7 0 0 1 242.71 30 Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#concept">Concept</a></li>
+        <li><a href="/#architecture">Architecture</a></li>
+        <li><a href="/#principles">Principles</a></li>
+        <li><a href="/#security">Security</a></li>
+        <li><a href="/docs/" aria-current="true">Docs</a></li>
+        <li><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="7.25" class="ring"/>
+        <path d="M10 2.75 A7.25 7.25 0 0 1 10 17.25 Z" class="half"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap doc">
+    <div class="doc-head">
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+      <h1>Parnote Technical Paper</h1>
+    </div>
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <div class="toc-scroll" tabindex="0">
+<ol>
+<li><a href="#abstract">Abstract</a>
+</li>
+<li><a href="#1-motivation">1. Motivation</a>
+</li>
+<li><a href="#2-system-architecture">2. System Architecture</a>
+<ol>
+<li><a href="#2-1-off-chain-components">2.1 Off-chain components</a></li>
+</ol>
+</li>
+<li><a href="#3-cryptographic-protocol">3. Cryptographic Protocol</a>
+<ol>
+<li><a href="#3-1-split-spend-key">3.1 Split spend key</a></li>
+<li><a href="#3-2-point-and-scalar-guards">3.2 Point and scalar guards</a></li>
+<li><a href="#3-3-state-machine">3.3 State machine</a></li>
+<li><a href="#3-4-timing-relative-claim-window-absolute-t0-and-t2">3.4 Timing: relative <code>claim_window</code>, absolute <code>t0</code> and <code>t2</code></a></li>
+<li><a href="#3-5-claim-stipend-claiming-with-a-fresh-empty-address">3.5 <code>claim_stipend</code>: claiming with a fresh, empty address</a></li>
+<li><a href="#3-6-settlement-and-zero-dust">3.6 Settlement and zero dust</a></li>
+<li><a href="#3-7-target-chain-verification">3.7 Target-chain verification</a></li>
+<li><a href="#3-8-seed-only-recovery">3.8 Seed-only recovery</a></li>
+</ol>
+</li>
+<li><a href="#4-optional-shielded-pool-integration">4. Optional Shielded Pool Integration</a>
+<ol>
+<li><a href="#4-1-two-ways-to-open-and-settle">4.1 Two ways to open and settle</a></li>
+<li><a href="#4-2-client-side-proving">4.2 Client-side proving</a></li>
+<li><a href="#4-3-stateless-verifiable-mirrors-pnmirr01">4.3 Stateless verifiable mirrors (<code>PNMIRR01</code>)</a></li>
+<li><a href="#4-4-privacy-limits-of-the-pool">4.4 Privacy limits of the pool</a></li>
+<li><a href="#4-5-read-only-origin-receipt-v1-pnrcpt01">4.5 Read-Only Origin Receipt v1 (<code>PNRCPT01</code>)</a></li>
+</ol>
+</li>
+<li><a href="#5-security-model-and-formal-verification">5. Security Model and Formal Verification</a>
+<ol>
+<li><a href="#5-1-what-is-verified-and-how">5.1 What is verified, and how</a></li>
+<li><a href="#5-2-trust-assumptions-stated-plainly">5.2 Trust assumptions, stated plainly</a></li>
+<li><a href="#5-3-quorum-reads-and-dual-daemon-cross-check">5.3 Quorum reads and dual-daemon cross-check</a></li>
+<li><a href="#5-4-oracle-with-a-keyless-api-and-signed-directory">5.4 Oracle with a keyless API, and signed directory</a></li>
+</ol>
+</li>
+<li><a href="#6-integrator-and-partner-model">6. Integrator and Partner Model</a>
+<ol>
+<li><a href="#6-1-deploying-an-adapter">6.1 Deploying an adapter</a></li>
+<li><a href="#6-2-what-the-fee-is-and-is-not">6.2 What the fee is and is not</a></li>
+<li><a href="#6-3-integrator-checklist">6.3 Integrator checklist</a></li>
+<li><a href="#6-4-seed-interoperability-adr-004">6.4 Seed interoperability (<code>ADR-004</code>)</a></li>
+</ol>
+</li>
+<li><a href="#7-current-status-and-scope">7. Current Status and Scope</a>
+</li>
+<li><a href="#references">References</a>
+</li>
+</ol>
+      </div>
+    </nav>
+    <article class="doc-body">
+<p>Status: draft for review. Describes the frozen v3 specifications and the Solana Devnet deployment of 2026-12-04. Parnote is not deployed on Solana mainnet, and the Devnet pool uses a test-only verifying key.</p>
+<h2 id="abstract">Abstract <a class="anchor" href="#abstract" aria-label="Link to this section">#</a></h2>
+<p>Parnote is an open-source, non-custodial cross-chain atomic swap protocol with an optional shielded pool. It settles native <code>SOL</code> on Solana against assets of CryptoNote-style chains, with <code>ZPH</code> on Zephyr as the first and, so far, only live-verified target asset. There is no bridge, no wrapped asset, no custodian and no administrator. Two parties lock funds on their own chains under a shared spend key, and a single revealed scalar decides who can spend what.</p>
+<p>Swaps are direct by default: the amounts and parties are visible on Solana like any other transaction. When a user wants privacy, the same swap can be funded from, and settled into, an immutable shielded pool of native <code>SOL</code>. The pool is a separate program and is never required.</p>
+<p>This paper is written for wallet engineering teams, security auditors and protocol integrators. It states what the programs enforce on chain, what the SDK must enforce off chain, how the claims are verified, and how a third party deploys its own adapter. The normative sources are the frozen specifications <code>PROTOCOL_POOL.md</code>, <code>CPI_INTERFACE.md</code>, <code>ESCROW_ED25519.md</code> and <code>MIRROR_AND_REGISTRY.md</code> in the <code>parnote</code> repository. The oracle memo format (<code>ORACLE_AND_MEMO.md</code>) and the maker wire API (<code>MAKER_API.md</code>) are still marked draft. Where this paper and a specification differ, the specification wins.</p>
+<h2 id="1-motivation">1. Motivation <a class="anchor" href="#1-motivation" aria-label="Link to this section">#</a></h2>
+<p>Cross-chain settlement today usually means one of three things: a bridge with a custody or validator set, a centralized exchange, or a hash-timelock contract. Bridges concentrate risk. Exchanges take custody. Hash-timelocks need a hash-locked, time-locked script on both chains, and CryptoNote chains such as Zephyr and Monero have no scripting layer to express one.</p>
+<p>Parnote uses a different construction, an adaptor-style split spend key, that needs only two things: Solana can verify an Ed25519 scalar multiplication through its curve25519 syscalls, and CryptoNote chains already use Ed25519 spend keys. The target-chain funds sit in an ordinary standard address. Solana holds the other side in a program-controlled vault. No third party holds either side.</p>
+<p>The construction belongs to the family of scriptless cross-chain swaps with Monero-style chains, such as the Bitcoin-Monero protocol described by Gugger (IACR ePrint 2020/1126) and its open-source implementations. Parnote adapts the idea to Solana, where the Solana side is a program-controlled vault rather than an adaptor signature, and the revealed scalar is checked on chain.</p>
+<p>Three goals follow from this.</p>
+<ol>
+<li><strong>Trustless settlement.</strong> Each party can recover its own funds by following the state machine, using only its seed phrase, provided it acts within the on-chain windows and the stated assumptions hold (Section 5.2).</li>
+<li><strong>Direct by default, shielded when wanted.</strong> Privacy is a choice per swap, not a property of the whole system.</li>
+<li><strong>No control surface.</strong> The on-chain programs have no admin key, no pause switch and no upgrade path.</li>
+</ol>
+<h2 id="2-system-architecture">2. System Architecture <a class="anchor" href="#2-system-architecture" aria-label="Link to this section">#</a></h2>
+<p>Parnote consists of two on-chain programs, one library crate and a set of off-chain clients.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Role</th>
+<th scope="col">Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parnote-pool</code></td>
+<td>Shielded pool of native <code>SOL</code></td>
+<td>Pinocchio, SBPFv3, Groth16 over BN254, depth-32 Merkle tree, nullifier PDAs, deployed <code>--final</code> (no upgrade authority), zero protocol fee, no treasury</td>
+</tr>
+<tr>
+<td><code>parnote-cpi</code></td>
+<td>Library crate for adapters (not an on-chain program)</td>
+<td>Compiled into each adapter. The only supported way for another program to call the pool <code>transact</code> instruction. Contains no logic the pool trusts. <code>MIT OR Apache-2.0</code></td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code></td>
+<td>Swap adapter</td>
+<td>Atomic swap between <code>SOL</code> and an asset on any CryptoNote-style chain whose spend keys live in the prime-order Ed25519 group. One deployment serves every target asset, selected per swap by <code>asset_chain_tag</code>. Reserved tags are <code>zephyr:ZPH</code>, <code>zephyr:ZSD</code>, <code>zephyr:ZRS</code> and <code>monero:XMR</code>; only <code>zephyr:ZPH</code> is enabled. Deployed <code>--final</code>, independently of the pool</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The pool knows nothing about swaps. It exposes <code>initialize</code> (<code>0x00</code>) and <code>transact</code> (<code>0x01</code>). <code>transact</code> is a <code>2-in-2-out</code> shielded transfer that can also deposit (<code>public_in</code>) or withdraw (<code>public_out</code>) lamports, but never both in one call. The pool is strictly 1-to-1 backed by native <code>SOL</code>, with no custom tokens.</p>
+<p>Pool state is small and fixed. <code>PoolState</code> is 1,144 bytes. <code>RootHistory</code> is a 131,072 byte ring of 4,096 roots, so proofs may reference any of the last 4,096 inserting slots. Each spent nullifier is a zero-data PDA owned by the pool at <code>[&quot;nf&quot;, nf_i]</code>, derived with the canonical bump only. In the <code>transact</code> checks, step 6 rejects any of the seven public inputs that is not a canonical BN254 field element (<code>&lt; r</code>). It precedes nullifier PDA derivation, the root lookup and Groth16 verification, because the <code>alt_bn128</code> multiplication syscall would otherwise accept <code>nf + r</code> as the same scalar as <code>nf</code>.</p>
+<p>A tree-fill and exposure limit applies during early life: the pool's net-deposit cap starts at 100 <code>SOL</code> at <code>initialize</code> (the stored <code>deploy_ts</code>), ramps linearly to 10,000 <code>SOL</code> over 7,776,000 s (90 days), and is then lifted entirely. It is checked only when a transaction increases the tracked balance owed to notes, so it never blocks withdrawals or private transfers. The vault's rent floor and any donations are excluded from that balance.</p>
+<p>Adapters are independent programs. They call the pool through <code>parnote-cpi</code> with the pool program ID pinned at compile time. Because the pool re-derives and re-checks every account, nullifier and proof itself, a faulty adapter can endanger only the funds entrusted to that adapter, not the pool.</p>
+<h3 id="2-1-off-chain-components">2.1 Off-chain components <a class="anchor" href="#2-1-off-chain-components" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parnote-sdk-core</code> and bindings</td>
+<td>Reference implementation of key derivation, proving, swap sessions, recovery and mirror verification. Exposed to the browser (WASM), mobile and CLI</td>
+</tr>
+<tr>
+<td><code>parnote-maker</code></td>
+<td>Headless API daemon that quotes and executes swaps as the counterparty</td>
+</tr>
+<tr>
+<td><code>parnote-mirror</code></td>
+<td>Stateless verifiable mirror of pool history</td>
+</tr>
+<tr>
+<td><code>parnote-directory</code></td>
+<td>Signed registry of makers and mirrors</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>Public, signed indicative price index built from on-chain swaps</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No third-party service (mirror, directory, oracle, or a maker outside the state machine) can move user funds or change on-chain behaviour. A maker moves funds only as a swap party, through the same on-chain state machine as any other party.</p>
+<h2 id="3-cryptographic-protocol">3. Cryptographic Protocol <a class="anchor" href="#3-cryptographic-protocol" aria-label="Link to this section">#</a></h2>
+<h3 id="3-1-split-spend-key">3.1 Split spend key <a class="anchor" href="#3-1-split-spend-key" aria-label="Link to this section">#</a></h3>
+<p>Alice locks <code>SOL</code>. Bob locks the target asset (for example <code>ZPH</code>). Each holds a secret scalar and publishes its public point:</p>
+<pre tabindex="0"><code class="language-text">S_a = s_a * G        S_b = s_b * G        S = S_a + S_b
+</code></pre>
+<p>The target-chain output is locked to the standard CryptoNote address <code>(S, V)</code>, where <code>V</code> is a shared view key. Because both shares are prime-order Ed25519 points, <code>S = ((s_a + s_b) mod l) * G</code> whether or not <code>s_a + s_b &gt;= l</code>. Neither party can spend the output alone.</p>
+<ul>
+<li><strong>Bob takes the <code>SOL</code></strong> by calling <code>claim(s_b)</code> on Solana. This publishes <code>s_b</code>. Alice can then compute <code>s = s_a + s_b mod l</code> and sweep the target-chain output.</li>
+<li><strong>Alice recovers her <code>SOL</code></strong> by calling <code>refund(s_a)</code>. This publishes <code>s_a</code>, and Bob can sweep the target-chain output back to himself.</li>
+</ul>
+<p>Whichever scalar appears on Solana gives the other party exactly what it needs on the target chain: <code>claim(s_b)</code> lets Alice sweep the output, and <code>refund(s_a)</code> lets Bob sweep it back. <code>claim</code> and <code>refund</code> reveal the scalars and decide the outcome, while the later <code>settle_*</code> instructions move the lamports (Section 3.6). The on-chain windows (Section 3.3) never allow both <code>claim</code> and <code>refund</code> to land. A broadcast that does not land can still expose its scalar, which is why the SDK adds cutoffs and a write-ahead log (Section 3.4).</p>
+<p>Per-swap scalars are derived as <code>H_s(&quot;parnote-sa-v3&quot; || seed_A || escrow_program_id || alice_salt)</code> and equivalents for <code>u_a</code>, <code>s_b</code> and <code>u_b</code>, where <code>H_s</code> is <code>sc_reduce32(Keccak256(x))</code> (original Keccak-256, not NIST SHA3). Fresh 16-byte salts make <code>(S, V)</code> single-use even if two devices share a seed. The view key is derived by an ECDH step, <code>Z_uv = u_a * U_b = u_b * U_a</code>, then <code>v = H_s(&quot;parnote-view-v3&quot; || Z_uv || U_a || U_b)</code>. Neither party can force a particular <code>v</code>.</p>
+<h3 id="3-2-point-and-scalar-guards">3.2 Point and scalar guards <a class="anchor" href="#3-2-point-and-scalar-guards" aria-label="Link to this section">#</a></h3>
+<p>Ed25519 offers several ways to craft keys that look valid but cause loss of funds. The escrow program closes them.</p>
+<p><code>escrow_point_check(P)</code> accepts a 32-byte point only if all of these hold:</p>
+<ol>
+<li><code>y &lt; p</code> on the 255-bit <code>y</code> field, which rejects every encoding with <code>y &gt;= p</code>, including the non-canonical identity aliases.</li>
+<li>The point decodes on the curve.</li>
+<li>It is not a <code>-0</code> encoding (a set sign bit with <code>x = 0</code>). Check 1 cannot catch this case, because its <code>y</code> is canonical.</li>
+<li><code>P</code> is not the identity.</li>
+<li><code>add(mul(l - 1, P), P) == O</code>, which proves membership in the prime-order subgroup and rejects the seven non-identity torsion points and every mixed-order point. The identity itself passes this check, which is why check 4 exists.</li>
+</ol>
+<p>A naive cofactor check is wrong, because it accepts every <code>S_a + T</code> for a torsion point <code>T</code>. Off chain, a torsioned spend key is accepted by address validation and by view-only wallets, yet the output is unspendable. The on-chain check is therefore the only barrier and is mandatory. It is applied to <code>S_a</code>, <code>S_b</code>, <code>U_a</code> and <code>U_b</code> in both <code>create_swap</code> and <code>open_swap_public</code>.</p>
+<p><strong>Rogue-key guard.</strong> <code>-S_a</code> passes the point check. If <code>S_b = -S_a</code> then <code>S</code> is the identity and the spend key is publicly known. The program rejects <code>S_b == S_a</code>, <code>S_b == -S_a</code> and <code>S_a + S_b == O</code>. The SDK applies the same rejection before locking any target-chain funds.</p>
+<p><strong>Revealed scalar check.</strong> <code>claim</code> and <code>refund</code> accept a scalar <code>s</code> only if <code>1 &lt;= s &lt;= l - 1</code> and <code>s * G</code> equals the stored public point. The zero check is explicit in program code because the syscall returns the identity for a zero scalar without error.</p>
+<p><strong>Proof of knowledge.</strong> Before signing an opening or locking target funds, each party verifies both of the counterparty's Schnorr proofs of knowledge (spend key and view-ECDH key), bound to the full swap context (asset tag, escrow program ID, both salts, all four points). The verification uses the un-cofactored equation, so torsion components are not accepted, and a proof cannot be replayed into another swap or deployment.</p>
+<h3 id="3-3-state-machine">3.3 State machine <a class="anchor" href="#3-3-state-machine" aria-label="Link to this section">#</a></h3>
+<p><code>EscrowState</code> is a 400-byte account, shrinking to a 216-byte settled layout that is retained for 30 days so seed-only recovery can still read it, unless both parties co-sign <code>close_settled_state</code> for an early close. States are <code>Unfunded</code>, <code>Open</code>, <code>Ready</code>, <code>Claimed</code>, <code>Refunded</code>, <code>Punished</code> and <code>Cancelled</code>. The last four are terminal and absorbing. <code>Unfunded</code> exists only in the shielded flow and holds no swap funds: its only exits are <code>fund_swap_from_pool</code> (before <code>t0</code>) and the permissionless <code>close_unfunded</code> (from <code>t0</code>).</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Edge</th>
+<th scope="col">From</th>
+<th scope="col">Signer</th>
+<th scope="col">Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set_ready</code></td>
+<td><code>Open</code></td>
+<td>Alice (<code>alice_refund_auth</code>)</td>
+<td><code>now &lt;= t_ready_deadline</code>. Sets <code>t_claim_deadline = now + claim_window</code> and pays the <code>claim_stipend</code> to Bob</td>
+</tr>
+<tr>
+<td><code>claim(s_b)</code></td>
+<td><code>Ready</code></td>
+<td>Bob (<code>bob_claim_auth</code>)</td>
+<td><code>now &lt; t_claim_deadline</code> and a valid <code>s_b</code></td>
+</tr>
+<tr>
+<td><code>refund(s_a)</code></td>
+<td><code>Open</code></td>
+<td>Alice</td>
+<td><code>t0 &lt;= now &lt; t2</code> and a valid <code>s_a</code></td>
+</tr>
+<tr>
+<td><code>refund(s_a)</code></td>
+<td><code>Ready</code></td>
+<td>Alice</td>
+<td><code>t_claim_deadline &lt;= now &lt; t2</code> and a valid <code>s_a</code></td>
+</tr>
+<tr>
+<td><code>punish</code></td>
+<td><code>Open</code> or <code>Ready</code></td>
+<td>Bob</td>
+<td><code>now &gt;= t2</code></td>
+</tr>
+<tr>
+<td><code>cancel_mutual</code></td>
+<td><code>Open</code> or <code>Ready</code></td>
+<td>Alice and Bob</td>
+<td><code>now &lt; t2</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>claim</code>, <code>refund</code> and <code>punish</code> each touch exactly two accounts and perform no CPI, no proof verification and no pool-state check. A reveal can therefore fail only by landing outside its window.</p>
+<p>The windows are disjoint by construction. <code>claim</code> needs <code>now &lt; t_claim_deadline</code>, while refund from <code>Ready</code> needs <code>now &gt;= t_claim_deadline</code>. Refund needs <code>now &lt; t2</code> and punish needs <code>now &gt;= t2</code>. This removes the same-block ordering attack in which Bob lands <code>claim</code> ahead of Alice's <code>refund</code> and the reverted refund leaks <code>s_a</code>. <code>punish</code> is allowed from <code>Open</code> as well as <code>Ready</code>, because otherwise Alice could leave a swap <code>Open</code> past <code>t2</code> and ransom Bob's locked funds at no risk.</p>
+<h3 id="3-4-timing-relative-claim-window-absolute-t0-and-t2">3.4 Timing: relative <code>claim_window</code>, absolute <code>t0</code> and <code>t2</code> <a class="anchor" href="#3-4-timing-relative-claim-window-absolute-t0-and-t2" aria-label="Link to this section">#</a></h3>
+<p>Three timestamps are absolute unix times: <code>t0</code>, <code>t_ready_deadline</code> and <code>t2</code>. One duration, <code>claim_window</code>, is relative. <code>t_claim_deadline</code> is not a swap term. It is fixed on chain at <code>set_ready</code> as <code>now + claim_window</code>, so the claim window always runs from the moment Alice declares the swap ready, not from the opening.</p>
+<p>The program enforces only these guards:</p>
+<ul>
+<li><code>open_ts &lt; t0 &lt;= t_ready_deadline</code></li>
+<li><code>claim_window &gt;= MIN_CLAIM_WINDOW</code> (<code>1,200</code> s)</li>
+<li><code>t_ready_deadline + claim_window + MIN_REFUND_WINDOW &lt;= t2</code>, with <code>MIN_REFUND_WINDOW = 7,200</code> s</li>
+</ul>
+<p>Because <code>set_ready</code> requires <code>now &lt;= t_ready_deadline</code>, every reachable <code>t_claim_deadline</code> leaves at least <code>7,200</code> s before <code>t2</code>. The honest SDK refund signing window inside <code>Ready</code> is at least <code>6,240</code> s, so Bob cannot strand Alice by skipping <code>claim</code> and waiting for <code>punish</code>.</p>
+<p>The SDK adds normative floors and cutoffs that both parties must verify before committing, and refuse the swap if any fails. They are not on-chain rules. Every &quot;not before&quot; condition is evaluated on <code>now_lo</code> and every &quot;not after&quot; condition on <code>now_hi</code>, the smallest and largest finalized <code>Clock</code> values reported by at least two independent RPC endpoints.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">SDK rule</th>
+<th scope="col">Constant</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t0</code> floor</td>
+<td><code>SDK_T0_FLOOR</code></td>
+<td><code>t0 &gt;= now_hi + 900</code> s (<code>3,600</code> s when a maker acts as Bob for a <code>SOL</code> to <code>ZPH</code> taker)</td>
+</tr>
+<tr>
+<td><code>claim_window</code> floor</td>
+<td><code>SDK_CLAIM_WINDOW_FLOOR</code></td>
+<td><code>1,800</code> s</td>
+</tr>
+<tr>
+<td><code>t_ready_deadline</code> coupling</td>
+<td>none</td>
+<td><code>&gt;= t0 + max(3,600, target_min_conf * 240)</code></td>
+</tr>
+<tr>
+<td>Lock cutoff</td>
+<td><code>SDK_LOCK_CUTOFF</code></td>
+<td>Bob locks only while the swap is <code>Open</code> and <code>now_hi &lt;= t0 - 300</code></td>
+</tr>
+<tr>
+<td>Initial <code>claim</code> cutoff</td>
+<td><code>SDK_CLAIM_CUTOFF</code></td>
+<td><code>now_hi &lt;= t_claim_deadline - 600</code></td>
+</tr>
+<tr>
+<td>Initial <code>refund</code> cutoff</td>
+<td><code>SDK_REFUND_CUTOFF</code>, <code>SDK_REFUND_START_DELAY</code></td>
+<td><code>now_hi &lt;= t2 - 900</code>, and from <code>Ready</code> only once <code>now_lo &gt;= t_claim_deadline + 60</code></td>
+</tr>
+<tr>
+<td>Clock sanity</td>
+<td><code>SDK_CLOCK_SKEW_MAX</code>, <code>SDK_RPC_CLOCK_SPREAD_MAX</code></td>
+<td>device clock within <code>120</code> s of the RPC clock, RPC clocks within <code>30</code> s of each other</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>MIN_CLAIM_WINDOW</code> (<code>1,200</code> s) is strictly larger than <code>SDK_CLAIM_CUTOFF</code> (<code>600</code> s), and <code>MIN_REFUND_WINDOW</code> (<code>7,200</code> s) exceeds <code>SDK_REFUND_CUTOFF + SDK_REFUND_START_DELAY</code> (<code>960</code> s) by the <code>6,240</code> s quoted above. The clock and quorum checks gate <code>set_ready</code>, Bob's lock, <code>cancel_mutual</code> and the initial broadcast of a secret. Once a <code>SECRET_BROADCAST</code> record exists, they never veto a retry.</p>
+<p>Confirmation depth on the target chain (<code>target_min_conf</code>) scales with the payout:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col"><code>payout_amount</code></th>
+<th class="num" scope="col">Minimum confirmations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up to and including 0.5 <code>SOL</code></td>
+<td class="num">10</td>
+</tr>
+<tr>
+<td>above 0.5 <code>SOL</code>, below 2 <code>SOL</code></td>
+<td class="num">15</td>
+</tr>
+<tr>
+<td>from 2 <code>SOL</code>, below 10 <code>SOL</code></td>
+<td class="num">30</td>
+</tr>
+<tr>
+<td>from 10 <code>SOL</code> up to and including 25 <code>SOL</code></td>
+<td class="num">60</td>
+</tr>
+<tr>
+<td>above 25 <code>SOL</code></td>
+<td class="num">90</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two further rules protect secrets. First, broadcasting <code>claim</code> or <code>refund</code> publishes the secret even if the transaction never lands, so the SDK writes and <code>fsync</code>s a <code>SECRET_BROADCAST</code> record to its write-ahead log before the first send, and from then on retries without any clock or quorum veto. Second, escrow transactions use a standard recent blockhash and never a durable nonce, so an unlanded transaction expires after 150 blocks and can never be included late.</p>
+<h3 id="3-5-claim-stipend-claiming-with-a-fresh-empty-address">3.5 <code>claim_stipend</code>: claiming with a fresh, empty address <a class="anchor" href="#3-5-claim-stipend-claiming-with-a-fresh-empty-address" aria-label="Link to this section">#</a></h3>
+<p>A party claiming <code>SOL</code> often controls an address that holds nothing, for example a shielded user whose swap keys have never been funded. On Solana a transaction needs a fee payer, and creating pool nullifier accounts needs rent.</p>
+<p><code>claim_stipend</code> solves this. It is a negotiated amount of lamports (the specification sizes it at about 0.003 <code>SOL</code>, and zero is allowed) that Alice includes in the vault. It is paid to <code>bob_claim_auth</code> inside <code>set_ready</code>, so Bob's claim key has fee money when his turn comes. The vault must hold <code>payout_amount + deployer_fee + claim_stipend</code>. The stipend leaves the vault at <code>set_ready</code>, and on <code>Claimed</code> Bob's destination then receives exactly <code>payout_amount</code>. Separately, the <code>payer</code> of an opening is deliberately distinct from <code>alice_refund_auth</code>, so a shielded Alice whose swap keys hold 0 <code>SOL</code> never links a funded wallet to those keys.</p>
+<p>If <code>claim_stipend</code> is non-zero it must be at least the rent-exempt minimum for a zero-data account, so crediting <code>bob_claim_auth</code> can never fail on rent. For the same reason <code>payout_amount</code> itself must be at least that minimum, so the vault stays rent-exempt after the stipend leaves.</p>
+<h3 id="3-6-settlement-and-zero-dust">3.6 Settlement and zero dust <a class="anchor" href="#3-6-settlement-and-zero-dust" aria-label="Link to this section">#</a></h3>
+<p>After a terminal state, the winner (Bob on <code>Claimed</code> and <code>Punished</code>, Alice on <code>Refunded</code> and <code>Cancelled</code>) signs <code>settle_public</code> or <code>settle_to_pool</code> and chooses the destination at that moment. <code>settle_public</code> accepts only a system-owned destination; shielded settlement goes through <code>settle_to_pool</code>. Both are deadline-free and retryable. Settlement pays the winner, then the deployer fee if payable, then sweeps the entire remaining vault balance to the fee payer, so the vault ends at exactly zero lamports whatever dust anyone sent to it. The state then shrinks to the 216-byte layout.</p>
+<h3 id="3-7-target-chain-verification">3.7 Target-chain verification <a class="anchor" href="#3-7-target-chain-verification" aria-label="Link to this section">#</a></h3>
+<p>Before Alice calls <code>set_ready</code>, the SDK runs <code>check_lock_output</code> against a fresh view-only wallet and the daemon. Chain facts (not in pool, no double spend seen, block height and confirmations) come from the daemon, never from a reused wallet. The output must have <code>unlock_time == 0</code>, exactly one output to the split address, wire asset exactly <code>ZPH</code>, an amount at least <code>target_amount</code>, and standard subaddress index <code>(0, 0)</code>.</p>
+<p>Asset isolation (<code>Neg-2</code>): a lock paying a different Zephyr asset, such as <code>ZSD</code>, <code>ZRS</code> or <code>ZYS</code>, is rejected, while a <code>ZPH</code> lock sent next to it is accepted. This was exercised live on a private scratch Zephyr test chain at hard-fork version 11, with stock <code>zephyr-wallet-rpc</code>, with <code>ZPH</code> accepted and every other asset rejected, five of five runs.</p>
+<h3 id="3-8-seed-only-recovery">3.8 Seed-only recovery <a class="anchor" href="#3-8-seed-only-recovery" aria-label="Link to this section">#</a></h3>
+<p>A party that loses its device can recover from its seed phrase alone. It derives its candidate authority keys, queries <code>getProgramAccounts</code> on the escrow program, reads the recovery tuple from <code>EscrowState</code>, and dispatches on <code>(role, status)</code>. Only (Alice, <code>Claimed</code>) and (Bob, <code>Refunded</code>) lead to a target-chain sweep, and only after verifying <code>revealed_scalar * G == counterparty_S</code>. A recovered party has no write-ahead log, so it assumes its own secret may already be public: a recovered Alice never signs <code>set_ready</code>, and a recovered Bob never co-signs <code>cancel_mutual</code>.</p>
+<p>On Devnet this path was exercised live: a taker process was terminated abruptly after its <code>open_swap_public</code> landed, and stock <code>parnote-recover</code>, run from a fresh directory with only the seed, found the escrow, refunded and settled. The taker recovered the full vault (payout, stipend and fee) less two transaction fees. A first discovery attempt failed because the configured RPC providers did not serve the required <code>getProgramAccounts</code> scan; provider capability is an operational prerequisite for recovery.</p>
+<h2 id="4-optional-shielded-pool-integration">4. Optional Shielded Pool Integration <a class="anchor" href="#4-optional-shielded-pool-integration" aria-label="Link to this section">#</a></h2>
+<h3 id="4-1-two-ways-to-open-and-settle">4.1 Two ways to open and settle <a class="anchor" href="#4-1-two-ways-to-open-and-settle" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col"></th>
+<th scope="col">Direct (public)</th>
+<th scope="col">Shielded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening</td>
+<td><code>open_swap_public</code>, one instruction, <code>payer</code> transfers <code>vault_required</code> into the vault</td>
+<td><code>create_swap</code>, then <code>fund_swap_from_pool</code> in a second transaction</td>
+</tr>
+<tr>
+<td>Settlement</td>
+<td><code>settle_public</code> to a system-owned destination</td>
+<td><code>settle_to_pool</code>, depositing the winner amount into the pool</td>
+</tr>
+<tr>
+<td>Visible on Solana</td>
+<td>Funding wallet, amounts, destination</td>
+<td>Terms and escrow state are public. The funding source and final recipient are hidden behind the pool</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>fund_swap_from_pool</code> calls the pool <code>transact</code> by CPI with <code>recipient</code> set to the escrow vault PDA as signer and <code>adapter_data_hash = terms_hash</code>. The proof binds both through <code>ext_hash</code>, and the pool executes the withdrawal only when the vault PDA signs, which only the escrow program can provide. The withdrawal therefore cannot be ripped out and landed alone, cannot be redirected to other terms, and is atomic with the <code>Unfunded</code> to <code>Open</code> transition.</p>
+<p>The earlier design, a top-level <code>transact</code> followed by an adapter instruction, was removed. Its <code>transact</code> could be landed alone and strand lamports in a vault with no state. Pool rule 4 now requires the recipient to be a signer whenever a withdrawal carries an adapter data hash, and the adapter interface forbids the two-instruction pattern.</p>
+<p>Secrets are never placed in a transaction that also depends on mutable pool state. <code>claim</code> and <code>refund</code> are two-account instructions with no CPI, and settlement into the pool is a separate, secret-free transaction. A failed pool CPI therefore costs only a retry and can never leak a scalar.</p>
+<h3 id="4-2-client-side-proving">4.2 Client-side proving <a class="anchor" href="#4-2-client-side-proving" aria-label="Link to this section">#</a></h3>
+<p>Proofs are generated on the user's device. The circuit, a <code>2-in-2-out</code> Groth16 statement over BN254, has a hard CI ceiling of fewer than 32,768 constraints (the current circuit has 18,663) and a 128-byte compressed proof. The statement covers amount conservation with 64-bit range checks, Merkle membership, nullifier derivation with domain separation, distinct nullifiers, and a terminal-exit flag. On Devnet the native SDK prover on a workstation proved a deposit in about 1.05 s and a withdrawal in about 0.85 s; browser and mobile timings differ by device. Notes are encrypted to the recipient's view key in a fixed 89-byte ciphertext (X25519, HKDF-SHA256, ChaCha20-Poly1305). The pool never interprets ciphertext bytes.</p>
+<p>The verifying key in the Devnet pool build is explicitly test-only material. Mainnet requires a verifying key from a public multi-party ceremony, which has not yet been run, and a build check refuses Devnet builds for mainnet.</p>
+<h3 id="4-3-stateless-verifiable-mirrors-pnmirr01">4.3 Stateless verifiable mirrors (<code>PNMIRR01</code>) <a class="anchor" href="#4-3-stateless-verifiable-mirrors-pnmirr01" aria-label="Link to this section">#</a></h3>
+<p>A wallet needs the history of pool events to build Merkle paths. It does not need to trust whoever serves that history. Every pool event is a successful <code>transact</code>, and the pool keeps a running <code>sync_accumulator</code> in <code>PoolState</code>:</p>
+<pre tabindex="0"><code class="language-text">acc_{n+1} = SHA256(&quot;parnote-sync-v3&quot; || acc_n || inserted_flag || cm_0 || cm_1 || nf_0 || nf_1 || ct_0 || ct_1)
+</code></pre>
+<p>A mirror serves immutable chunks of exactly 2,048 events (4,096 notes), each an 858,288-byte file with magic <code>PNMIRR01</code>, content-addressed by its SHA-256. The client replays every record, recomputes the accumulator and accepts the history only when it equals <code>PoolState.sync_accumulator</code> read at <code>finalized</code> from at least two observations with distinct operators and distinct registrable host keys. One observation authenticates nothing. A mirror is a convenience: with none reachable, a client replays the whole history over RPC and reaches the same state. Mirrors are stateless in that sense, and every chunk is re-verified on load.</p>
+<p>Mirrors must parse <code>transact</code> both as a top-level instruction and inside CPI inner instructions, because adapter-initiated pool calls appear only in the latter.</p>
+<h3 id="4-4-privacy-limits-of-the-pool">4.4 Privacy limits of the pool <a class="anchor" href="#4-4-privacy-limits-of-the-pool" aria-label="Link to this section">#</a></h3>
+<p>The pool hides which note funded a withdrawal. It does not hide everything, and integrators should present its limits plainly:</p>
+<ul>
+<li><strong>Swap terms are public.</strong> Amounts, timelocks, points and the escrow state of every swap are visible on Solana, shielded or not.</li>
+<li><strong>Amounts can link.</strong> A shielded swap withdraws exactly <code>vault_required</code> from the pool, and a public deposit or withdrawal shows its amount. Distinctive amounts can tie a deposit to a withdrawal.</li>
+<li><strong>Timing can link.</strong> A withdrawal that closely follows a deposit, or a swap that settles shortly after its funding, can be correlated.</li>
+<li><strong>The anonymity set is small on Devnet.</strong> Few users and few notes mean little cover. Devnet privacy is a demonstration, not a property to rely on.</li>
+<li><strong>The fee payer is visible.</strong> Parnote operates no relayer network (<code>ADR-001</code>), so every pool transaction shows the account that paid its Solana fee. A user who pays an unshield fee from a funded wallet links that wallet to the withdrawal.</li>
+</ul>
+<h3 id="4-5-read-only-origin-receipt-v1-pnrcpt01">4.5 Read-Only Origin Receipt v1 (<code>PNRCPT01</code>) <a class="anchor" href="#4-5-read-only-origin-receipt-v1-pnrcpt01" aria-label="Link to this section">#</a></h3>
+<p><code>ADR-001</code> commits the client to a voluntary, fully client-side way for honest users to prove where pool funds came from, for example to a bank or an accountant. A <code>PNRCPT01</code> receipt (<code>MIRROR_AND_REGISTRY.md</code> Section 9) proves that the value leaving the pool in one target <code>transact</code> originated from specific deposits. It needs no new circuit. For every spent note on the path it discloses the note opening and that note's one-time pool key <code>sk_j</code>, which controls nothing once its spend is finalized. The generator refuses to disclose <code>sk_j</code> while any note of index <code>j</code> is unspent or its spend is not yet finalized. A disclosed index is burned for good: the wallet never issues its address again and never credits a note that arrives for it, because every receipt holder could spend such a note first. An optional attestation by a traced depositor is bound to the verifier's own challenge, so it is valid for one verifier only.</p>
+<h2 id="5-security-model-and-formal-verification">5. Security Model and Formal Verification <a class="anchor" href="#5-security-model-and-formal-verification" aria-label="Link to this section">#</a></h2>
+<h3 id="5-1-what-is-verified-and-how">5.1 What is verified, and how <a class="anchor" href="#5-1-what-is-verified-and-how" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Tool</th>
+<th scope="col">Scope and status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TLA+ (TLC)</td>
+<td>Two-chain escrow model: no double theft, no ransom deadlock, safe under crashes and dropped broadcasts given the irrevocable-retry rule. Includes mutation configs, for example one showing that removing retention strands a crashed party. Checked when the specifications were frozen</td>
+</tr>
+<tr>
+<td>Kani</td>
+<td>Ten bounded model-checking harnesses on the production Rust, all passing: (1) pool solvency and rent floor, (2) BN254 scalar canonicality and packing bijection, (3) TVL ramp, (4) root history, (5) terminal-exit boundary, (6) aliasing, flags and adapter signer, (7) escrow window disjointness and monotonicity, (8) no deadlock, <code>Unfunded</code> exits and zero-dust sweep, (9) Ed25519 scalar and canonical point checks, (10) escrow state layouts and shrink. A mutation gate checks that the harnesses catch injected bugs</td>
+</tr>
+<tr>
+<td>LiteSVM</td>
+<td>Instruction-level tests on the real ELFs: torsion matrix, griefing by pre-funding, instruction-ripping, sync accumulator parity, transaction size and compute budgets</td>
+</tr>
+<tr>
+<td>Reference state machine</td>
+<td>Independent executable model used as a differential oracle, including against the ELFs in a fuzzing harness</td>
+</tr>
+<tr>
+<td>Picus and Circomspect</td>
+<td>Compositional check of the circuit for under-constrained signals: 27 of 27 gating Picus runs report <code>safe</code> on two solvers, and Circomspect reports zero errors. An independent re-review of that revision is pending</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These results come from the project's own phase gates and internal review rounds. They are not a substitute for an independent external audit, and the public verification phase that precedes any mainnet decision has not yet been completed.</p>
+<p>An early feasibility spike on a mainnet-parity validator measured a composite pool worst case of 157,920 compute units against a 280,000 unit budget. On the deployed ELFs, the largest swap-path transaction measured 168,203 compute units and the largest transaction with compute-budget instructions 1,027 bytes, below the 1,232-byte Tx v0 packet limit.</p>
+<h3 id="5-2-trust-assumptions-stated-plainly">5.2 Trust assumptions, stated plainly <a class="anchor" href="#5-2-trust-assumptions-stated-plainly" aria-label="Link to this section">#</a></h3>
+<p>The TLA+ result holds under named assumptions (<code>ESCROW_ED25519.md</code>, assumptions <code>A1</code> to <code>A7</code>), each backed by an SDK rule or recorded as residual risk. The ones integrators most need to know:</p>
+<ul>
+<li>An adversary that censors one party's Solana transactions for the entire remaining window after a secret is public can take both sides. No protocol rule prevents this. Long windows and several RPC and relay paths mitigate it.</li>
+<li><code>A3</code>: no target-chain reorg of depth <code>&gt;= target_min_conf</code>. A deeper reorg after <code>set_ready</code> lets Bob double-spend his lock. This is an economic bound only, enforced by confirmation tiers and a maker-side exposure cap.</li>
+<li><code>A7</code>: the write-ahead log survives between a secret broadcast and its landing. A device lost in exactly that interval, combined with dropped transactions for the rest of the window, leaves a recovered party unable to know that its secret is public. A recovered Alice therefore never signs <code>set_ready</code>.</li>
+<li>An Alice who is offline past <code>t2</code> loses her <code>SOL</code> to <code>punish</code>. This is by design and protects Bob from ransom.</li>
+<li>A party that needs seed-only recovery must do so within the 30-day retention of the settled state.</li>
+<li>Honest parties read the true chain time and escrow state. This fails only if every queried RPC endpoint colludes and the device clock is also wrong by more than 120 s in the same direction, or if a <code>finalized</code> block is rolled back.</li>
+</ul>
+<p>The shielded pool adds its own assumptions:</p>
+<ul>
+<li><strong>Groth16 soundness</strong> over BN254, and a circuit that constrains every signal it should (Section 5.1).</li>
+<li><strong>An honest setup ceremony.</strong> A mainnet verifying key must come from a public multi-party ceremony with at least one honest participant. The Devnet pool uses a test-only verifying key that provides no soundness guarantee at all: whoever holds its setup material could forge proofs. Devnet pool balances must be treated accordingly.</li>
+</ul>
+<h3 id="5-3-quorum-reads-and-dual-daemon-cross-check">5.3 Quorum reads and dual-daemon cross-check <a class="anchor" href="#5-3-quorum-reads-and-dual-daemon-cross-check" aria-label="Link to this section">#</a></h3>
+<p>Every safety-relevant Solana read is taken at <code>finalized</code> and agreed across at least two endpoints with distinct operators and distinct registrable domains. A lagging or hostile leg is never a veto, but two disagreeing sets of equal size fail closed. With a single operator (or two endpoints on one registrable domain), safety reads fail closed rather than degrade silently.</p>
+<p>On the target chain, a production maker requires at least two distinct Zephyr daemons and compares their answers. A diverged or unreachable second daemon fails reads closed, and a divergence pauses the maker. A single-daemon fallback is accepted only in the development configuration, which is what the current Devnet maker uses.</p>
+<h3 id="5-4-oracle-with-a-keyless-api-and-signed-directory">5.4 Oracle with a keyless API, and signed directory <a class="anchor" href="#5-4-oracle-with-a-keyless-api-and-signed-directory" aria-label="Link to this section">#</a></h3>
+<p>The oracle (specified in the draft <code>ORACLE_AND_MEMO.md</code>) publishes an indicative price index computed only from finalized <code>Claimed</code> swaps on registered adapters that carry matching quote memos from both parties. Those memos are bilateral self-attestations by the two swap parties, not independent price observations. Its snapshots are signed with a short-lived delegated key, chained by hash, expire 180 to 300 s after issue. Only the <code>SOL</code>-denominated index can be replayed from Solana RPC alone, by anyone with two independent endpoints; the USD lines use off-chain price feeds and Pyth and cannot be reproduced from RPC. The API that serves them holds no signing key and re-verifies every signature before answering. The index is explicitly indicative, not a sole settlement input for collateralized protocols. Adapters are quarantined if their on-chain program hash, upgrade authority or last deploy slot differs from the pinned values. A live drill on Devnet upgraded an adapter to a foreign program and back within about 1.2 s, leaving a byte-identical ELF, and the next signed snapshot quarantined it. One replay gap is known: the exact quarantine cutoff of the transition snapshot cannot yet be reproduced independently, although the following snapshot replays exactly.</p>
+<p>The directory is a signed <code>parnote-registry.json</code> with an anti-rollback sequence and an expiry. It confirms the programs pinned in the SDK but can never override them. It lists makers and mirrors, whose metrics are self-reported and therefore clamped by clients. The directory signer runs with no network access, and the prober that feeds it holds no key.</p>
+<p>Oracle memos (<code>ADR-005</code>) are on by default but attached only when both parties opt in during negotiation. They ride only on <code>set_ready</code> and <code>claim</code>, are omitted on the initial <code>claim</code> once fewer than 15 minutes remain before <code>t_claim_deadline</code> and on every re-signed <code>claim</code>, and never appear on <code>refund</code>, <code>punish</code>, <code>cancel_mutual</code>, openings or settlement, so that principal safety never depends on an oracle datapoint.</p>
+<h2 id="6-integrator-and-partner-model">6. Integrator and Partner Model <a class="anchor" href="#6-integrator-and-partner-model" aria-label="Link to this section">#</a></h2>
+<p>A wallet team does not need permission to deploy an adapter, and it does not need to trust Parnote infrastructure. It can deploy its own copy of the escrow adapter. Deploying is permissionless, but reach is not automatic: stock Parnote clients keep external adapters disabled unless the signed registry sets <code>external_adapters_enabled</code> and the user opts in. In practice a wallet team ships its own client with its own SDK pins, and its users need makers that announce support for that adapter. Any legal or regulatory assessment of deploying an adapter or charging a fee belongs to the integrator.</p>
+<h3 id="6-1-deploying-an-adapter">6.1 Deploying an adapter <a class="anchor" href="#6-1-deploying-an-adapter" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Build <code>parnote-escrow-ed25519</code> with the pinned pool program ID and your own compile-time inputs: <code>DEPLOYER_FEE_BPS</code> and <code>DEPLOYER_FEE_RECIPIENT</code>. A build check refuses to produce a mainnet adapter that still embeds a placeholder pool program ID.</li>
+<li>Deploy it independently with <code>--final</code>, so there is no upgrade authority.</li>
+<li>Publish the program ID and ELF hash, and have the build audited.</li>
+<li>Optionally request registry and oracle inclusion. Clients keep third-party adapters disabled unless the signed registry enables them and the user opts in.</li>
+</ol>
+<p><code>DEPLOYER_FEE_BPS</code> is a <code>u16</code> in <code>0..=200</code> basis points (at most 2.00 percent), and <code>deployer_fee = floor(payout_amount * DEPLOYER_FEE_BPS / 10,000)</code>. A documented example is 5 bps, and 0 is allowed. Both values are frozen into the binary, so users and auditors can read them from the program itself, and the SDK always shows the exact adapter fee before a swap is confirmed.</p>
+<p>For oracle weighting (<code>ADR-005</code>), an adapter needs <code>DEPLOYER_FEE_BPS &gt;= 10</code>. Adapters below 10 bps, including 0, appear in the oracle as informational with zero weight. Weight scales by <code>min(fee_bps, 50) / 50</code>, and new adapters start under a probation cap of 20 percent of the normalized weight. Only registered program IDs are indexed. Registered adapters are expected to be <code>--final</code>; an established partner may instead be admitted with a pinned upgrade authority, which the oracle then shows openly.</p>
+<h3 id="6-2-what-the-fee-is-and-is-not">6.2 What the fee is and is not <a class="anchor" href="#6-2-what-the-fee-is-and-is-not" aria-label="Link to this section">#</a></h3>
+<p>The <code>SOL</code> locker (Alice) funds <code>payout_amount + deployer_fee + claim_stipend</code> (<code>ADR-003</code>), so the counterparty always receives the exact round <code>payout_amount</code>. The fee is success-only: it is paid to <code>DEPLOYER_FEE_RECIPIENT</code> only on a <code>Claimed</code> settlement. On <code>Refunded</code> and <code>Cancelled</code> it returns to Alice, and on <code>Punished</code> it goes to Bob with the rest of the vault.</p>
+<p>If the recipient's live balance plus the fee would still be below the rent-exempt minimum, settlement does not revert. The unpayable amount sweeps with the vault residue to the fee payer, and the vault still ends at zero. A recipient with zero lamports can therefore never block settlement, but it also forfeits fees smaller than the rent-exempt minimum, so deployers should pre-fund the recipient account.</p>
+<p>A wallet that integrates this way earns swap revenue directly from its own users' completed swaps, paid by the program to an address it chose. It never takes custody of user funds, never holds liquidity and carries no inventory risk. The counterparty liquidity comes from independent makers. The core pool charges no fee and has no treasury, and Parnote has no native token.</p>
+<h3 id="6-3-integrator-checklist">6.3 Integrator checklist <a class="anchor" href="#6-3-integrator-checklist" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Concern</th>
+<th scope="col">Guidance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys</td>
+<td>Use the 24-word BIP-39 root and the specified SLIP-0010 paths: swap authorities on the dedicated account <code>m/44'/501'/20558'</code> (role <code>1'</code> for <code>alice_refund_auth</code>, role <code>2'</code> for <code>bob_claim_auth</code>), separate from the common wallet path <code>m/44'/501'/0'/0'</code>, so a shielded user never links a funded wallet to swap keys and seed-only recovery works across clients. Recovery scans each role with a gap limit of 20</td>
+</tr>
+<tr>
+<td>Key-index allocation</td>
+<td>Normative (<code>MIRROR_AND_REGISTRY.md</code> Section 8.3): recycle indices from abandoned or never-opened negotiations, and refuse to allocate a fresh index <code>&gt;= gap_limit</code> past the highest index with confirmed on-chain evidence (or <code>&gt;= gap_limit</code> from <code>0</code> before any evidence exists). Otherwise unopened negotiations, which leave no trace on <code>bob_claim_auth</code>, can push later swaps beyond the recovery scan</td>
+</tr>
+<tr>
+<td>Recovery scan</td>
+<td>An index counts as used if a quorum-confirmed live or retained escrow account stores its key, or, failing that, if a <code>bulk</code> history provider reports finalized signature history for it. That fallback survives <code>close_settled_state</code>, so closed swaps never hide later ones</td>
+</tr>
+<tr>
+<td>Origin receipts</td>
+<td>Burn every pool key index <code>j</code> whose <code>sk_j</code> a receipt discloses, never issue its address again and never credit notes that arrive for it (Section 4.5)</td>
+</tr>
+<tr>
+<td>Quorum</td>
+<td>Configure at least two Solana RPC providers on distinct registrable domains. The Devnet gateway counts as one leg</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Use a durable write-ahead log with <code>fsync</code> before any secret broadcast. In a browser, this is an OPFS log inside a dedicated Worker</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Configure <code>getProgramAccounts</code> discovery on providers that actually serve it (the specification queries up to two distinct operators), and test it before relying on it</td>
+</tr>
+<tr>
+<td>Fees</td>
+<td>Display the adapter fee before confirmation. Keep Solana fees on <code>claim</code> and <code>refund</code> priority-escalated on retries</td>
+</tr>
+<tr>
+<td>Relayers</td>
+<td>Parnote operates no relayer network (<code>ADR-001</code>). A third-party relayer sponsoring <code>create_swap</code> must hold the valid funding proof, require a fee covering rent and gas, and submit both transactions as one atomic bundle</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="6-4-seed-interoperability-adr-004">6.4 Seed interoperability (<code>ADR-004</code>) <a class="anchor" href="#6-4-seed-interoperability-adr-004" aria-label="Link to this section">#</a></h3>
+<p>For wallets that already hold a target-chain seed, <code>ADR-004</code> defines two one-way derivations, implemented in the SDK key module. An external CryptoNote wallet maps its canonical 32-byte private spend key to the entropy of a Parnote 24-word BIP-39 mnemonic with <code>HMAC-SHA512(&quot;parnote-bip39-from-external-v1&quot;, chain_tag || 0x00 || spend_key)[0..32]</code>, truncated to its first 32 bytes, so legacy 25-word seeds and Polyseeds of the same wallet yield the same Parnote wallet. Here <code>chain_tag</code> is a short ASCII tag such as <code>ZPH</code> or <code>XMR</code>; it is not the escrow <code>asset_chain_tag</code> (for example <code>zephyr:ZPH</code>). The derivation is one-way but not independent: anyone who learns the source spend key can recompute the Parnote wallet, so a leaked source key compromises the derived Parnote wallet too. In the other direction, a Parnote wallet root derives a standalone target-chain seed (for <code>ZPH</code> and <code>XMR</code>, a spend key reduced modulo <code>l</code> that exports as a standard 25-word phrase). Both directions are one-way and deliberately not cyclical: exporting either result reveals nothing about the seed it came from.</p>
+<h2 id="7-current-status-and-scope">7. Current Status and Scope <a class="anchor" href="#7-current-status-and-scope" aria-label="Link to this section">#</a></h2>
+<p>Parnote is at the Devnet stage. The frozen specifications, immutable Devnet programs, a live Zephyr Devnet, a maker, mirror, directory and oracle are running. On Devnet, a full live swap on the claim path (open, lock, ready, claim, settle, sweep) completed with exact balances, a refund-path swap was recovered from the seed alone, and a shielded deposit and withdrawal matched the mirror and the on-chain accumulator. These swaps ran on command-line and developer tooling against the live maker. Swaps in the browser wallet stay disabled until a Zephyr wallet layer for the browser exists and is pinned (tracked as <code>W-1</code>). The internal Devnet acceptance gate (Gate 3) was not yet closed at the time of the last internal report: a 24-hour soak was still running, the tunnel-outage and host-reboot drills were optional and open, the Devnet maker runs a single Zephyr daemon, and the oracle transition-cycle replay gap was awaiting a decision. No mainnet instance exists, and no mainnet decision has been made. Any such step requires completed public verification, a public verifying-key ceremony and a separate legal review.</p>
+<p>Parnote's specifications are released under <code>CC0-1.0</code>, its programs, SDK and crates under <code>MIT OR Apache-2.0</code>, and the maker and client under <code>AGPL-3.0-or-later</code>. Source releases are published through the GitHub organization <code>https://github.com/parnote-protocol</code>.</p>
+<h2 id="references">References <a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Frozen: <code>PROTOCOL_POOL.md</code>, <code>CPI_INTERFACE.md</code>, <code>ESCROW_ED25519.md</code>, <code>MIRROR_AND_REGISTRY.md</code> in the <code>parnote</code> repository, directory <code>spec/</code>. Draft: <code>ORACLE_AND_MEMO.md</code>, <code>MAKER_API.md</code>.</li>
+<li>Decision records: <code>ADR-003</code> (zero pool fee, optional adapter fee), <code>ADR-004</code> (one-way seed bridging), <code>ADR-005</code> (multi-adapter oracle).</li>
+<li>Devnet deployment record: see the Devnet Guide in this set for program IDs and endpoints.</li>
+</ul>
+
+      <nav class="pager" aria-label="Documents">
+        <a class="next" href="/docs/devnet/" rel="next"><span>Next</span>Devnet Tester Guide</a>
+      </nav>
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Parnote. Open specifications, immutable programs, zero pool fees.</p>
+    <p><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="/.well-known/security.txt">security.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

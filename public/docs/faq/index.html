@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parnote FAQ · Docs</title>
+<meta name="description" content="Frequently asked questions about Parnote and the public Devnet test.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://parnote.org/docs/faq/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Parnote, home">
+      <svg class="lockup" viewBox="13 11 235 42" width="157" height="28" aria-hidden="true" focusable="false">
+        <path d="M13 11 H41 A14 14 0 0 1 55 25 H47 A6 6 0 0 0 41 19 H21 V53 H13 Z"/>
+        <rect class="bar" x="27" y="31" width="28" height="8"/>
+        <rect class="bar" x="27" y="45" width="28" height="8"/>
+        <g transform="translate(0 3.5)">
+          <path fill-rule="evenodd" d="M76 14 H89.5 A8.5 8.5 0 0 1 89.5 31 H80 V43 H76 Z M80 18 H89.5 A4.5 4.5 0 0 1 89.5 27 H80 Z"/>
+          <path fill-rule="evenodd" d="M115 21 A11 11 0 1 0 115 43 A11 11 0 1 0 115 21 Z M115 25 A7 7 0 1 1 115 39 A7 7 0 1 1 115 25 Z"/>
+          <rect x="122" y="21" width="4" height="22"/>
+          <rect x="133" y="21" width="4" height="22"/>
+          <path d="M133 33 A12 12 0 0 1 145 21 H147 V25 H145 A8 8 0 0 0 137 33 Z"/>
+          <rect x="152" y="21" width="4" height="22"/>
+          <path d="M152 31 A10 10 0 0 1 172 31 V43 H168 V31 A6 6 0 0 0 156 31 Z"/>
+          <path fill-rule="evenodd" d="M189 21 A11 11 0 1 0 189 43 A11 11 0 1 0 189 21 Z M189 25 A7 7 0 1 1 189 39 A7 7 0 1 1 189 25 Z"/>
+          <rect x="205" y="21" width="14" height="4"/>
+          <path d="M209 14 H213 V35 A4 4 0 0 0 217 39 H220 V43 H217 A8 8 0 0 1 209 35 Z"/>
+          <path fill-rule="evenodd" d="M246.82 34 A11 11 0 1 0 244.43 39.07 L241.36 36.5 A7 7 0 0 1 229.29 34 H246.82 Z M229.29 30 A7 7 0 0 1 242.71 30 Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#concept">Concept</a></li>
+        <li><a href="/#architecture">Architecture</a></li>
+        <li><a href="/#principles">Principles</a></li>
+        <li><a href="/#security">Security</a></li>
+        <li><a href="/docs/" aria-current="true">Docs</a></li>
+        <li><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="7.25" class="ring"/>
+        <path d="M10 2.75 A7.25 7.25 0 0 1 10 17.25 Z" class="half"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap doc">
+    <div class="doc-head">
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+      <h1>Parnote FAQ</h1>
+    </div>
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <div class="toc-scroll" tabindex="0">
+<ol>
+<li><a href="#about-parnote">About Parnote</a>
+<ol>
+<li><a href="#1-what-is-parnote">1. What is Parnote?</a></li>
+<li><a href="#2-what-does-non-custodial-mean-here">2. What does &quot;non-custodial&quot; mean here?</a></li>
+<li><a href="#3-who-can-stop-or-change-the-programs">3. Who can stop or change the programs?</a></li>
+<li><a href="#4-is-parnote-live-on-mainnet">4. Is Parnote live on mainnet?</a></li>
+<li><a href="#5-is-there-a-parnote-token-airdrop-or-token-sale">5. Is there a Parnote token, airdrop or token sale?</a></li>
+<li><a href="#6-which-assets-are-supported">6. Which assets are supported?</a></li>
+</ol>
+</li>
+<li><a href="#how-swaps-work">How swaps work</a>
+<ol>
+<li><a href="#7-how-does-an-atomic-swap-actually-work">7. How does an atomic swap actually work?</a></li>
+<li><a href="#8-what-is-the-difference-between-a-direct-swap-and-a-shielded-swap">8. What is the difference between a direct swap and a shielded swap?</a></li>
+<li><a href="#9-in-a-sol-to-zph-swap-what-happens-if-the-maker-disappears">9. In a <code>SOL</code> to <code>ZPH</code> swap, what happens if the maker disappears?</a></li>
+<li><a href="#10-in-a-sol-to-zph-swap-what-happens-if-i-disappear">10. In a <code>SOL</code> to <code>ZPH</code> swap, what happens if I disappear?</a></li>
+<li><a href="#11-in-a-zph-to-sol-swap-what-changes">11. In a <code>ZPH</code> to <code>SOL</code> swap, what changes?</a></li>
+<li><a href="#12-what-is-claim-stipend">12. What is <code>claim_stipend</code>?</a></li>
+<li><a href="#13-how-long-does-a-swap-take">13. How long does a swap take?</a></li>
+</ol>
+</li>
+<li><a href="#costs">Costs</a>
+<ol>
+<li><a href="#14-what-does-a-swap-cost">14. What does a swap cost?</a></li>
+<li><a href="#15-what-is-a-maker-spread">15. What is a maker spread?</a></li>
+<li><a href="#16-who-earns-the-adapter-fee">16. Who earns the adapter fee?</a></li>
+</ol>
+</li>
+<li><a href="#privacy">Privacy</a>
+<ol>
+<li><a href="#17-what-does-the-shielded-pool-hide-and-what-does-it-not-hide">17. What does the shielded pool hide, and what does it not hide?</a></li>
+<li><a href="#18-how-do-i-know-the-shielded-history-i-see-is-correct">18. How do I know the shielded history I see is correct?</a></li>
+</ol>
+</li>
+<li><a href="#wallets-and-recovery">Wallets and recovery</a>
+<ol>
+<li><a href="#19-how-is-my-browser-wallet-protected-and-what-does-it-trust">19. How is my browser wallet protected, and what does it trust?</a></li>
+<li><a href="#20-why-should-i-keep-the-tab-open">20. Why should I keep the tab open?</a></li>
+<li><a href="#21-what-does-the-recovery-phrase-cover-and-what-is-the-wallet-file">21. What does the recovery phrase cover, and what is the wallet file?</a></li>
+<li><a href="#22-are-25-word-zephyr-seeds-the-same-as-24-word-parnote-phrases">22. Are 25-word Zephyr seeds the same as 24-word Parnote phrases?</a></li>
+<li><a href="#23-what-if-my-browser-storage-is-cleared-or-my-device-is-lost">23. What if my browser storage is cleared or my device is lost?</a></li>
+</ol>
+</li>
+<li><a href="#the-devnet-test">The Devnet test</a>
+<ol>
+<li><a href="#24-what-are-the-devnet-programs-and-limits">24. What are the Devnet programs and limits?</a></li>
+<li><a href="#25-what-are-the-official-devnet-urls">25. What are the official Devnet URLs?</a></li>
+<li><a href="#26-can-i-swap-in-the-browser-wallet-today">26. Can I swap in the browser wallet today?</a></li>
+<li><a href="#27-what-is-the-oracle">27. What is the oracle?</a></li>
+<li><a href="#28-how-was-parnote-verified">28. How was Parnote verified?</a></li>
+<li><a href="#29-will-anyone-from-parnote-contact-me-privately">29. Will anyone from Parnote contact me privately?</a></li>
+<li><a href="#30-how-do-i-report-a-bug-or-a-security-issue">30. How do I report a bug or a security issue?</a></li>
+</ol>
+</li>
+</ol>
+      </div>
+    </nav>
+    <article class="doc-body">
+<p>Short answers to common questions about Parnote and the public Devnet test. For detail, see the Parnote Technical Paper, the Devnet Tester Guide and the Maker and Node Operator Guide.</p>
+<h2 id="about-parnote">About Parnote <a class="anchor" href="#about-parnote" aria-label="Link to this section">#</a></h2>
+<h3 id="1-what-is-parnote">1. What is Parnote? <a class="anchor" href="#1-what-is-parnote" aria-label="Link to this section">#</a></h3>
+<p>Parnote is an open-source, non-custodial cross-chain atomic swap protocol with an optional shielded pool. It lets two people swap native <code>SOL</code> on Solana for an asset on another chain without a bridge, an exchange or a custodian. Today the only live-verified pair is <code>SOL</code> and <code>ZPH</code> (Zephyr), and it runs only on Devnet with valueless test tokens.</p>
+<h3 id="2-what-does-non-custodial-mean-here">2. What does &quot;non-custodial&quot; mean here? <a class="anchor" href="#2-what-does-non-custodial-mean-here" aria-label="Link to this section">#</a></h3>
+<p>Nobody, including the Parnote developers and the maker, holds your funds on your behalf. Your <code>SOL</code> sits in an escrow vault controlled by an immutable program, and the counterparty's coins sit at an address that needs secrets from both sides to spend. Each side can recover its own funds from its recovery phrase, as long as it acts within the swap's time windows.</p>
+<h3 id="3-who-can-stop-or-change-the-programs">3. Who can stop or change the programs? <a class="anchor" href="#3-who-can-stop-or-change-the-programs" aria-label="Link to this section">#</a></h3>
+<p>Nobody can stop or change the Devnet pool or the two Devnet swap adapters. They were deployed with <code>--final</code>, so they have no upgrade authority, and they have no admin key and no pause switch. Anyone can check this on Solana Explorer using the Program IDs in question 24.</p>
+<p>One exception exists on Devnet, on purpose: a fourth program, <code>8p34SaxxrSYwmfTncUC41SURZmwfEkMVHyVCu3GaGHBn</code>, is a deliberately upgradeable dummy adapter used only to test that the oracle detects and quarantines an upgraded adapter. It is quarantined and must not be used for swaps.</p>
+<h3 id="4-is-parnote-live-on-mainnet">4. Is Parnote live on mainnet? <a class="anchor" href="#4-is-parnote-live-on-mainnet" aria-label="Link to this section">#</a></h3>
+<p>No. Parnote runs only on Solana Devnet and a dedicated Zephyr Devnet. There is no mainnet deployment, and no mainnet decision has been made.</p>
+<h3 id="5-is-there-a-parnote-token-airdrop-or-token-sale">5. Is there a Parnote token, airdrop or token sale? <a class="anchor" href="#5-is-there-a-parnote-token-airdrop-or-token-sale" aria-label="Link to this section">#</a></h3>
+<p>No. Parnote has no token, no ICO, no presale, no airdrop and no giveaway. The pool holds native <code>SOL</code> only, charges no fee and has no treasury. Anyone offering a &quot;Parnote token&quot;, an airdrop or a token sale is not offering anything from this project. Treat such offers as scams.</p>
+<h3 id="6-which-assets-are-supported">6. Which assets are supported? <a class="anchor" href="#6-which-assets-are-supported" aria-label="Link to this section">#</a></h3>
+<p><code>SOL</code> to <code>ZPH</code> is the only enabled and live-verified pair, on Devnet. <code>ZSD</code>, <code>ZRS</code> (Zephyr) and <code>XMR</code> (Monero) are reserved in the specification, but each must pass its own verification before it can be enabled. A lock in any asset other than <code>ZPH</code>, including <code>ZYS</code>, is rejected today.</p>
+<h2 id="how-swaps-work">How swaps work <a class="anchor" href="#how-swaps-work" aria-label="Link to this section">#</a></h2>
+<h3 id="7-how-does-an-atomic-swap-actually-work">7. How does an atomic swap actually work? <a class="anchor" href="#7-how-does-an-atomic-swap-actually-work" aria-label="Link to this section">#</a></h3>
+<p>The target-chain coins go to an address whose spend key is the sum of two secrets, one from each party, and the <code>SOL</code> goes to a program vault. To take the <code>SOL</code>, the counterparty must reveal its secret on Solana, and that reveal lets the <code>SOL</code> side spend the target-chain coins. If the swap is abandoned, the <code>SOL</code> side's refund reveals its own secret instead, which lets the counterparty take its coins back.</p>
+<h3 id="8-what-is-the-difference-between-a-direct-swap-and-a-shielded-swap">8. What is the difference between a direct swap and a shielded swap? <a class="anchor" href="#8-what-is-the-difference-between-a-direct-swap-and-a-shielded-swap" aria-label="Link to this section">#</a></h3>
+<p>A direct swap opens and settles in public on Solana, like any transaction. A shielded swap is funded from, and settled into, the optional shielded pool, which hides which note funded it and where the <code>SOL</code> ends up. Direct is the default, and shielded is a choice per swap. The swap terms themselves are public either way.</p>
+<h3 id="9-in-a-sol-to-zph-swap-what-happens-if-the-maker-disappears">9. In a <code>SOL</code> to <code>ZPH</code> swap, what happens if the maker disappears? <a class="anchor" href="#9-in-a-sol-to-zph-swap-what-happens-if-the-maker-disappears" aria-label="Link to this section">#</a></h3>
+<p>In this direction you lock <code>SOL</code> and the maker locks <code>ZPH</code>.</p>
+<ul>
+<li>If the maker never locks its <code>ZPH</code>, you refund your <code>SOL</code> once the start time <code>t0</code> has passed, and before the final deadline <code>t2</code>.</li>
+<li>If the maker locks and then goes silent without claiming, you refund after the claim window ends, and before <code>t2</code>.</li>
+</ul>
+<p>Your wallet software handles this, but only while it is running.</p>
+<h3 id="10-in-a-sol-to-zph-swap-what-happens-if-i-disappear">10. In a <code>SOL</code> to <code>ZPH</code> swap, what happens if I disappear? <a class="anchor" href="#10-in-a-sol-to-zph-swap-what-happens-if-i-disappear" aria-label="Link to this section">#</a></h3>
+<p>If you stay offline past the final deadline <code>t2</code> without refunding, the maker can call <code>punish</code> and take the <code>SOL</code>. This is by design, so nobody can hold a counterparty's locked coins hostage. Never leave a swap unattended.</p>
+<h3 id="11-in-a-zph-to-sol-swap-what-changes">11. In a <code>ZPH</code> to <code>SOL</code> swap, what changes? <a class="anchor" href="#11-in-a-zph-to-sol-swap-what-changes" aria-label="Link to this section">#</a></h3>
+<p>The roles flip. The maker locks the <code>SOL</code> and you lock <code>ZPH</code>. You claim the <code>SOL</code> by revealing your secret before the claim deadline, and the maker then sweeps your <code>ZPH</code>. If the swap ends in a refund instead, the maker's refund reveals its secret, and you sweep your <code>ZPH</code> back to yourself. If you lose your device, seed-only recovery finds the refund through the escrow record on Solana, which stays readable for 30 days after settlement (unless both parties co-sign an early close), so recover within that period.</p>
+<h3 id="12-what-is-claim-stipend">12. What is <code>claim_stipend</code>? <a class="anchor" href="#12-what-is-claim-stipend" aria-label="Link to this section">#</a></h3>
+<p>A small amount of <code>SOL</code> that the <code>SOL</code> side puts in the vault and that is paid to the claiming party's key when the swap is declared ready (<code>set_ready</code>). It gives a brand-new, empty address the fee money it needs to claim, so nobody has to link a funded wallet to swap keys. The specification sizes it at about 0.003 <code>SOL</code> (zero is allowed). The Devnet maker currently asks for 0.02 <code>SOL</code>. It is a cost to the <code>SOL</code> side: once paid at <code>set_ready</code>, it stays with the claiming party even if the swap is later refunded.</p>
+<h3 id="13-how-long-does-a-swap-take">13. How long does a swap take? <a class="anchor" href="#13-how-long-does-a-swap-take" aria-label="Link to this section">#</a></h3>
+<p>Tens of minutes. Most of the time is spent waiting for target-chain confirmations and, at the end, a randomized privacy delay of 5 to 30 minutes before the <code>ZPH</code> is swept to your own address.</p>
+<h2 id="costs">Costs <a class="anchor" href="#costs" aria-label="Link to this section">#</a></h2>
+<h3 id="14-what-does-a-swap-cost">14. What does a swap cost? <a class="anchor" href="#14-what-does-a-swap-cost" aria-label="Link to this section">#</a></h3>
+<p>Several separate items, all shown or known before you confirm:</p>
+<ul>
+<li><strong>Pool fee:</strong> none. The shielded pool charges 0 percent and has no treasury.</li>
+<li><strong>Adapter fee:</strong> set when the adapter program is deployed, from 0 to 200 basis points (0 to 2.00 percent) of the payout, and paid only when a swap completes. The Devnet adapters charge 50 bps and 100 bps.</li>
+<li><strong>Maker spread:</strong> the difference between the maker's price and the reference price (question 15).</li>
+<li><strong><code>claim_stipend</code>:</strong> paid by the <code>SOL</code> side (question 12).</li>
+<li><strong>Network costs:</strong> Solana transaction fees and rent for temporary accounts, and Zephyr transaction fees on the target chain.</li>
+</ul>
+<h3 id="15-what-is-a-maker-spread">15. What is a maker spread? <a class="anchor" href="#15-what-is-a-maker-spread" aria-label="Link to this section">#</a></h3>
+<p>A maker quotes a buy and a sell price around a reference market price, and the gap between them is how it earns. Each maker sets its own spread, up to 2.50 percent on each side of the reference price. The spread is separate from the adapter fee. You decide whether a quote is worth taking.</p>
+<h3 id="16-who-earns-the-adapter-fee">16. Who earns the adapter fee? <a class="anchor" href="#16-who-earns-the-adapter-fee" aria-label="Link to this section">#</a></h3>
+<p>Whoever deployed the adapter, at a fee address fixed in the program. A wallet team can deploy its own copy and earn the fee from its users' completed swaps without ever holding user funds or liquidity. The fee is not paid when a swap is refunded, cancelled or punished.</p>
+<h2 id="privacy">Privacy <a class="anchor" href="#privacy" aria-label="Link to this section">#</a></h2>
+<h3 id="17-what-does-the-shielded-pool-hide-and-what-does-it-not-hide">17. What does the shielded pool hide, and what does it not hide? <a class="anchor" href="#17-what-does-the-shielded-pool-hide-and-what-does-it-not-hide" aria-label="Link to this section">#</a></h3>
+<p>The pool is a set of native <code>SOL</code> with strict 1-to-1 backing. Proofs are generated on your own device and checked on chain. Inside the pool, transfers do not reveal which of your notes was spent.</p>
+<p>It does not hide everything:</p>
+<ul>
+<li>deposit and withdrawal amounts are public, and so are the terms of every swap,</li>
+<li>a withdrawal that closely follows a deposit, or carries a distinctive amount, can be linked to it,</li>
+<li>Parnote runs no relayer, so the account that pays a transaction fee is visible on chain, and paying an unshield fee from your funded public wallet links that wallet to the withdrawal, and</li>
+<li>on Devnet very few people use the pool, so it provides very little cover.</li>
+</ul>
+<p>Parnote does not claim to make anyone anonymous.</p>
+<h3 id="18-how-do-i-know-the-shielded-history-i-see-is-correct">18. How do I know the shielded history I see is correct? <a class="anchor" href="#18-how-do-i-know-the-shielded-history-i-see-is-correct" aria-label="Link to this section">#</a></h3>
+<p>Every pool event updates a running checksum stored on chain. Your wallet replays the history and accepts it only if its checksum matches the on-chain value read from at least two independent operators, so mirrors only serve data and are never trusted. You can compare the mirror health page (question 25) with the pool account yourself.</p>
+<h2 id="wallets-and-recovery">Wallets and recovery <a class="anchor" href="#wallets-and-recovery" aria-label="Link to this section">#</a></h2>
+<h3 id="19-how-is-my-browser-wallet-protected-and-what-does-it-trust">19. How is my browser wallet protected, and what does it trust? <a class="anchor" href="#19-how-is-my-browser-wallet-protected-and-what-does-it-trust" aria-label="Link to this section">#</a></h3>
+<p>Your keys live only inside a dedicated Web Worker running WebAssembly, never in the page itself. At rest the wallet is encrypted with your password, and the page checks the Worker code's integrity before loading it. A second tab opens read-only.</p>
+<p>A web wallet still trusts the site that serves it. If the site's code were replaced, the new code could capture your password and keys. Only use the official wallet address in question 25, and only with valueless Devnet funds.</p>
+<h3 id="20-why-should-i-keep-the-tab-open">20. Why should I keep the tab open? <a class="anchor" href="#20-why-should-i-keep-the-tab-open" aria-label="Link to this section">#</a></h3>
+<p>The browser wallet does its proving, signing and monitoring in a Worker inside your tab, and records progress in a write-ahead log in browser storage (OPFS). Closing the tab stops that work. Once browser swaps ship, closing the tab will pause a swap while its deadlines keep running.</p>
+<h3 id="21-what-does-the-recovery-phrase-cover-and-what-is-the-wallet-file">21. What does the recovery phrase cover, and what is the wallet file? <a class="anchor" href="#21-what-does-the-recovery-phrase-cover-and-what-is-the-wallet-file" aria-label="Link to this section">#</a></h3>
+<p>The 24-word phrase deterministically restores your Solana account, your shielded notes and your swap recovery keys, so it is the backup that matters most. The encrypted wallet file is a portable copy of your keys for another browser, protected only by your password. Keep both private, and keep the phrase offline.</p>
+<h3 id="22-are-25-word-zephyr-seeds-the-same-as-24-word-parnote-phrases">22. Are 25-word Zephyr seeds the same as 24-word Parnote phrases? <a class="anchor" href="#22-are-25-word-zephyr-seeds-the-same-as-24-word-parnote-phrases" aria-label="Link to this section">#</a></h3>
+<p>No. A Parnote recovery phrase has 24 words (BIP-39). A Zephyr or Monero seed has 25 words, and a Polyseed has 16. They are different formats for different wallets. Do not type one into a wallet that expects the other. A Parnote wallet can derive and export a separate standalone Zephyr seed, and an external Zephyr wallet can derive a separate Parnote phrase, but each derivation is one-way. Every one of these phrases is a secret: never share any of them.</p>
+<h3 id="23-what-if-my-browser-storage-is-cleared-or-my-device-is-lost">23. What if my browser storage is cleared or my device is lost? <a class="anchor" href="#23-what-if-my-browser-storage-is-cleared-or-my-device-is-lost" aria-label="Link to this section">#</a></h3>
+<p>Restore from your 24-word recovery phrase, or import your encrypted wallet file with its password. The wallet rebuilds your Solana account and shielded notes from the chain. Swap recovery from the phrase alone currently runs in the command-line recovery tool, and settled swap records stay on chain for 30 days, so recover within that period.</p>
+<h2 id="the-devnet-test">The Devnet test <a class="anchor" href="#the-devnet-test" aria-label="Link to this section">#</a></h2>
+<h3 id="24-what-are-the-devnet-programs-and-limits">24. What are the Devnet programs and limits? <a class="anchor" href="#24-what-are-the-devnet-programs-and-limits" aria-label="Link to this section">#</a></h3>
+<p>Programs deployed on 2026-12-04 to Solana Devnet:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Program</th>
+<th scope="col">Program ID</th>
+<th class="num" scope="col">Adapter fee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parnote-pool</code></td>
+<td><code>DSRza3fXMUFMJZawn58Pq6rb97QoHMFczMj9s96CMfha</code></td>
+<td class="num">none</td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code> (primary)</td>
+<td><code>4fNuwwzj4g5uZeQYKbo3YhExmaJ9kGC9ts2rywifBj7Q</code></td>
+<td class="num">50 bps</td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code> (secondary)</td>
+<td><code>BfL8oCpXk7E32gDRv5LqU4DLuXCJRygwhCowcczvcUac</code></td>
+<td class="num">100 bps</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Limits that testers meet:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Faucet, Solana Devnet <code>SOL</code></td>
+<td>0.2 <code>SOL</code> per 24 hours per address and per client network, with a global daily cap</td>
+</tr>
+<tr>
+<td>Faucet, Zephyr Devnet <code>ZPH</code></td>
+<td>250 <code>ZPH</code> per 24 hours per Zephyr address and per client network, from a global budget</td>
+</tr>
+<tr>
+<td>Pool net-deposit cap</td>
+<td>100 <code>SOL</code> at deployment, rising linearly to 10,000 <code>SOL</code> over 90 days, then lifted. Withdrawals are never blocked by it</td>
+</tr>
+<tr>
+<td>Devnet maker</td>
+<td>at most 1 <code>SOL</code> per swap, 6 open swaps and 20 <code>SOL</code> of daily volume</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="25-what-are-the-official-devnet-urls">25. What are the official Devnet URLs? <a class="anchor" href="#25-what-are-the-official-devnet-urls" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Service</th>
+<th scope="col">URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td><code>https://parnote.org</code></td>
+</tr>
+<tr>
+<td>Devnet web wallet</td>
+<td><code>https://wallet-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Faucet (Solana Devnet <code>SOL</code>, Zephyr Devnet <code>ZPH</code>)</td>
+<td><code>https://faucet.parnote.org</code></td>
+</tr>
+<tr>
+<td>Oracle UI</td>
+<td><code>https://oracle-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Oracle API</td>
+<td><code>https://oracle-api-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Zephyr Devnet explorer</td>
+<td><code>https://explorer-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Signed directory</td>
+<td><code>https://directory-dev.parnote.org/parnote-registry.json</code></td>
+</tr>
+<tr>
+<td>Pool mirror health</td>
+<td><code>https://mirror-dev.parnote.org/health</code></td>
+</tr>
+<tr>
+<td>Maker API</td>
+<td><code>https://maker-api-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Zephyr Devnet RPC</td>
+<td><code>https://zph-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Security contact</td>
+<td><code>https://parnote.org/.well-known/security.txt</code></td>
+</tr>
+<tr>
+<td>Source code</td>
+<td><code>https://github.com/parnote-protocol</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Devnet tokens have no value, and Zephyr Devnet blocks arrive about every 30 seconds.</p>
+<h3 id="26-can-i-swap-in-the-browser-wallet-today">26. Can I swap in the browser wallet today? <a class="anchor" href="#26-can-i-swap-in-the-browser-wallet-today" aria-label="Link to this section">#</a></h3>
+<p>Not yet. The browser wallet can create wallets, get faucet <code>SOL</code>, shield, transfer privately, unshield and show quotes, but the swap button stays disabled until a Zephyr wallet layer for the browser ships. Devnet swaps so far have been run with command-line and developer tooling.</p>
+<h3 id="27-what-is-the-oracle">27. What is the oracle? <a class="anchor" href="#27-what-is-the-oracle" aria-label="Link to this section">#</a></h3>
+<p>A public, signed reference price index computed only from completed swaps on registered adapters, where both parties attached a matching quote memo. Anyone with two independent Solana RPC endpoints can replay the <code>SOL</code>-denominated index; its USD lines use off-chain price feeds. It is a transparent reference, not a forced price: makers set their own prices. It is not meant to be the sole price input for a lending or collateral system.</p>
+<h3 id="28-how-was-parnote-verified">28. How was Parnote verified? <a class="anchor" href="#28-how-was-parnote-verified" aria-label="Link to this section">#</a></h3>
+<p>The swap state machine is model-checked with TLA+, Rust invariants with Kani, the circuit with Picus and Circomspect, and the real program binaries are tested with LiteSVM. On Devnet a full swap, a crash with seed-only recovery and a malicious-upgrade detection drill have all been run. These are the project's own checks, not an independent external audit, and the specifications list their assumptions openly. The Devnet pool uses a test-only verifying key that provides no soundness guarantee.</p>
+<h3 id="29-will-anyone-from-parnote-contact-me-privately">29. Will anyone from Parnote contact me privately? <a class="anchor" href="#29-will-anyone-from-parnote-contact-me-privately" aria-label="Link to this section">#</a></h3>
+<p>No. The team will never send you a direct message first, and will never ask for your recovery phrase, seed, password, wallet file, private keys, a Starter Pack code or funds. Nobody sells Starter Pack codes. There is no Parnote mobile app and no browser extension.</p>
+<h3 id="30-how-do-i-report-a-bug-or-a-security-issue">30. How do I report a bug or a security issue? <a class="anchor" href="#30-how-do-i-report-a-bug-or-a-security-issue" aria-label="Link to this section">#</a></h3>
+<p>Post ordinary bugs in the <code>#bug-reports</code> channel of the project Discord, with what you did, the time (UTC), the page URL, any transaction signature and your browser version. Never post a recovery phrase, password, wallet file or private key. Report security vulnerabilities privately through the contact in <code>https://parnote.org/.well-known/security.txt</code>, never in a public channel.</p>
+
+      <nav class="pager" aria-label="Documents">
+        <a class="prev" href="/docs/maker/" rel="prev"><span>Previous</span>Maker and Node Operator Guide</a>
+      </nav>
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Parnote. Open specifications, immutable programs, zero pool fees.</p>
+    <p><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="/.well-known/security.txt">security.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>

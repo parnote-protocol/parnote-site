@@ -8,8 +8,10 @@ Static website for [parnote.org](https://parnote.org). Plain HTML, one styleshee
 | :--- | :--- |
 | `wrangler.jsonc` | Cloudflare Workers Static Assets configuration (`public/` root, `404-page` handling) |
 | `public/index.html` | Single-page site |
+| `public/docs/` | Static documentation pages: hub, technical paper, Devnet guide, maker guide, FAQ |
 | `public/404.html` | Not found page (served with HTTP 404 via `not_found_handling`) |
 | `public/assets/styles.css` | All styles, light and dark themes |
+| `public/assets/docs.css` | Styles for the `/docs/` pages |
 | `public/assets/theme.js` | Theme toggle (respects `prefers-color-scheme`, remembers an explicit choice in `localStorage`) |
 | `public/assets/fonts/` | Self-hosted Latin subsets of IBM Plex Sans and IBM Plex Mono, with `OFL-1.1.txt` |
 | `public/_headers` | Security headers (strict CSP) and cache rules |

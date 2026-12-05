@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parnote Public Devnet Tester Guide · Docs</title>
+<meta name="description" content="How to test Parnote on Solana Devnet with valueless test tokens.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F3EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121513" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://parnote.org/docs/devnet/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/docs.css">
+<script src="/assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Parnote, home">
+      <svg class="lockup" viewBox="13 11 235 42" width="157" height="28" aria-hidden="true" focusable="false">
+        <path d="M13 11 H41 A14 14 0 0 1 55 25 H47 A6 6 0 0 0 41 19 H21 V53 H13 Z"/>
+        <rect class="bar" x="27" y="31" width="28" height="8"/>
+        <rect class="bar" x="27" y="45" width="28" height="8"/>
+        <g transform="translate(0 3.5)">
+          <path fill-rule="evenodd" d="M76 14 H89.5 A8.5 8.5 0 0 1 89.5 31 H80 V43 H76 Z M80 18 H89.5 A4.5 4.5 0 0 1 89.5 27 H80 Z"/>
+          <path fill-rule="evenodd" d="M115 21 A11 11 0 1 0 115 43 A11 11 0 1 0 115 21 Z M115 25 A7 7 0 1 1 115 39 A7 7 0 1 1 115 25 Z"/>
+          <rect x="122" y="21" width="4" height="22"/>
+          <rect x="133" y="21" width="4" height="22"/>
+          <path d="M133 33 A12 12 0 0 1 145 21 H147 V25 H145 A8 8 0 0 0 137 33 Z"/>
+          <rect x="152" y="21" width="4" height="22"/>
+          <path d="M152 31 A10 10 0 0 1 172 31 V43 H168 V31 A6 6 0 0 0 156 31 Z"/>
+          <path fill-rule="evenodd" d="M189 21 A11 11 0 1 0 189 43 A11 11 0 1 0 189 21 Z M189 25 A7 7 0 1 1 189 39 A7 7 0 1 1 189 25 Z"/>
+          <rect x="205" y="21" width="14" height="4"/>
+          <path d="M209 14 H213 V35 A4 4 0 0 0 217 39 H220 V43 H217 A8 8 0 0 1 209 35 Z"/>
+          <path fill-rule="evenodd" d="M246.82 34 A11 11 0 1 0 244.43 39.07 L241.36 36.5 A7 7 0 0 1 229.29 34 H246.82 Z M229.29 30 A7 7 0 0 1 242.71 30 Z"/>
+        </g>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#concept">Concept</a></li>
+        <li><a href="/#architecture">Architecture</a></li>
+        <li><a href="/#principles">Principles</a></li>
+        <li><a href="/#security">Security</a></li>
+        <li><a href="/docs/" aria-current="true">Docs</a></li>
+        <li><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="7.25" class="ring"/>
+        <path d="M10 2.75 A7.25 7.25 0 0 1 10 17.25 Z" class="half"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap doc">
+    <div class="doc-head">
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+      <h1>Parnote Public Devnet Tester Guide</h1>
+    </div>
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title">Contents</p>
+      <div class="toc-scroll" tabindex="0">
+<ol>
+<li><a href="#1-what-you-are-testing">1. What you are testing</a>
+</li>
+<li><a href="#2-devnet-directory">2. Devnet directory</a>
+</li>
+<li><a href="#3-deployed-devnet-programs">3. Deployed Devnet programs</a>
+</li>
+<li><a href="#4-quickstart">4. Quickstart</a>
+<ol>
+<li><a href="#4-1-create-and-back-up-a-wallet">4.1 Create and back up a wallet</a></li>
+<li><a href="#4-2-solana-rpc-connections">4.2 Solana RPC connections</a></li>
+<li><a href="#4-3-get-test-funds-from-the-faucet">4.3 Get test funds from the faucet</a></li>
+<li><a href="#4-4-shield-transfer-privately-unshield">4.4 Shield, transfer privately, unshield</a></li>
+<li><a href="#4-5-how-a-sol-to-zph-swap-works">4.5 How a <code>SOL</code> to <code>ZPH</code> swap works</a></li>
+<li><a href="#4-6-claim-stipend-in-one-paragraph">4.6 <code>claim_stipend</code> in one paragraph</a></li>
+<li><a href="#4-7-recovery">4.7 Recovery</a></li>
+</ol>
+</li>
+<li><a href="#5-honest-devnet-caveats">5. Honest Devnet caveats</a>
+</li>
+<li><a href="#6-reporting-bugs">6. Reporting bugs</a>
+</li>
+</ol>
+      </div>
+    </nav>
+    <article class="doc-body">
+<p>Audience: early testers joining the 14-day public Devnet test.</p>
+<p>Everything on this page runs on Solana Devnet and a dedicated Zephyr Devnet. This is demonstration infrastructure for an open-source research project: all tokens are valueless test tokens, and Parnote has no mainnet deployment and no mainnet decision. Do not send real funds to any address shown here.</p>
+<h2 id="1-what-you-are-testing">1. What you are testing <a class="anchor" href="#1-what-you-are-testing" aria-label="Link to this section">#</a></h2>
+<p>Parnote is an open-source, non-custodial cross-chain atomic swap protocol with an optional shielded pool. In the Devnet browser wallet you can:</p>
+<ul>
+<li>create a wallet, back it up and restore it,</li>
+<li>get test <code>SOL</code> from the faucet,</li>
+<li>shield, privately transfer and unshield test <code>SOL</code>,</li>
+<li>view a verified oracle snapshot and request indicative swap quotes, and</li>
+<li>check the mirror, directory, oracle and block explorer against what you did.</li>
+</ul>
+<blockquote>
+<p><strong>Important:</strong> Swaps are not yet enabled in the browser wallet. The <strong>Start swap</strong> button stays disabled until a Zephyr wallet layer for the browser ships. Section 4.5 explains how a swap works so you know what to expect later; it is not a step you can complete in the browser today.</p>
+</blockquote>
+<h2 id="2-devnet-directory">2. Devnet directory <a class="anchor" href="#2-devnet-directory" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Service</th>
+<th scope="col">URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td><code>https://parnote.org</code></td>
+</tr>
+<tr>
+<td>Devnet web wallet</td>
+<td><code>https://wallet-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Faucet (Solana Devnet <code>SOL</code> and Zephyr Devnet <code>ZPH</code>)</td>
+<td><code>https://faucet.parnote.org</code></td>
+</tr>
+<tr>
+<td>Oracle transparency UI</td>
+<td><code>https://oracle-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Oracle API</td>
+<td><code>https://oracle-api-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Zephyr Devnet block explorer</td>
+<td><code>https://explorer-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Signed directory</td>
+<td><code>https://directory-dev.parnote.org/parnote-registry.json</code></td>
+</tr>
+<tr>
+<td>Shielded pool mirror health</td>
+<td><code>https://mirror-dev.parnote.org/health</code></td>
+</tr>
+<tr>
+<td>Devnet maker API</td>
+<td><code>https://maker-api-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Zephyr Devnet RPC</td>
+<td><code>https://zph-dev.parnote.org</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The Devnet oracle UI carries a <code>DEV</code> banner and is marked <code>noindex</code>. The Zephyr Devnet RPC is for wallet software, not for browsing.</p>
+<h2 id="3-deployed-devnet-programs">3. Deployed Devnet programs <a class="anchor" href="#3-deployed-devnet-programs" aria-label="Link to this section">#</a></h2>
+<p>The programs were deployed on 2026-12-04 to Solana Devnet (cluster genesis hash <code>EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG</code>), built from <code>parnote</code> source commit <code>e106deb</code>. The pool and both swap adapters are immutable: they were deployed with <code>--final</code>, so no upgrade authority exists.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Program</th>
+<th scope="col">Program ID</th>
+<th class="num" scope="col">Adapter fee</th>
+<th scope="col">Solana Explorer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parnote-pool</code></td>
+<td><code>DSRza3fXMUFMJZawn58Pq6rb97QoHMFczMj9s96CMfha</code></td>
+<td class="num">none</td>
+<td><a href="https://explorer.solana.com/address/DSRza3fXMUFMJZawn58Pq6rb97QoHMFczMj9s96CMfha?cluster=devnet" rel="noopener">view</a></td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code> (primary)</td>
+<td><code>4fNuwwzj4g5uZeQYKbo3YhExmaJ9kGC9ts2rywifBj7Q</code></td>
+<td class="num">50 bps (0.50 percent)</td>
+<td><a href="https://explorer.solana.com/address/4fNuwwzj4g5uZeQYKbo3YhExmaJ9kGC9ts2rywifBj7Q?cluster=devnet" rel="noopener">view</a></td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code> (secondary)</td>
+<td><code>BfL8oCpXk7E32gDRv5LqU4DLuXCJRygwhCowcczvcUac</code></td>
+<td class="num">100 bps (1.00 percent)</td>
+<td><a href="https://explorer.solana.com/address/BfL8oCpXk7E32gDRv5LqU4DLuXCJRygwhCowcczvcUac?cluster=devnet" rel="noopener">view</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>To check a program yourself, compare the deployed program data with these pins (<code>elf_len</code> is the ELF file length in bytes, <code>elf_sha256</code> its SHA-256):</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Program</th>
+<th class="num" scope="col"><code>elf_len</code></th>
+<th scope="col"><code>elf_sha256</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parnote-pool</code></td>
+<td class="num">42,896</td>
+<td><code>e962915e713592bf57c6888e2b5002f854ef9b66078729ed273aa5cb63e447f0</code></td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code> (primary, 50 bps)</td>
+<td class="num">50,752</td>
+<td><code>11d32a7c43ef57ebd73ccff4230176d3a6eca29ae6985c33959a770a69ccd428</code></td>
+</tr>
+<tr>
+<td><code>parnote-escrow-ed25519</code> (secondary, 100 bps)</td>
+<td class="num">50,752</td>
+<td><code>d310841ed7ff282a727036d7a9823d4015d26985e2ac39abc5610fa5a4e3208f</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Both swap adapters were built with the deployer fee recipient (<code>DEPLOYER_FEE_RECIPIENT</code>) <code>AEUEzpf4jVWny16Jhxn8KJKqAtcAWDAoHxkyeJyjJBVc</code>.</p>
+<p>Pool state accounts:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Account</th>
+<th scope="col">Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PoolState</code></td>
+<td><code>3aKhfJosH2G1ESJ192V8tntZidJr2HHTTdAg3hPg7GgP</code></td>
+</tr>
+<tr>
+<td>Pool vault</td>
+<td><code>9KbgkJr6urrxHaJncphgn2Qp2AVMnZ1SYbp24WhkyztE</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Notes:</p>
+<ul>
+<li>The Devnet maker and the directory use the 50 bps adapter as their primary escrow.</li>
+<li>The pool build uses explicitly test-only verifying-key material. A build check refuses Devnet builds for mainnet.</li>
+<li>A fourth program, <code>8p34SaxxrSYwmfTncUC41SURZmwfEkMVHyVCu3GaGHBn</code>, is a deliberately <strong>upgradeable</strong> dummy adapter (10 bps). Do not use it for swaps: it exists only for the oracle quarantine drill, and the oracle lists it as quarantined. Anyone checking the Program IDs above will see that it, unlike the three programs in the table, still has an upgrade authority.</li>
+<li>An adapter fee is paid only when a swap completes, and it is shown before you confirm.</li>
+<li>The pool has a net-deposit cap. It started at 100 <code>SOL</code> when the pool was initialized on the deployment date and ramps linearly to 10,000 <code>SOL</code> over 90 days, after which it is lifted, so very large shield amounts may be refused for now. Withdrawals are never blocked by the cap.</li>
+</ul>
+<h2 id="4-quickstart">4. Quickstart <a class="anchor" href="#4-quickstart" aria-label="Link to this section">#</a></h2>
+<h3 id="4-1-create-and-back-up-a-wallet">4.1 Create and back up a wallet <a class="anchor" href="#4-1-create-and-back-up-a-wallet" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>Open <code>https://wallet-dev.parnote.org</code>.</li>
+<li>Create a new wallet. The wallet shows a <strong>24-word recovery phrase</strong>. Write it down on paper and store it offline.</li>
+<li>Set a wallet password of at least 10 characters. The wallet encrypts your keys in this browser with it, and asks for it to unlock.</li>
+<li>Download the <strong>encrypted wallet file</strong>. It is a portable backup of your keys, protected only by your password, that you can import into any browser. It holds keys only: your shielded notes and history are rebuilt from the chain after an import.</li>
+<li>Confirm that you can restore. A good test is to restore the same phrase, or import the wallet file, in a second browser profile before you put any test funds in.</li>
+</ol>
+<p>The recovery phrase is the backup that matters most. The wallet file is a convenience and is only as strong as your password. Browser storage can be cleared, and some browsers (Safari and other WebKit browsers) may delete script-written storage after seven days without interaction. Your Solana account and shielded notes can always be rebuilt from the phrase alone.</p>
+<p>Never share the phrase, the password or the wallet file. Nobody from the project will ask for them.</p>
+<h3 id="4-2-solana-rpc-connections">4.2 Solana RPC connections <a class="anchor" href="#4-2-solana-rpc-connections" aria-label="Link to this section">#</a></h3>
+<p>Safety-relevant reads need at least two independent Solana RPC operators on different registrable domains. The wallet comes with two default connections, so it works without any setup:</p>
+<ul>
+<li>a same-origin connection through the wallet site (<code>/rpc/a</code>) to the Parnote Devnet gateway, which adds its own access token so your browser never holds one, and</li>
+<li>the public Solana Devnet RPC (<code>https://api.devnet.solana.com</code>).</li>
+</ul>
+<p>If fewer than two independent connections answer, the wallet refuses spends rather than trusting a single source, and viewing still works.</p>
+<p>The public <code>api.devnet.solana.com</code> endpoint is rate limited and can answer HTTP <code>429</code> under load. With only the two default connections, a <code>429</code> from it leaves one working leg, so spends are blocked until it recovers. If that happens, add another Solana Devnet RPC provider in the wallet's Settings, on a different registrable domain from the two defaults.</p>
+<h3 id="4-3-get-test-funds-from-the-faucet">4.3 Get test funds from the faucet <a class="anchor" href="#4-3-get-test-funds-from-the-faucet" aria-label="Link to this section">#</a></h3>
+<p>Open <code>https://faucet.parnote.org</code>. It has a Solana tab and a Zephyr tab. The faucet uses a small proof-of-work step in your browser (about 150 ms). There are no CAPTCHAs, cookies or trackers.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table">
+<table>
+<thead>
+<tr>
+<th scope="col">Drip</th>
+<th class="num" scope="col">Amount</th>
+<th scope="col">Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solana Devnet <code>SOL</code></td>
+<td class="num">0.2 <code>SOL</code></td>
+<td>One per 24 hours per address and per client network, with a global daily cap</td>
+</tr>
+<tr>
+<td>Zephyr Devnet <code>ZPH</code></td>
+<td class="num">250 <code>ZPH</code></td>
+<td>One per 24 hours per Zephyr address and per client network, drawn from a global budget</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Use your wallet's Solana address for the <code>SOL</code> drip. The browser wallet does not have a Zephyr address yet, so the <code>ZPH</code> drip needs a separate Zephyr Devnet wallet, for example stock Zephyr wallet software connected to <code>https://zph-dev.parnote.org</code>. You do not need <code>ZPH</code> for the browser tests in this guide. If the faucet reports a temporary shortage, try again later. Zephyr payouts can also report that the treasury's outputs are still maturing and ask you to retry in about 2 minutes.</p>
+<p>A separate Zephyr Starter Pack (100 <code>ZPH</code>, 25 <code>ZSD</code>, 25 <code>ZRS</code>, 10 <code>ZYS</code>) exists behind a redeem code. It is distributed free by the team and is not needed for the tests below. Nobody will sell you a Starter Pack code: anyone offering one for money is running a scam.</p>
+<h3 id="4-4-shield-transfer-privately-unshield">4.4 Shield, transfer privately, unshield <a class="anchor" href="#4-4-shield-transfer-privately-unshield" aria-label="Link to this section">#</a></h3>
+<p>Shielding moves public test <code>SOL</code> into the pool and creates a private note that only your wallet can read.</p>
+<ol>
+<li><strong>Shield.</strong> Deposit a small amount of test <code>SOL</code> into the pool from the wallet. Proving runs in your browser, single-threaded, and takes a few seconds per proof.</li>
+<li><strong>Private transfer.</strong> Send part of the shielded balance to another Parnote shielded address. The pool sees only a proof and encrypted notes.</li>
+<li><strong>Unshield.</strong> Withdraw shielded <code>SOL</code> to any Solana address, ideally a fresh one. Parnote runs no relayer, so the account that pays the unshield transaction fee is visible on chain. If that account is your funded public wallet, observers can link it to the withdrawal. Unshield amounts are public too, and on Devnet so few people use the pool that it provides very little cover.</li>
+</ol>
+<p>After each step, open <code>https://mirror-dev.parnote.org/health</code>. It reports the pool's <code>next_leaf_index</code> and <code>sync_accumulator_hex</code>. Your wallet checks its own replay against the on-chain value, and you can compare the mirror to the <code>PoolState</code> account yourself. A step is done when the mirror catches up, usually within seconds.</p>
+<p>Each unlock currently re-syncs the pool history from the start. That is quick on Devnet.</p>
+<h3 id="4-5-how-a-sol-to-zph-swap-works">4.5 How a <code>SOL</code> to <code>ZPH</code> swap works <a class="anchor" href="#4-5-how-a-sol-to-zph-swap-works" aria-label="Link to this section">#</a></h3>
+<p>Swaps are not yet available in the browser wallet (see section 1). On Devnet they have been run end to end with developer tooling against the live maker. When a swap runs, it follows these steps:</p>
+<ol>
+<li>The taker requests a quote from a maker listed in the signed directory. The Devnet maker is at <code>https://maker-api-dev.parnote.org</code>. The quote shows the rate, the adapter fee and the time windows before anything is signed.</li>
+<li>The taker opens the swap on Solana, directly or from the shielded pool. The <code>SOL</code> goes into a program-controlled vault, not to the maker.</li>
+<li>The maker verifies the terms and locks <code>ZPH</code> to a shared address. The taker's wallet checks that lock itself and waits for enough confirmations.</li>
+<li>The taker signs <code>set_ready</code>. This also pays the <code>claim_stipend</code> to the maker's claim key.</li>
+<li>The maker claims the <code>SOL</code>. This reveals a secret that lets the taker's wallet spend the shared <code>ZPH</code> output.</li>
+<li>After a randomized delay of 5 to 30 minutes, the taker's wallet sweeps the <code>ZPH</code> to the taker's own Zephyr address.</li>
+</ol>
+<p>A swap takes tens of minutes, mostly because of confirmations and the privacy delay.</p>
+<p>If the maker never locks, the taker refunds once <code>t0</code> passes, and before <code>t2</code>. If the maker locks and then disappears, the taker refunds after the claim window ends, and before <code>t2</code>. If the taker disappears past the final deadline <code>t2</code>, the maker can take the <code>SOL</code>, so a swap must never be left unattended.</p>
+<h3 id="4-6-claim-stipend-in-one-paragraph">4.6 <code>claim_stipend</code> in one paragraph <a class="anchor" href="#4-6-claim-stipend-in-one-paragraph" aria-label="Link to this section">#</a></h3>
+<p>A swap participant who has never held <code>SOL</code> on a key still has to pay a fee to claim. The stipend is placed in the vault by the <code>SOL</code> side and paid out at <code>set_ready</code>, so the claim key already has fee money. This is how a fresh, empty address can claim. The specification sizes it at about 0.003 <code>SOL</code>. The Devnet maker currently asks for 0.02 <code>SOL</code>, and the amount is part of the terms shown before you confirm. The stipend is a cost to the <code>SOL</code> side: once <code>set_ready</code> pays it, it stays with the claiming party (Bob, the maker in a <code>SOL</code> to <code>ZPH</code> swap), even if the swap later ends in a refund.</p>
+<h3 id="4-7-recovery">4.7 Recovery <a class="anchor" href="#4-7-recovery" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Lost device or cleared browser:</strong> restore from the 24-word phrase, or import your encrypted wallet file with its password. The wallet rebuilds your Solana account and shielded notes from the chain.</li>
+<li><strong>Swap recovery from the phrase alone</strong> is implemented in the command-line recovery tool, which finds escrows on Solana, works out role and status, and refunds, settles or sweeps. It was exercised live on Devnet. It is not yet part of the browser wallet.</li>
+<li><strong>Settled swaps</strong> stay readable on chain for 30 days. Recover within that period.</li>
+</ul>
+<h2 id="5-honest-devnet-caveats">5. Honest Devnet caveats <a class="anchor" href="#5-honest-devnet-caveats" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Valueless tokens.</strong> Devnet <code>SOL</code> and Zephyr Devnet <code>ZPH</code> have no value. Maker prices follow real market prices for realism only.</li>
+<li><strong>Zephyr Devnet blocks arrive about every 30 seconds</strong>, not every two minutes. Confirmation counts therefore pass faster than on any real network. The explorer shows this cadence.</li>
+<li><strong>Keep the tab open while the wallet is working.</strong> The browser wallet does its proving, signing and monitoring in a Worker inside your tab, and a second tab opens read-only. Once browser swaps ship, closing the tab will pause a swap while its deadlines keep running, and a reloaded swap session will always take the cautious path: after a reload before <code>set_ready</code>, the <code>SOL</code> side refunds instead of continuing.</li>
+<li><strong>One maker, one primary adapter.</strong> Expect the same counterparty each time. The Devnet maker caps a single swap at 1 <code>SOL</code>, allows 6 open swaps and 20 <code>SOL</code> of daily volume, and may answer a temporary <code>503</code> while it is paused or at capacity.</li>
+<li><strong>Single Zephyr daemon.</strong> Production makers must use at least two independent daemons. The Devnet maker uses one, which the software allows only in its development configuration.</li>
+<li><strong>The Parnote Devnet Solana gateway</strong> counts as one quorum leg only, however many URLs it has. Safety reads need a second, independent operator, which is why the wallet pairs it with the public Solana Devnet RPC.</li>
+<li><strong>Things may reset or change.</strong> Devnet can be redeployed. Programs on Devnet are immutable, but a new program set means a new Program ID list, which this guide would then update.</li>
+<li><strong>Internal testing is still in progress.</strong> At the time of the last internal report, the project's Devnet acceptance checks were not yet complete: a 24-hour soak test was still running, and optional drills (a tunnel outage and a full host reboot during an active swap) were open.</li>
+<li><strong>Mainnet does not exist.</strong> There is no Parnote on Solana mainnet.</li>
+</ul>
+<h2 id="6-reporting-bugs">6. Reporting bugs <a class="anchor" href="#6-reporting-bugs" aria-label="Link to this section">#</a></h2>
+<p>Join the project Discord and post in <code>#bug-reports</code>. Include:</p>
+<ul>
+<li>what you did, in order, and what you expected,</li>
+<li>the time (UTC) and the page URL,</li>
+<li>the transaction signature, if any,</li>
+<li>browser name and version.</li>
+</ul>
+<p>Do not post your recovery phrase, password, wallet file or private keys. If you shared a secret by mistake, treat that wallet as burned and create a new one.</p>
+<p>Report security vulnerabilities privately through the contact listed at <code>https://parnote.org/.well-known/security.txt</code>, never in a public channel.</p>
+
+      <nav class="pager" aria-label="Documents">
+        <a class="prev" href="/docs/paper/" rel="prev"><span>Previous</span>Technical Paper</a><a class="next" href="/docs/maker/" rel="next"><span>Next</span>Maker and Node Operator Guide</a>
+      </nav>
+      <p class="crumb"><a href="/docs/">Back to Docs</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>Parnote. Open specifications, immutable programs, zero pool fees.</p>
+    <p><a href="https://github.com/parnote-protocol" rel="noopener">GitHub</a> <span aria-hidden="true">·</span> <a href="/.well-known/security.txt">security.txt</a></p>
+  </div>
+</footer>
+</body>
+</html>
