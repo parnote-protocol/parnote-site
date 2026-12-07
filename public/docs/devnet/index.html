@@ -178,21 +178,21 @@
 <tbody>
 <tr>
 <td><code>parnote-pool</code></td>
-<td><code>DSRza3fXMUFMJZawn58Pq6rb97QoHMFczMj9s96CMfha</code></td>
+<td><code>E7bCK8KNgiTyDQ1aMBSYLN13PqtMRi6U9epGm1FbPiVX</code></td>
 <td class="num">none</td>
-<td><a href="https://explorer.solana.com/address/DSRza3fXMUFMJZawn58Pq6rb97QoHMFczMj9s96CMfha?cluster=devnet" rel="noopener">view</a></td>
+<td><a href="https://explorer.solana.com/address/E7bCK8KNgiTyDQ1aMBSYLN13PqtMRi6U9epGm1FbPiVX?cluster=devnet" rel="noopener">view</a></td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (primary)</td>
-<td><code>4fNuwwzj4g5uZeQYKbo3YhExmaJ9kGC9ts2rywifBj7Q</code></td>
+<td><code>DctaTSeR4Mpeo46h13qbo9jVvKeG3oYLFBdmnpsaNkEy</code></td>
 <td class="num">50 bps (0.50 percent)</td>
-<td><a href="https://explorer.solana.com/address/4fNuwwzj4g5uZeQYKbo3YhExmaJ9kGC9ts2rywifBj7Q?cluster=devnet" rel="noopener">view</a></td>
+<td><a href="https://explorer.solana.com/address/DctaTSeR4Mpeo46h13qbo9jVvKeG3oYLFBdmnpsaNkEy?cluster=devnet" rel="noopener">view</a></td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (secondary)</td>
-<td><code>BfL8oCpXk7E32gDRv5LqU4DLuXCJRygwhCowcczvcUac</code></td>
+<td><code>H6ckXLTtyA3CKiZNwNHqYktyWS3NzhbXbzY7biuxte98</code></td>
 <td class="num">100 bps (1.00 percent)</td>
-<td><a href="https://explorer.solana.com/address/BfL8oCpXk7E32gDRv5LqU4DLuXCJRygwhCowcczvcUac?cluster=devnet" rel="noopener">view</a></td>
+<td><a href="https://explorer.solana.com/address/H6ckXLTtyA3CKiZNwNHqYktyWS3NzhbXbzY7biuxte98?cluster=devnet" rel="noopener">view</a></td>
 </tr>
 </tbody>
 </table>
@@ -211,17 +211,17 @@
 <tr>
 <td><code>parnote-pool</code></td>
 <td class="num">42,896</td>
-<td><code>e962915e713592bf57c6888e2b5002f854ef9b66078729ed273aa5cb63e447f0</code></td>
+<td><code>b7fc96662a4839a55c60bb00aa6312af337f380af013a71903d31b042a6f6a97</code></td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (primary, 50 bps)</td>
 <td class="num">50,752</td>
-<td><code>11d32a7c43ef57ebd73ccff4230176d3a6eca29ae6985c33959a770a69ccd428</code></td>
+<td><code>bcbb908527114bf0dc66ccab3d2ea6c838a094b150284040c3dfbf73ba2ebf12</code></td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (secondary, 100 bps)</td>
 <td class="num">50,752</td>
-<td><code>d310841ed7ff282a727036d7a9823d4015d26985e2ac39abc5610fa5a4e3208f</code></td>
+<td><code>778557832836009246bca771f70a106482e90cd8311e0b9c50e9a4851edbfc70</code></td>
 </tr>
 </tbody>
 </table>
@@ -239,11 +239,11 @@
 <tbody>
 <tr>
 <td><code>PoolState</code></td>
-<td><code>3aKhfJosH2G1ESJ192V8tntZidJr2HHTTdAg3hPg7GgP</code></td>
+<td><code>8JQTpyJgEzEi3Z5vVXLLDtEUZGHXLSFJ7wXA3YXrfaHW</code></td>
 </tr>
 <tr>
 <td>Pool vault</td>
-<td><code>9KbgkJr6urrxHaJncphgn2Qp2AVMnZ1SYbp24WhkyztE</code></td>
+<td><code>ZeyyMGYU3hreVfCmzTSiVVzfMBo9mCYYEizCMroR9rD</code></td>
 </tr>
 </tbody>
 </table>
@@ -252,7 +252,7 @@
 <ul>
 <li>The Devnet maker and the directory use the 50 bps adapter as their primary escrow.</li>
 <li>The pool build uses explicitly test-only verifying-key material. A build check refuses Devnet builds for mainnet.</li>
-<li>A fourth program, <code>8p34SaxxrSYwmfTncUC41SURZmwfEkMVHyVCu3GaGHBn</code>, is a deliberately <strong>upgradeable</strong> dummy adapter (10 bps). Do not use it for swaps: it exists only for the oracle quarantine drill, and the oracle lists it as quarantined. Anyone checking the Program IDs above will see that it, unlike the three programs in the table, still has an upgrade authority.</li>
+<li>A fourth program, <code>6w5ibUJuZ1zSfmg8stVgmBZdQBzbFNY8m8DNoWHsQXU7</code>, is a deliberately <strong>upgradeable</strong> dummy adapter (10 bps). Do not use it for swaps: it exists only for the oracle quarantine drill, and the oracle lists it as quarantined. Anyone checking the Program IDs above will see that it, unlike the three programs in the table, still has an upgrade authority.</li>
 <li>An adapter fee is paid only when a swap completes, and it is shown before you confirm.</li>
 <li>The pool has a net-deposit cap. It started at 100 <code>SOL</code> when the pool was initialized on the deployment date and ramps linearly to 10,000 <code>SOL</code> over 90 days, after which it is lifted, so very large shield amounts may be refused for now. Withdrawals are never blocked by the cap.</li>
 </ul>
