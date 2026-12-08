@@ -136,7 +136,7 @@
 <p>Nobody, including the Parnote developers and the maker, holds your funds on your behalf. Your <code>SOL</code> sits in an escrow vault controlled by an immutable program, and the counterparty's coins sit at an address that needs secrets from both sides to spend. Each side can recover its own funds from its recovery phrase, as long as it acts within the swap's time windows.</p>
 <h3 id="3-who-can-stop-or-change-the-programs">3. Who can stop or change the programs? <a class="anchor" href="#3-who-can-stop-or-change-the-programs" aria-label="Link to this section">#</a></h3>
 <p>Nobody can stop or change the Devnet pool or the two Devnet swap adapters. They were deployed with <code>--final</code>, so they have no upgrade authority, and they have no admin key and no pause switch. Anyone can check this on Solana Explorer using the Program IDs in question 24.</p>
-<p>One exception exists on Devnet, on purpose: a fourth program, <code>6w5ibUJuZ1zSfmg8stVgmBZdQBzbFNY8m8DNoWHsQXU7</code>, is a deliberately upgradeable dummy adapter used only to test that the oracle detects and quarantines an upgraded adapter. It is quarantined and must not be used for swaps.</p>
+<p>One exception exists on Devnet, on purpose: a fourth program, <code>9P8LRKCwBLACnxUnmzfdcf4ip31eCeczaVxCamj41cxP</code>, is a deliberately upgradeable dummy adapter used only to test that the oracle detects and quarantines an upgraded adapter. It is quarantined and must not be used for swaps.</p>
 <h3 id="4-is-parnote-live-on-mainnet">4. Is Parnote live on mainnet? <a class="anchor" href="#4-is-parnote-live-on-mainnet" aria-label="Link to this section">#</a></h3>
 <p>No. Parnote runs only on Solana Devnet and a dedicated Zephyr Devnet. There is no mainnet deployment, and no mainnet decision has been made.</p>
 <h3 id="5-is-there-a-parnote-token-airdrop-or-token-sale">5. Is there a Parnote token, airdrop or token sale? <a class="anchor" href="#5-is-there-a-parnote-token-airdrop-or-token-sale" aria-label="Link to this section">#</a></h3>
@@ -217,17 +217,17 @@
 <tbody>
 <tr>
 <td><code>parnote-pool</code></td>
-<td><code>E7bCK8KNgiTyDQ1aMBSYLN13PqtMRi6U9epGm1FbPiVX</code></td>
+<td><code>3gwugYbaw7CtD1kHn4vTSo67ePhR28rvEr6JW2SEY1qG</code></td>
 <td class="num">none</td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (primary)</td>
-<td><code>DctaTSeR4Mpeo46h13qbo9jVvKeG3oYLFBdmnpsaNkEy</code></td>
+<td><code>BmxMUPLYJKSsPwQtArLHwU29SdELKnvWrcLWAGR7G8mH</code></td>
 <td class="num">50 bps</td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (secondary)</td>
-<td><code>H6ckXLTtyA3CKiZNwNHqYktyWS3NzhbXbzY7biuxte98</code></td>
+<td><code>AbFGJ7KUMaMaqVmkhWfRqwWKJNT6dWo4Qd8Hy4xJUSJY</code></td>
 <td class="num">100 bps</td>
 </tr>
 </tbody>
