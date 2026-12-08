@@ -107,7 +107,7 @@
 <li>check the mirror, directory, oracle and block explorer against what you did.</li>
 </ul>
 <blockquote>
-<p><strong>Important:</strong> Swaps are not yet enabled in the browser wallet. The <strong>Start swap</strong> button stays disabled until a Zephyr wallet layer for the browser ships. Section 4.5 explains how a swap works so you know what to expect later; it is not a step you can complete in the browser today.</p>
+<p><strong>Live on Devnet (<code>v0.1.0-devnet-rc2</code>):</strong> Browser swaps between Devnet <code>SOL</code> and all four Zephyr Devnet assets (<code>ZPH</code>, <code>ZSD</code>, <code>ZRS</code>, <code>ZYS</code>) are live at <code>https://wallet-dev.parnote.org</code> with an embedded browser Zephyr wallet. Keep the browser tab open while a swap is active so monitoring and recovery continue running.</p>
 </blockquote>
 <h2 id="2-devnet-directory">2. Devnet directory <a class="anchor" href="#2-devnet-directory" aria-label="Link to this section">#</a></h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
@@ -126,6 +126,14 @@
 <tr>
 <td>Devnet web wallet</td>
 <td><code>https://wallet-dev.parnote.org</code></td>
+</tr>
+<tr>
+<td>Devnet Groth16 proving key (<code>transact_pk.ark</code>, 9.8 MiB)</td>
+<td><code>https://wallet-dev.parnote.org/prover/transact_pk.ark</code><br>SHA-256: <code>fff5cc9b068d2a30549a0a412abc56ec42ab12707dd41e7b16fd84d599f35b75</code></td>
+</tr>
+<tr>
+<td>Devnet native witnesscalc graph (<code>transact.wcd</code>, 1.4 MiB)</td>
+<td><code>https://wallet-dev.parnote.org/prover/transact.wcd</code><br>SHA-256: <code>6b7d3ac6229103178c0b3550d0c4fab6d404101cde3bfe61aa396fc7bb23e6c0</code></td>
 </tr>
 <tr>
 <td>Faucet (Solana Devnet <code>SOL</code> and Zephyr Devnet <code>ZPH</code>)</td>
@@ -324,7 +332,7 @@
 <p>A swap takes tens of minutes, mostly because of confirmations and the privacy delay.</p>
 <p>If the maker never locks, the taker refunds once <code>t0</code> passes, and before <code>t2</code>. If the maker locks and then disappears, the taker refunds after the claim window ends, and before <code>t2</code>. If the taker disappears past the final deadline <code>t2</code>, the maker can take the <code>SOL</code>, so a swap must never be left unattended.</p>
 <h3 id="4-6-claim-stipend-in-one-paragraph">4.6 <code>claim_stipend</code> in one paragraph <a class="anchor" href="#4-6-claim-stipend-in-one-paragraph" aria-label="Link to this section">#</a></h3>
-<p>A swap participant who has never held <code>SOL</code> on a key still has to pay a fee to claim. The stipend is placed in the vault by the <code>SOL</code> side and paid out at <code>set_ready</code>, so the claim key already has fee money. This is how a fresh, empty address can claim. The specification sizes it at about 0.003 <code>SOL</code>. The Devnet maker currently asks for 0.02 <code>SOL</code>, and the amount is part of the terms shown before you confirm. The stipend is a cost to the <code>SOL</code> side: once <code>set_ready</code> pays it, it stays with the claiming party (Bob, the maker in a <code>SOL</code> to <code>ZPH</code> swap), even if the swap later ends in a refund.</p>
+<p>A swap participant who has never held <code>SOL</code> on a key still has to pay a fee to claim. The stipend is placed in the vault by the <code>SOL</code> side and paid out at <code>set_ready</code>, so the claim key already has fee money. This is how a fresh, empty address can claim. The specification sizes it at about 0.003 <code>SOL</code>. The Devnet maker currently asks for 0.005 <code>SOL</code>, and the amount is part of the terms shown before you confirm. The stipend is a cost to the <code>SOL</code> side: once <code>set_ready</code> pays it, it stays with the claiming party (Bob, the maker in a <code>SOL</code> to <code>ZPH</code> swap), even if the swap later ends in a refund.</p>
 <h3 id="4-7-recovery">4.7 Recovery <a class="anchor" href="#4-7-recovery" aria-label="Link to this section">#</a></h3>
 <ul>
 <li><strong>Lost device or cleared browser:</strong> restore from the 24-word phrase, or import your encrypted wallet file with its password. The wallet rebuilds your Solana account and shielded notes from the chain.</li>
@@ -333,14 +341,15 @@
 </ul>
 <h2 id="5-honest-devnet-caveats">5. Honest Devnet caveats <a class="anchor" href="#5-honest-devnet-caveats" aria-label="Link to this section">#</a></h2>
 <ul>
-<li><strong>Valueless tokens.</strong> Devnet <code>SOL</code> and Zephyr Devnet <code>ZPH</code> have no value. Maker prices follow real market prices for realism only.</li>
+<li><strong>Valueless tokens and simulated stress scenarios (Devnet vs. Mainnet).</strong> Devnet runs on Solana Devnet and a separate, dedicated Zephyr Devnet chain (<code>zph-dev.parnote.org</code> and <code>zph-dev-b.parnote.org</code>) with valueless test tokens and a test-only Groth16 verifying key. Right now the Devnet Zephyr oracle tracks real market prices by default, but Devnet prices and the Zephyr reserve ratio may be intentionally adjusted at any time to simulate stress scenarios (such as reserve ratio dropping below 450% or 400%, spread widening, auto-pause, or depeg events). On Mainnet, Parnote runs strictly against live Solana Mainnet and live Zephyr Mainnet with a public MPC verifying key, where nobody can alter prices or reserve ratios.</li>
 <li><strong>Zephyr Devnet blocks arrive about every 30 seconds</strong>, not every two minutes. Confirmation counts therefore pass faster than on any real network. The explorer shows this cadence.</li>
 <li><strong>Keep the tab open while the wallet is working.</strong> The browser wallet does its proving, signing and monitoring in a Worker inside your tab, and a second tab opens read-only. Once browser swaps ship, closing the tab will pause a swap while its deadlines keep running, and a reloaded swap session will always take the cautious path: after a reload before <code>set_ready</code>, the <code>SOL</code> side refunds instead of continuing.</li>
-<li><strong>One maker, one primary adapter.</strong> Expect the same counterparty each time. The Devnet maker caps a single swap at 1 <code>SOL</code>, allows 6 open swaps and 20 <code>SOL</code> of daily volume, and may answer a temporary <code>503</code> while it is paused or at capacity.</li>
-<li><strong>Single Zephyr daemon.</strong> Production makers must use at least two independent daemons. The Devnet maker uses one, which the software allows only in its development configuration.</li>
+<li><strong>One maker, one primary adapter.</strong> Expect the same counterparty each time. The Devnet maker accepts swaps from 0.1 <code>SOL</code> to 1 <code>SOL</code> (in both directions), allows 12 open swaps and 50 <code>SOL</code> of daily volume, and may answer a temporary <code>503</code> while it is paused or at capacity.</li>
+<li><strong>Integrator note on <code>signed_quote</code> and <code>503 PRICE_STALE</code>.</strong> Makers grant their configured <code>quote_tolerance_bps</code> (50 bps / 0.5% for the 90-second PoW challenge TTL on Devnet) only when the host client echoes the maker-signed <code>signed_quote</code> JSON object from <code>/quote</code> verbatim inside <code>POST /swap/init</code> (with <code>signed_quote.quote_id</code> matching <code>pow.nonce_hex</code>). Without <code>signed_quote</code>, the maker falls back to 0 bps adverse tolerance and rejects on any price-feed tick. Because <code>parnote-ffi-common</code> and <code>parnote-ffi-uniffi</code> stay strictly deterministic and do not perform Maker HTTP calls, mobile and desktop host apps must forward <code>signed_quote</code> from <code>/quote</code> into <code>POST /swap/init</code>.</li>
+<li><strong>Dual Zephyr Devnet daemons.</strong> Clients and makers cross-check Zephyr state across two independent Devnet daemons (<code>zph-dev.parnote.org</code> and <code>zph-dev-b.parnote.org</code>) and fail closed if the nodes disagree.</li>
 <li><strong>The Parnote Devnet Solana gateway</strong> counts as one quorum leg only, however many URLs it has. Safety reads need a second, independent operator, which is why the wallet pairs it with the public Solana Devnet RPC.</li>
 <li><strong>Things may reset or change.</strong> Devnet can be redeployed. Programs on Devnet are immutable, but a new program set means a new Program ID list, which this guide would then update.</li>
-<li><strong>Internal testing is still in progress.</strong> At the time of the last internal report, the project's Devnet acceptance checks were not yet complete: a 24-hour soak test was still running, and optional drills (a tunnel outage and a full host reboot during an active swap) were open.</li>
+<li><strong>Public Devnet testing is live.</strong> <code>v0.1.0-devnet-rc2</code> is open for public testing via the browser wallet and independent mobile integrations.</li>
 <li><strong>Mainnet does not exist.</strong> There is no Parnote on Solana mainnet.</li>
 </ul>
 <h2 id="6-reporting-bugs">6. Reporting bugs <a class="anchor" href="#6-reporting-bugs" aria-label="Link to this section">#</a></h2>
