@@ -1,0 +1,82 @@
+# Parnote
+
+> Native cross-chain atomic swaps. No bridge, no wrapped tokens, no custodian, no shared vault. Execute or refund. Open source.
+
+Parnote is an open-source, non-custodial atomic swap protocol between native SOL on Solana and Ed25519 chains such as Zephyr and Monero, with an optional shielded pool of native SOL. It runs only on Solana Devnet and a separate Zephyr Devnet chain. There is no mainnet deployment and no mainnet decision. All Devnet tokens are valueless. Never send real funds to any Devnet address.
+
+Where a document and the frozen specifications differ, the specifications win.
+
+## Architecture
+
+- Deterministic L0-L3 split: swap settlement and the optional privacy layer are separate, rule-based components. Nothing in the flow depends on a discretionary party.
+- Atomic Swap Adapter (`parnote-escrow-ed25519`): one side locks SOL in a program-controlled vault. The other side locks the target asset at an address whose spend key is split between both parties. A secret revealed on Solana decides the outcome. Disjoint on-chain time windows make sure a claim and a refund can never both land.
+- Shielded Pool (`parnote-pool`): optional one-to-one pool of native SOL. Groth16 proofs are generated on the user's device. Every transaction carries two fixed-size note ciphertexts. The pool charges no fee.
+- The adapter reaches the pool only through a generic cross-program interface. The pool re-checks every account, nullifier and proof itself.
+- Public swaps never touch the pool. The non-Solana side needs no smart contract.
+- The adapter enables Zephyr ZPH. ZSD, ZRS and XMR stay reserved until each one passes verification. Devnet browser swaps cover ZPH, ZSD, ZRS and ZYS.
+- Wallets sync by downloading the full public history from any mirror and checking it against the on-chain `sync_accumulator`, read from at least two independent operators.
+
+## Live Devnet (v0.1.0-devnet-rc2)
+
+Deployed 2026-12-08 on Solana Devnet (genesis hash `EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG`) as OtterSec Verified Builds. Verify the builds at https://verify-devnet.osec.io. The pool and both adapters were deployed with `--final`, so they have no upgrade authority and no admin or pause key.
+
+| Program | Program ID | Fee | elf_len |
+| --- | --- | --- | --- |
+| parnote-pool | `3gwugYbaw7CtD1kHn4vTSo67ePhR28rvEr6JW2SEY1qG` | none | 44,056 |
+| parnote-escrow-ed25519 (primary) | `BmxMUPLYJKSsPwQtArLHwU29SdELKnvWrcLWAGR7G8mH` | 50 bps | 53,784 |
+| parnote-escrow-ed25519 (secondary) | `AbFGJ7KUMaMaqVmkhWfRqwWKJNT6dWo4Qd8Hy4xJUSJY` | 100 bps | 53,784 |
+
+Frozen Devnet ALT (`Authority: none`): `5uSAK9Kvsmq2G1JAdMHx4EAMotpEuKWVdj7FgDq8E7g1`
+
+Endpoints:
+
+- Web wallet: https://wallet-dev.parnote.org
+- Faucet (Devnet SOL and ZPH): https://faucet.parnote.org
+- Oracle API: https://oracle-api-dev.parnote.org
+- Oracle transparency UI: https://oracle-dev.parnote.org
+- Maker API: https://maker-api-dev.parnote.org
+- Signed directory (canonical registry of endpoints and adapters): https://directory-dev.parnote.org/parnote-registry.json
+- Pool mirror health: https://mirror-dev.parnote.org/health
+- Zephyr Devnet RPC, Node A (wallet software only): https://zph-dev.parnote.org
+- Zephyr Devnet RPC, Node B (wallet software only): https://zph-dev-b.parnote.org
+- Zephyr Devnet explorer: https://explorer-dev.parnote.org
+
+## Devnet conditions and limits
+
+- Devnet runs on Solana Devnet and on a separate Zephyr Devnet chain.
+- For now the Devnet Zephyr oracle tracks real market prices by default.
+- Devnet prices and the reserve ratio can be changed on purpose at any time to simulate stress: a reserve ratio below 450% or 400%, wider spreads, auto-pause, or depegs. Do not treat Devnet prices as market data.
+- Behavior under stress on Devnet does not predict Mainnet behavior, and no Mainnet exists.
+- Devnet maker limits: `0.1` to `1.0 SOL` per swap, `0.005 SOL` `claim_stipend`, 12 open swaps, 50 SOL daily cap.
+
+## Groth16 proving files
+
+Check both files against these SHA-256 pins before you use them.
+
+- Proving key `transact_pk.ark` (9.8 MiB): https://wallet-dev.parnote.org/prover/transact_pk.ark
+  - SHA-256: `fff5cc9b068d2a30549a0a412abc56ec42ab12707dd41e7b16fd84d599f35b75`
+- Witnesscalc graph `transact.wcd` (1.4 MiB): https://wallet-dev.parnote.org/prover/transact.wcd
+  - SHA-256: `6b7d3ac6229103178c0b3550d0c4fab6d404101cde3bfe61aa396fc7bb23e6c0`
+
+The Devnet pool uses a test-only verifying key with no soundness guarantee.
+
+## Critical integrator rules
+
+- `POST /swap/init`: copy the `signed_quote` JSON object exactly as the maker returned it from `/quote`. It is bound to `pow.nonce_hex`. Do not change, re-sign or rebuild it. If you leave it out, the adverse tolerance falls back to `0 bps`, and any feed tick returns `503 PRICE_STALE`.
+- Set `include_oracle_memo` when the swap flow needs the oracle memo carried with the transaction.
+- Zephyr quorum: query two Zephyr daemons (for example Node A and Node B) and act only when they agree.
+- Third-party adapters may be upgradeable. The oracle quarantines a registered adapter if its program hash, upgrade authority or deploy slot changes. Keep external adapters disabled unless the signed registry enables them and the user opts in.
+- Keep the browser tab open during an active swap so that monitoring and recovery keep running.
+- Each party recovers its own funds from its seed phrase, as long as it acts within the on-chain time windows.
+- The project's own checks (TLA+, Picus, Circomspect, Kani, LiteSVM, differential fuzzing) are not an independent external audit. No external audit has taken place.
+
+## Docs
+
+- [Home](https://parnote.org): overview and concept
+- [Devnet docs](https://parnote.org/docs/devnet/): tester guide, program pins, caveats
+
+## Licensing
+
+- Specifications, reference models, test vectors: CC0-1.0
+- Circuits, Solana programs, SDK, oracle verifier, tests: MIT OR Apache-2.0
+- Maker, CLI, recovery tool, directory, oracle services, dashboard, web wallet: AGPL-3.0-or-later
