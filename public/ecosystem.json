@@ -1,0 +1,43 @@
+{
+  "schema": "parnote-ecosystem-v1",
+  "updated_utc": "2026-12-10",
+  "disclaimer": "Team members listed under team_members are part of the Parnote team. Projects under integrators are independent third-party software listed for informational discovery only; Parnote does not build, operate, audit, or endorse third-party software. Always verify provenance yourself.",
+  "team_members": [
+    {
+      "name": "Loki Notfound",
+      "role": "Creator and founder of Parnote.",
+      "discord_user_id": "1564817830363537482"
+    }
+  ],
+  "discord_roles": [
+    {
+      "name": "Core",
+      "role_id": "1578550690715013242",
+      "description": "Core protocol, infrastructure, and ecosystem contributors working directly on Parnote."
+    },
+    {
+      "name": "Sentinel",
+      "role_id": "1578553419310825604",
+      "description": "Community moderators helping keep the Parnote Discord welcoming, organized, and scam-free."
+    },
+    {
+      "name": "Vanguard",
+      "role_id": "1578550692187078877",
+      "description": "Early testers and builders from the first wave of Parnote Devnet, helping stress-test the protocol, wallets, and tools from day one."
+    }
+  ],
+  "integrators": [
+    {
+      "name": "Aeolus Wallet",
+      "creator": "Cookie",
+      "platform": "Android",
+      "status": "Independent third-party integrator",
+      "scope": "Zephyr mobile wallet integrating Parnote",
+      "discord": {
+        "creator_user_id": "434505533748150274",
+        "channel_id": "1497632917919240364"
+      },
+      "url": null
+    }
+  ]
+}

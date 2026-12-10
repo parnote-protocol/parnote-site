@@ -113,6 +113,7 @@ The Devnet pool uses a test-only verifying key with no soundness guarantee.
 - [Devnet docs](https://parnote.org/docs/devnet/): tester guide, program pins, faucet, caveats
 - [Maker docs](https://parnote.org/docs/maker/): running a liquidity maker
 - [FAQ](https://parnote.org/docs/faq/): common questions
+- [Ecosystem directory](https://parnote.org/ecosystem.json): independent third-party integrators (informational, non-endorsed)
 
 ## Licensing
 
