@@ -35,7 +35,8 @@
       "scope": "Zephyr mobile wallet integrating Parnote",
       "discord": {
         "creator_user_id": "434505533748150274",
-        "channel_id": "1497632917919240364"
+        "parnote_channel_id": "1579825929998442526",
+        "server_id": "1497632917919240364"
       },
       "url": null
     }
