@@ -107,7 +107,7 @@
           <article class="layer">
             <p class="layer-label">Settlement</p>
             <h3>Atomic Swap Adapter</h3>
-            <p>The escrow adapter swaps native SOL against assets of CryptoNote-style chains with prime-order Ed25519 spend keys. Zephyr ZPH is enabled; ZSD, ZRS, and Monero XMR are reserved until each passes its own verification. One side locks SOL in a program-controlled vault, the other locks the target asset at an address whose spend key is split between both parties. The secret revealed on Solana decides the outcome, and disjoint on-chain time windows ensure that a claim and a refund can never both land.</p>
+            <p>The escrow adapter swaps native SOL against assets of CryptoNote-style chains with prime-order Ed25519 spend keys. Zephyr ZPH, ZSD, ZRS and ZYS are enabled; Monero XMR is reserved until it passes its own verification. One side locks SOL in a program-controlled vault, the other locks the target asset at an address whose spend key is split between both parties. The secret revealed on Solana decides the outcome, and disjoint on-chain time windows ensure that a claim and a refund can never both land.</p>
             <p>Anyone can deploy an adapter, with its own fee of 0 to 200 bps, fixed at build time and paid only when a swap completes. The canonical adapters are deployed immutable. Because deployment is permissionless, a third-party adapter may still be upgradeable: the oracle pins each registered adapter's program hash, upgrade authority, and last deploy slot and quarantines it on any change, and stock clients keep external adapters disabled unless the signed registry enables them and the user opts in.</p>
             <dl class="facts">
               <div><dt>Default path</dt><dd>Direct, on Solana</dd></div>
@@ -205,7 +205,7 @@
             <p>Devnet only: test assets with no real value. Do not send real funds to any Devnet address. The Devnet pool uses a test-only verifying key that provides no soundness guarantee.</p>
             <dl class="facts">
               <div><dt>Wallet</dt><dd><a href="https://wallet-dev.parnote.org/" rel="noopener">wallet-dev.parnote.org</a></dd></div>
-              <div><dt>Faucet</dt><dd><a href="https://faucet.parnote.org/" rel="noopener">faucet.parnote.org</a></dd></div>
+              <div><dt>Faucet</dt><dd><a href="/docs/devnet/#4-3-get-test-funds-from-the-faucet">Pip in Discord</a></dd></div>
               <div><dt>Oracle</dt><dd><a href="https://oracle-dev.parnote.org/" rel="noopener">oracle-dev.parnote.org</a></dd></div>
               <div><dt>Explorer</dt><dd><a href="https://explorer-dev.parnote.org/" rel="noopener">explorer-dev.parnote.org</a></dd></div>
             </dl>

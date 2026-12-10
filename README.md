@@ -16,6 +16,7 @@ Static website for [parnote.org](https://parnote.org). Plain HTML, one styleshee
 | `public/assets/fonts/` | Self-hosted Latin subsets of IBM Plex Sans and IBM Plex Mono, with `OFL-1.1.txt` |
 | `public/_headers` | Security headers (strict CSP) and cache rules |
 | `public/.well-known/security.txt` | Security contact (RFC 9116) |
+| `public/llms.txt` | AI discovery index. It points to `parnote-protocol/skills` (`npx skills add parnote-protocol/skills`) as the canonical AI-first source of truth |
 | `public/pgp-security.asc` | OpenPGP public key for `security@parnote.org` |
 
 ## Local preview
@@ -44,4 +45,6 @@ If deploying via Cloudflare Pages instead, set framework preset to `None`, leave
 ## Maintenance
 
 - `security.txt` carries an `Expires` field. Renew it before that date.
+- `parnote-protocol/skills` is the single source of truth for protocol facts. When a skill changes, update `public/llms.txt` and the `/docs/` pages to match it. Never state a fact here that the skills or the `parnote` source do not back.
+- The web faucet (`faucet.parnote.org`) retires on 2026-12-12 18:00 UTC. After that date, remove the remaining references to it from `public/llms.txt` and `public/docs/`.
 - Fonts are cached as immutable. If a font file changes, give it a new file name.

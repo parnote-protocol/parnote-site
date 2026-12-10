@@ -142,7 +142,7 @@
 <h3 id="5-is-there-a-parnote-token-airdrop-or-token-sale">5. Is there a Parnote token, airdrop or token sale? <a class="anchor" href="#5-is-there-a-parnote-token-airdrop-or-token-sale" aria-label="Link to this section">#</a></h3>
 <p>No. Parnote has no token, no ICO, no presale, no airdrop and no giveaway. The pool holds native <code>SOL</code> only, charges no fee and has no treasury. Anyone offering a &quot;Parnote token&quot;, an airdrop or a token sale is not offering anything from this project. Treat such offers as scams.</p>
 <h3 id="6-which-assets-are-supported">6. Which assets are supported? <a class="anchor" href="#6-which-assets-are-supported" aria-label="Link to this section">#</a></h3>
-<p><code>SOL</code> to <code>ZPH</code> is the only enabled and live-verified pair, on Devnet. <code>ZSD</code>, <code>ZRS</code> (Zephyr) and <code>XMR</code> (Monero) are reserved in the specification, but each must pass its own verification before it can be enabled. A lock in any asset other than <code>ZPH</code>, including <code>ZYS</code>, is rejected today.</p>
+<p>On Devnet, <code>SOL</code> swaps against four Zephyr assets: <code>ZPH</code>, <code>ZSD</code>, <code>ZRS</code> and <code>ZYS</code>. <code>XMR</code> (Monero) is reserved in the specification and stays disabled until it passes its own verification. A lock in a disabled asset is rejected.</p>
 <h2 id="how-swaps-work">How swaps work <a class="anchor" href="#how-swaps-work" aria-label="Link to this section">#</a></h2>
 <h3 id="7-how-does-an-atomic-swap-actually-work">7. How does an atomic swap actually work? <a class="anchor" href="#7-how-does-an-atomic-swap-actually-work" aria-label="Link to this section">#</a></h3>
 <p>The target-chain coins go to an address whose spend key is the sum of two secrets, one from each party, and the <code>SOL</code> goes to a program vault. To take the <code>SOL</code>, the counterparty must reveal its secret on Solana, and that reveal lets the <code>SOL</code> side spend the target-chain coins. If the swap is abandoned, the <code>SOL</code> side's refund reveals its own secret instead, which lets the counterparty take its coins back.</p>
@@ -160,7 +160,7 @@
 <h3 id="11-in-a-zph-to-sol-swap-what-changes">11. In a <code>ZPH</code> to <code>SOL</code> swap, what changes? <a class="anchor" href="#11-in-a-zph-to-sol-swap-what-changes" aria-label="Link to this section">#</a></h3>
 <p>The roles flip. The maker locks the <code>SOL</code> and you lock <code>ZPH</code>. You claim the <code>SOL</code> by revealing your secret before the claim deadline, and the maker then sweeps your <code>ZPH</code>. If the swap ends in a refund instead, the maker's refund reveals its secret, and you sweep your <code>ZPH</code> back to yourself. If you lose your device, seed-only recovery finds the refund through the escrow record on Solana, which stays readable for 30 days after settlement (unless both parties co-sign an early close), so recover within that period.</p>
 <h3 id="12-what-is-claim-stipend">12. What is <code>claim_stipend</code>? <a class="anchor" href="#12-what-is-claim-stipend" aria-label="Link to this section">#</a></h3>
-<p>A small amount of <code>SOL</code> that the <code>SOL</code> side puts in the vault and that is paid to the claiming party's key when the swap is declared ready (<code>set_ready</code>). It gives a brand-new, empty address the fee money it needs to claim, so nobody has to link a funded wallet to swap keys. The specification sizes it at about 0.003 <code>SOL</code> (zero is allowed). The Devnet maker currently asks for 0.02 <code>SOL</code>. It is a cost to the <code>SOL</code> side: once paid at <code>set_ready</code>, it stays with the claiming party even if the swap is later refunded.</p>
+<p>A small amount of <code>SOL</code> that the <code>SOL</code> side puts in the vault and that is paid to the claiming party's key when the swap is declared ready (<code>set_ready</code>). It gives a brand-new, empty address the fee money it needs to claim, so nobody has to link a funded wallet to swap keys. The specification sizes it at about 0.003 <code>SOL</code> (zero is allowed). The Devnet maker currently asks for 0.005 <code>SOL</code>. It is a cost to the <code>SOL</code> side: once paid at <code>set_ready</code>, it stays with the claiming party even if the swap is later refunded.</p>
 <h3 id="13-how-long-does-a-swap-take">13. How long does a swap take? <a class="anchor" href="#13-how-long-does-a-swap-take" aria-label="Link to this section">#</a></h3>
 <p>Tens of minutes. Most of the time is spent waiting for target-chain confirmations and, at the end, a randomized privacy delay of 5 to 30 minutes before the <code>ZPH</code> is swept to your own address.</p>
 <h2 id="costs">Costs <a class="anchor" href="#costs" aria-label="Link to this section">#</a></h2>
@@ -174,7 +174,7 @@
 <li><strong>Network costs:</strong> Solana transaction fees and rent for temporary accounts, and Zephyr transaction fees on the target chain.</li>
 </ul>
 <h3 id="15-what-is-a-maker-spread">15. What is a maker spread? <a class="anchor" href="#15-what-is-a-maker-spread" aria-label="Link to this section">#</a></h3>
-<p>A maker quotes a buy and a sell price around a reference market price, and the gap between them is how it earns. Each maker sets its own spread, up to 2.50 percent on each side of the reference price. The spread is separate from the adapter fee. You decide whether a quote is worth taking.</p>
+<p>A maker quotes a buy and a sell price around a reference market price, and the gap between them is how it earns. Each maker sets its own spread, up to 1.90 percent (<code>half_spread_bps</code> at most <code>190</code>) on each side of the reference price. The spread is separate from the adapter fee. You decide whether a quote is worth taking.</p>
 <h3 id="16-who-earns-the-adapter-fee">16. Who earns the adapter fee? <a class="anchor" href="#16-who-earns-the-adapter-fee" aria-label="Link to this section">#</a></h3>
 <p>Whoever deployed the adapter, at a fee address fixed in the program. A wallet team can deploy its own copy and earn the fee from its users' completed swaps without ever holding user funds or liquidity. The fee is not paid when a swap is refunded, cancelled or punished.</p>
 <h2 id="privacy">Privacy <a class="anchor" href="#privacy" aria-label="Link to this section">#</a></h2>
@@ -244,12 +244,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Faucet, Solana Devnet <code>SOL</code></td>
-<td>0.2 <code>SOL</code> per 24 hours per address and per client network, with a global daily cap</td>
+<td>Faucet (Pip in Discord), Solana Devnet <code>SOL</code></td>
+<td><code>/faucet sol</code>: 0.15 <code>SOL</code> once per 12 hours, with a global daily cap. <code>/sol-devpack</code>: 0.5 <code>SOL</code>, one time per Discord account</td>
 </tr>
 <tr>
-<td>Faucet, Zephyr Devnet <code>ZPH</code></td>
-<td>250 <code>ZPH</code> per 24 hours per Zephyr address and per client network, from a global budget</td>
+<td>Faucet (Pip in Discord), Zephyr Devnet assets</td>
+<td><code>/faucet zeph</code>: 250 <code>ZPH</code> once per 12 hours. <code>/zephyr-devpack</code>: 500 <code>ZPH</code>, 25 <code>ZSD</code>, 50 <code>ZRS</code>, 15 <code>ZYS</code>, one time per Discord account. <code>ZEPHYR...</code> addresses and <code>ZEPHs...</code> subaddresses are accepted</td>
 </tr>
 <tr>
 <td>Pool net-deposit cap</td>
@@ -257,7 +257,7 @@
 </tr>
 <tr>
 <td>Devnet maker</td>
-<td>at most 1 <code>SOL</code> per swap, 6 open swaps and 20 <code>SOL</code> of daily volume</td>
+<td>at most 1 <code>SOL</code> per swap, 12 open swaps and 50 <code>SOL</code> of daily volume</td>
 </tr>
 </tbody>
 </table>
@@ -281,8 +281,8 @@
 <td><code>https://wallet-dev.parnote.org</code></td>
 </tr>
 <tr>
-<td>Faucet (Solana Devnet <code>SOL</code>, Zephyr Devnet <code>ZPH</code>)</td>
-<td><code>https://faucet.parnote.org</code></td>
+<td>Faucet (Solana Devnet <code>SOL</code>, Zephyr Devnet assets)</td>
+<td>Pip in the project Discord. The web faucet <code>https://faucet.parnote.org</code> retires on 2026-12-12 18:00 UTC</td>
 </tr>
 <tr>
 <td>Oracle UI</td>
@@ -325,13 +325,13 @@
 </div>
 <p>Devnet tokens have no value, and Zephyr Devnet blocks arrive about every 30 seconds.</p>
 <h3 id="26-can-i-swap-in-the-browser-wallet-today">26. Can I swap in the browser wallet today? <a class="anchor" href="#26-can-i-swap-in-the-browser-wallet-today" aria-label="Link to this section">#</a></h3>
-<p>Not yet. The browser wallet can create wallets, get faucet <code>SOL</code>, shield, transfer privately, unshield and show quotes, but the swap button stays disabled until a Zephyr wallet layer for the browser ships. Devnet swaps so far have been run with command-line and developer tooling.</p>
+<p>Yes, on Devnet. Since <code>v0.1.0-devnet-rc2</code> the browser wallet at <code>https://wallet-dev.parnote.org</code> swaps Devnet <code>SOL</code> against <code>ZPH</code>, <code>ZSD</code>, <code>ZRS</code> and <code>ZYS</code> with an embedded browser Zephyr wallet. Keep the tab open while a swap is active, because monitoring, refund and recovery run only while the wallet runs.</p>
 <h3 id="27-what-is-the-oracle">27. What is the oracle? <a class="anchor" href="#27-what-is-the-oracle" aria-label="Link to this section">#</a></h3>
 <p>A public, signed reference price index computed only from completed swaps on registered adapters, where both parties attached a matching quote memo. Anyone with two independent Solana RPC endpoints can replay the <code>SOL</code>-denominated index; its USD lines use off-chain price feeds. It is a transparent reference, not a forced price: makers set their own prices. It is not meant to be the sole price input for a lending or collateral system.</p>
 <h3 id="28-how-was-parnote-verified">28. How was Parnote verified? <a class="anchor" href="#28-how-was-parnote-verified" aria-label="Link to this section">#</a></h3>
 <p>The swap state machine is model-checked with TLA+, Rust invariants with Kani, the circuit with Picus and Circomspect, and the real program binaries are tested with LiteSVM. On Devnet a full swap, a crash with seed-only recovery and a malicious-upgrade detection drill have all been run. These are the project's own checks, not an independent external audit, and the specifications list their assumptions openly. The Devnet pool uses a test-only verifying key that provides no soundness guarantee.</p>
 <h3 id="29-will-anyone-from-parnote-contact-me-privately">29. Will anyone from Parnote contact me privately? <a class="anchor" href="#29-will-anyone-from-parnote-contact-me-privately" aria-label="Link to this section">#</a></h3>
-<p>No. The team will never send you a direct message first, and will never ask for your recovery phrase, seed, password, wallet file, private keys, a Starter Pack code or funds. Nobody sells Starter Pack codes. There is no Parnote mobile app and no browser extension.</p>
+<p>No. The team will never send you a direct message first, and will never ask for your recovery phrase, seed, password, wallet file, private keys or funds. The faucet bot Pip needs only a public address. Nobody sells devpacks or faucet access. There is no Parnote mobile app and no browser extension.</p>
 <h3 id="30-how-do-i-report-a-bug-or-a-security-issue">30. How do I report a bug or a security issue? <a class="anchor" href="#30-how-do-i-report-a-bug-or-a-security-issue" aria-label="Link to this section">#</a></h3>
 <p>Post ordinary bugs in the <code>#bug-reports</code> channel of the project Discord, with what you did, the time (UTC), the page URL, any transaction signature and your browser version. Never post a recovery phrase, password, wallet file or private key. Report security vulnerabilities privately through the contact in <code>https://parnote.org/.well-known/security.txt</code>, never in a public channel.</p>
 

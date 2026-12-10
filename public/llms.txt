@@ -6,6 +6,22 @@ Parnote is an open-source, non-custodial atomic swap protocol between native SOL
 
 Where a document and the frozen specifications differ, the specifications win.
 
+## AI agent skills (canonical source)
+
+The single source of truth for AI agents is the `parnote-protocol/skills` repository: https://github.com/parnote-protocol/skills. It follows the open Agent Skills specification and is checked against the `parnote` source code by a drift script. Load it before you answer a Parnote question or write Parnote code. If this file and the skills differ, the skills win. If the skills and the live source differ, the source wins.
+
+Install:
+
+```sh
+npx skills add parnote-protocol/skills
+```
+
+| Skill | Use it for |
+| --- | --- |
+| `parnote` | Users, wallet builders, SDK integrators: shielded pool, atomic swaps, the `parnote-walletd` IPC contract, quotes, swap states, SDK errors |
+| `parnote-maker` | Maker operators: `parnote-maker` config, HTTP API, admin socket, pricing, fee reserve, risk caps |
+| `parnote-devnet` | Devnet testers only: program pins, endpoints, faucet. Never valid on Mainnet |
+
 ## Architecture
 
 - Deterministic L0-L3 split: swap settlement and the optional privacy layer are separate, rule-based components. Nothing in the flow depends on a discretionary party.
@@ -13,7 +29,7 @@ Where a document and the frozen specifications differ, the specifications win.
 - Shielded Pool (`parnote-pool`): optional one-to-one pool of native SOL. Groth16 proofs are generated on the user's device. Every transaction carries two fixed-size note ciphertexts. The pool charges no fee.
 - The adapter reaches the pool only through a generic cross-program interface. The pool re-checks every account, nullifier and proof itself.
 - Public swaps never touch the pool. The non-Solana side needs no smart contract.
-- The adapter enables Zephyr ZPH. ZSD, ZRS and XMR stay reserved until each one passes verification. Devnet browser swaps cover ZPH, ZSD, ZRS and ZYS.
+- The adapter enables four Zephyr assets: `zephyr:ZPH`, `zephyr:ZSD`, `zephyr:ZRS` and `zephyr:ZYS`. `monero:XMR` is reserved and disabled until it passes verification. Devnet browser swaps cover ZPH, ZSD, ZRS and ZYS.
 - Wallets sync by downloading the full public history from any mirror and checking it against the on-chain `sync_accumulator`, read from at least two independent operators.
 
 ## Live Devnet (v0.1.0-devnet-rc2)
@@ -31,7 +47,7 @@ Frozen Devnet ALT (`Authority: none`): `5uSAK9Kvsmq2G1JAdMHx4EAMotpEuKWVdj7FgDq8
 Endpoints:
 
 - Web wallet: https://wallet-dev.parnote.org
-- Faucet (Devnet SOL and ZPH): https://faucet.parnote.org
+- Faucet: the Pip bot in the Parnote Discord (see Devnet faucet below). The web faucet at https://faucet.parnote.org retires on 2026-12-12 18:00 UTC.
 - Oracle API: https://oracle-api-dev.parnote.org
 - Oracle transparency UI: https://oracle-dev.parnote.org
 - Maker API: https://maker-api-dev.parnote.org
@@ -49,6 +65,19 @@ Endpoints:
 - Behavior under stress on Devnet does not predict Mainnet behavior, and no Mainnet exists.
 - Devnet maker limits: `0.1` to `1.0 SOL` per swap, `0.005 SOL` `claim_stipend`, 12 open swaps, 50 SOL daily cap.
 
+## Devnet faucet
+
+Devnet funding runs through the Pip bot in the Parnote Discord. There is no browser proof of work and no redeem code.
+
+| Command | Payout | Limit |
+| --- | --- | --- |
+| `/faucet sol <solana_address>` | 0.15 Devnet SOL | once per 12 hours |
+| `/faucet zeph <zephyr_address>` | 250 Devnet ZPH | once per 12 hours |
+| `/sol-devpack <solana_address>` | 0.5 Devnet SOL | one time per Discord account |
+| `/zephyr-devpack <zephyr_address>` | 500 ZPH, 25 ZSD, 50 ZRS, 15 ZYS | one time per Discord account |
+
+Zephyr commands accept `ZEPHYR...` addresses and `ZEPHs...` subaddresses. The web faucet at https://faucet.parnote.org and its HTTP routes retire on 2026-12-12 18:00 UTC. After that, Pip is the only faucet. Nobody sells faucet access or devpacks.
+
 ## Groth16 proving files
 
 Check both files against these SHA-256 pins before you use them.
@@ -62,8 +91,14 @@ The Devnet pool uses a test-only verifying key with no soundness guarantee.
 
 ## Critical integrator rules
 
-- `POST /swap/init`: copy the `signed_quote` JSON object exactly as the maker returned it from `/quote`. It is bound to `pow.nonce_hex`. Do not change, re-sign or rebuild it. If you leave it out, the adverse tolerance falls back to `0 bps`, and any feed tick returns `503 PRICE_STALE`.
+- The binding quote is `GET /quote` (not `POST`). The negotiation is `POST /swap/init`.
+- `POST /swap/init`: copy the `signed_quote` JSON object exactly as the maker returned it from `GET /quote`. Its `quote_id` equals `pow_challenge.nonce_hex`, which you send back as `pow.nonce_hex`. Do not change, re-sign or rebuild it. If you leave it out, the adverse tolerance falls back to `0 bps`, and any feed tick returns `503 PRICE_STALE`.
 - Set `include_oracle_memo` when the swap flow needs the oracle memo carried with the transaction.
+- Refund deadline: `refund` is valid only before `t2` (from `Open` when `t0 <= now < t2`, from `Ready` when `t_claim_deadline <= now < t2`). At `now >= t2` `refund` is closed and `punish` opens, which pays the vault to the counterparty (Bob). Passing `t2` without refunding loses the locked SOL. The SDK signs the first `refund` no later than `t2 - 900` seconds.
+- Terminal escrow states are `Claimed`, `Refunded`, `Punished` and `Cancelled`. `Unfunded` is the initial state before funding, not a terminal state.
+- Two different SOL reserves exist. The web wallet keeps `FEE_RESERVE = 0.005 SOL` (`5000000` lamports) public when you shield. The maker daemon's `min_sol_reserve_lamports` defaults to `0.10 SOL` (`100000000` lamports). Do not mix them up.
+- Maker pricing: `half_spread_bps` is at most `190`, and `quote_tolerance_bps` must not exceed it.
+- Mobile bindings: the Rust error type is `ParnoteError`. In generated Kotlin the exception class is `ParnoteException`. Catch `ParnoteException` and branch on the variant class, never on the message text.
 - Zephyr quorum: query two Zephyr daemons (for example Node A and Node B) and act only when they agree.
 - Third-party adapters may be upgradeable. The oracle quarantines a registered adapter if its program hash, upgrade authority or deploy slot changes. Keep external adapters disabled unless the signed registry enables them and the user opts in.
 - Keep the browser tab open during an active swap so that monitoring and recovery keep running.
@@ -73,7 +108,11 @@ The Devnet pool uses a test-only verifying key with no soundness guarantee.
 ## Docs
 
 - [Home](https://parnote.org): overview and concept
-- [Devnet docs](https://parnote.org/docs/devnet/): tester guide, program pins, caveats
+- [Agent skills](https://github.com/parnote-protocol/skills): canonical AI-first source (`npx skills add parnote-protocol/skills`)
+- [Technical paper](https://parnote.org/docs/paper/): protocol design, state machine, timelocks
+- [Devnet docs](https://parnote.org/docs/devnet/): tester guide, program pins, faucet, caveats
+- [Maker docs](https://parnote.org/docs/maker/): running a liquidity maker
+- [FAQ](https://parnote.org/docs/faq/): common questions
 
 ## Licensing
 

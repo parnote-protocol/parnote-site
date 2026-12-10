@@ -101,9 +101,9 @@
 <p>Parnote is an open-source, non-custodial cross-chain atomic swap protocol with an optional shielded pool. In the Devnet browser wallet you can:</p>
 <ul>
 <li>create a wallet, back it up and restore it,</li>
-<li>get test <code>SOL</code> from the faucet,</li>
+<li>get test <code>SOL</code> and Zephyr test assets from the Discord faucet bot (Pip),</li>
 <li>shield, privately transfer and unshield test <code>SOL</code>,</li>
-<li>view a verified oracle snapshot and request indicative swap quotes, and</li>
+<li>swap test <code>SOL</code> against <code>ZPH</code>, <code>ZSD</code>, <code>ZRS</code> and <code>ZYS</code>, view a verified oracle snapshot, and</li>
 <li>check the mirror, directory, oracle and block explorer against what you did.</li>
 </ul>
 <blockquote>
@@ -136,8 +136,8 @@
 <td><code>https://wallet-dev.parnote.org/prover/transact.wcd</code><br>SHA-256: <code>6b7d3ac6229103178c0b3550d0c4fab6d404101cde3bfe61aa396fc7bb23e6c0</code></td>
 </tr>
 <tr>
-<td>Faucet (Solana Devnet <code>SOL</code> and Zephyr Devnet <code>ZPH</code>)</td>
-<td><code>https://faucet.parnote.org</code></td>
+<td>Faucet (Solana Devnet <code>SOL</code> and Zephyr Devnet assets)</td>
+<td>Pip in the project Discord (<code>/faucet sol</code>, <code>/faucet zeph</code>, <code>/sol-devpack</code>, <code>/zephyr-devpack</code>). The web faucet <code>https://faucet.parnote.org</code> retires on 2026-12-12 18:00 UTC</td>
 </tr>
 <tr>
 <td>Oracle transparency UI</td>
@@ -172,7 +172,7 @@
 </div>
 <p>The Devnet oracle UI carries a <code>DEV</code> banner and is marked <code>noindex</code>. The Zephyr Devnet RPC is for wallet software, not for browsing.</p>
 <h2 id="3-deployed-devnet-programs">3. Deployed Devnet programs <a class="anchor" href="#3-deployed-devnet-programs" aria-label="Link to this section">#</a></h2>
-<p>The programs were deployed on 2026-12-04 to Solana Devnet (cluster genesis hash <code>EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG</code>), built from <code>parnote</code> source commit <code>e106deb</code>. The pool and both swap adapters are immutable: they were deployed with <code>--final</code>, so no upgrade authority exists.</p>
+<p>The programs of release <code>v0.1.0-devnet-rc2</code> were deployed on 2026-12-08 to Solana Devnet (cluster genesis hash <code>EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG</code>), built from the <code>parnote</code> release tag of the same name. The pool and both swap adapters are immutable: they were deployed with <code>--final</code>, so no upgrade authority exists.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
 <table>
 <thead>
@@ -218,17 +218,17 @@
 <tbody>
 <tr>
 <td><code>parnote-pool</code></td>
-<td class="num">42,896</td>
+<td class="num">44,056</td>
 <td><code>ac4a73c429f0a5a34fc9cc1ee5bce8846e783f7c76de79abdb8d69828ecd5c73</code></td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (primary, 50 bps)</td>
-<td class="num">50,752</td>
+<td class="num">53,784</td>
 <td><code>062bf8c579e8b0742c51ce13ada7bf073bb570aa0152b9c1237f4d032af535ca</code></td>
 </tr>
 <tr>
 <td><code>parnote-escrow-ed25519</code> (secondary, 100 bps)</td>
-<td class="num">50,752</td>
+<td class="num">53,784</td>
 <td><code>3a4ffd6f17f2d79e5bdbf70a952adc89d73d3b311d8f4be846f52a4a6d78bb6e</code></td>
 </tr>
 </tbody>
@@ -284,43 +284,54 @@
 <p>If fewer than two independent connections answer, the wallet refuses spends rather than trusting a single source, and viewing still works.</p>
 <p>The public <code>api.devnet.solana.com</code> endpoint is rate limited and can answer HTTP <code>429</code> under load. With only the two default connections, a <code>429</code> from it leaves one working leg, so spends are blocked until it recovers. If that happens, add another Solana Devnet RPC provider in the wallet's Settings, on a different registrable domain from the two defaults.</p>
 <h3 id="4-3-get-test-funds-from-the-faucet">4.3 Get test funds from the faucet <a class="anchor" href="#4-3-get-test-funds-from-the-faucet" aria-label="Link to this section">#</a></h3>
-<p>Open <code>https://faucet.parnote.org</code>. It has a Solana tab and a Zephyr tab. The faucet uses a small proof-of-work step in your browser (about 150 ms). There are no CAPTCHAs, cookies or trackers.</p>
+<p>Test funds come from <strong>Pip</strong>, the faucet bot in the project Discord. Type a command in the project Discord. There is no browser proof of work and no redeem code.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table">
 <table>
 <thead>
 <tr>
-<th scope="col">Drip</th>
+<th scope="col">Command</th>
 <th class="num" scope="col">Amount</th>
 <th scope="col">Limit</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Solana Devnet <code>SOL</code></td>
-<td class="num">0.2 <code>SOL</code></td>
-<td>One per 24 hours per address and per client network, with a global daily cap</td>
+<td><code>/faucet sol &lt;solana_address&gt;</code></td>
+<td class="num">0.15 <code>SOL</code></td>
+<td>Once per 12 hours per Discord account and address, within a global daily cap</td>
 </tr>
 <tr>
-<td>Zephyr Devnet <code>ZPH</code></td>
+<td><code>/faucet zeph &lt;zephyr_address&gt;</code></td>
 <td class="num">250 <code>ZPH</code></td>
-<td>One per 24 hours per Zephyr address and per client network, drawn from a global budget</td>
+<td>Once per 12 hours per Discord account and address</td>
+</tr>
+<tr>
+<td><code>/sol-devpack &lt;solana_address&gt;</code></td>
+<td class="num">0.5 <code>SOL</code></td>
+<td>One time per Discord account</td>
+</tr>
+<tr>
+<td><code>/zephyr-devpack &lt;zephyr_address&gt;</code></td>
+<td class="num">500 <code>ZPH</code>, 25 <code>ZSD</code>, 50 <code>ZRS</code>, 15 <code>ZYS</code></td>
+<td>One time per Discord account</td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Use your wallet's Solana address for the <code>SOL</code> drip. The browser wallet does not have a Zephyr address yet, so the <code>ZPH</code> drip needs a separate Zephyr Devnet wallet, for example stock Zephyr wallet software connected to <code>https://zph-dev.parnote.org</code>. You do not need <code>ZPH</code> for the browser tests in this guide. If the faucet reports a temporary shortage, try again later. Zephyr payouts can also report that the treasury's outputs are still maturing and ask you to retry in about 2 minutes.</p>
-<p>A separate Zephyr Starter Pack (100 <code>ZPH</code>, 25 <code>ZSD</code>, 25 <code>ZRS</code>, 10 <code>ZYS</code>) exists behind a redeem code. It is distributed free by the team and is not needed for the tests below. Nobody will sell you a Starter Pack code: anyone offering one for money is running a scam.</p>
+<p>Use your wallet's Solana address for the <code>SOL</code> commands. The Zephyr commands accept both <code>ZEPHYR...</code> addresses and <code>ZEPHs...</code> subaddresses. If Pip reports a temporary shortage, try again later. Zephyr payouts can also report that the treasury's outputs are still maturing and ask you to retry in about 2 minutes.</p>
+<p>The devpacks are free and one time per Discord account. Nobody will sell you a devpack or faucet access: anyone offering one for money is running a scam. Pip only ever needs a public address. Never give it, or anyone, a recovery phrase, a password or a private key.</p>
+<p><strong>The web faucet is retiring.</strong> <code>https://faucet.parnote.org</code> (0.2 <code>SOL</code> or 250 <code>ZPH</code> per 24 hours behind a browser proof-of-work step, plus the redeem-code Starter Pack) stays online until 2026-12-12 18:00 UTC. After that, Pip is the only faucet.</p>
 <h3 id="4-4-shield-transfer-privately-unshield">4.4 Shield, transfer privately, unshield <a class="anchor" href="#4-4-shield-transfer-privately-unshield" aria-label="Link to this section">#</a></h3>
 <p>Shielding moves public test <code>SOL</code> into the pool and creates a private note that only your wallet can read.</p>
 <ol>
-<li><strong>Shield.</strong> Deposit a small amount of test <code>SOL</code> into the pool from the wallet. Proving runs in your browser, single-threaded, and takes a few seconds per proof.</li>
+<li><strong>Shield.</strong> Deposit a small amount of test <code>SOL</code> into the pool from the wallet. Proving runs in your browser, single-threaded, and takes a few seconds per proof. The wallet keeps a fee reserve of 0.005 <code>SOL</code> (<code>FEE_RESERVE</code>, 5,000,000 lamports) public for network fees and refuses to shield an amount that would leave less.</li>
 <li><strong>Private transfer.</strong> Send part of the shielded balance to another Parnote shielded address. The pool sees only a proof and encrypted notes.</li>
 <li><strong>Unshield.</strong> Withdraw shielded <code>SOL</code> to any Solana address, ideally a fresh one. Parnote runs no relayer, so the account that pays the unshield transaction fee is visible on chain. If that account is your funded public wallet, observers can link it to the withdrawal. Unshield amounts are public too, and on Devnet so few people use the pool that it provides very little cover.</li>
 </ol>
 <p>After each step, open <code>https://mirror-dev.parnote.org/health</code>. It reports the pool's <code>next_leaf_index</code> and <code>sync_accumulator_hex</code>. Your wallet checks its own replay against the on-chain value, and you can compare the mirror to the <code>PoolState</code> account yourself. A step is done when the mirror catches up, usually within seconds.</p>
 <p>Each unlock currently re-syncs the pool history from the start. That is quick on Devnet.</p>
 <h3 id="4-5-how-a-sol-to-zph-swap-works">4.5 How a <code>SOL</code> to <code>ZPH</code> swap works <a class="anchor" href="#4-5-how-a-sol-to-zph-swap-works" aria-label="Link to this section">#</a></h3>
-<p>Swaps are not yet available in the browser wallet (see section 1). On Devnet they have been run end to end with developer tooling against the live maker. When a swap runs, it follows these steps:</p>
+<p>Swaps run in the browser wallet on Devnet (see section 1) and with developer tooling against the live maker. The steps below describe a <code>SOL</code> to <code>ZPH</code> swap. The other Zephyr assets follow the same steps:</p>
 <ol>
 <li>The taker requests a quote from a maker listed in the signed directory. The Devnet maker is at <code>https://maker-api-dev.parnote.org</code>. The quote shows the rate, the adapter fee and the time windows before anything is signed.</li>
 <li>The taker opens the swap on Solana, directly or from the shielded pool. The <code>SOL</code> goes into a program-controlled vault, not to the maker.</li>
@@ -343,9 +354,9 @@
 <ul>
 <li><strong>Valueless tokens and simulated stress scenarios (Devnet vs. Mainnet).</strong> Devnet runs on Solana Devnet and a separate, dedicated Zephyr Devnet chain (<code>zph-dev.parnote.org</code> and <code>zph-dev-b.parnote.org</code>) with valueless test tokens and a test-only Groth16 verifying key. Right now the Devnet Zephyr oracle tracks real market prices by default, but Devnet prices and the Zephyr reserve ratio may be intentionally adjusted at any time to simulate stress scenarios (such as reserve ratio dropping below 450% or 400%, spread widening, auto-pause, or depeg events). On Mainnet, Parnote runs strictly against live Solana Mainnet and live Zephyr Mainnet with a public MPC verifying key, where nobody can alter prices or reserve ratios.</li>
 <li><strong>Zephyr Devnet blocks arrive about every 30 seconds</strong>, not every two minutes. Confirmation counts therefore pass faster than on any real network. The explorer shows this cadence.</li>
-<li><strong>Keep the tab open while the wallet is working.</strong> The browser wallet does its proving, signing and monitoring in a Worker inside your tab, and a second tab opens read-only. Once browser swaps ship, closing the tab will pause a swap while its deadlines keep running, and a reloaded swap session will always take the cautious path: after a reload before <code>set_ready</code>, the <code>SOL</code> side refunds instead of continuing.</li>
+<li><strong>Keep the tab open while the wallet is working.</strong> The browser wallet does its proving, signing and monitoring in a Worker inside your tab, and a second tab opens read-only. Closing the tab pauses a swap while its deadlines keep running, and a reloaded swap session will always take the cautious path: after a reload before <code>set_ready</code>, the <code>SOL</code> side refunds instead of continuing.</li>
 <li><strong>One maker, one primary adapter.</strong> Expect the same counterparty each time. The Devnet maker accepts swaps from 0.1 <code>SOL</code> to 1 <code>SOL</code> (in both directions), allows 12 open swaps and 50 <code>SOL</code> of daily volume, and may answer a temporary <code>503</code> while it is paused or at capacity.</li>
-<li><strong>Integrator note on <code>signed_quote</code> and <code>503 PRICE_STALE</code>.</strong> Makers grant their configured <code>quote_tolerance_bps</code> (50 bps / 0.5% for the 90-second PoW challenge TTL on Devnet) only when the host client echoes the maker-signed <code>signed_quote</code> JSON object from <code>/quote</code> verbatim inside <code>POST /swap/init</code> (with <code>signed_quote.quote_id</code> matching <code>pow.nonce_hex</code>). Without <code>signed_quote</code>, the maker falls back to 0 bps adverse tolerance and rejects on any price-feed tick. Because <code>parnote-ffi-common</code> and <code>parnote-ffi-uniffi</code> stay strictly deterministic and do not perform Maker HTTP calls, mobile and desktop host apps must forward <code>signed_quote</code> from <code>/quote</code> into <code>POST /swap/init</code>.</li>
+<li><strong>Integrator note on <code>signed_quote</code> and <code>503 PRICE_STALE</code>.</strong> Makers grant their configured <code>quote_tolerance_bps</code> (50 bps / 0.5% for the 90-second PoW challenge TTL on Devnet) only when the host client echoes the maker-signed <code>signed_quote</code> JSON object from <code>GET /quote</code> verbatim inside <code>POST /swap/init</code> (with <code>signed_quote.quote_id</code> matching <code>pow.nonce_hex</code>). Without <code>signed_quote</code>, the maker falls back to 0 bps adverse tolerance and rejects on any price-feed tick. Because <code>parnote-ffi-common</code> and <code>parnote-ffi-uniffi</code> stay strictly deterministic and do not perform Maker HTTP calls, mobile and desktop host apps must forward <code>signed_quote</code> from <code>GET /quote</code> into <code>POST /swap/init</code>. AI agents and integrators should load the canonical skills first: <code>npx skills add parnote-protocol/skills</code>.</li>
 <li><strong>Dual Zephyr Devnet daemons.</strong> Clients and makers cross-check Zephyr state across two independent Devnet daemons (<code>zph-dev.parnote.org</code> and <code>zph-dev-b.parnote.org</code>) and fail closed if the nodes disagree.</li>
 <li><strong>The Parnote Devnet Solana gateway</strong> counts as one quorum leg only, however many URLs it has. Safety reads need a second, independent operator, which is why the wallet pairs it with the public Solana Devnet RPC.</li>
 <li><strong>Things may reset or change.</strong> Devnet can be redeployed. Programs on Devnet are immutable, but a new program set means a new Program ID list, which this guide would then update.</li>
